@@ -417,6 +417,10 @@ h3 {
   text-align: center;
 }
 
+.section-heading--wide {
+  max-width: 56rem;
+}
+
 .section-heading--solo {
   margin-bottom: 0;
 }
@@ -441,6 +445,35 @@ h3 {
   max-width: 45rem;
 }
 
+.section-heading p.wide {
+  max-width: 56rem;
+}
+
+.section-heading p.section-heading__wide-line {
+  max-width: 56rem;
+}
+
+.section-heading .pillars {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.section-heading p .yt-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.yt-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: 0 0 auto;
+}
+
 .section-heading .btn {
   margin-top: 1.5rem;
 }
@@ -452,6 +485,7 @@ h3 {
 .section-heading p.section-heading__statement {
   max-width: 45rem;
   margin-top: 0.85rem;
+  color: var(--ink);
   font-size: 1.2rem;
   font-weight: 500;
   line-height: 1.5;
@@ -463,29 +497,33 @@ h3 {
   color: var(--paper);
 }
 
-.section--dark .section-heading ul {
+.section-heading ul {
   margin: 0.9rem auto 0;
   padding: 0;
   list-style: none;
-  color: var(--muted-invert);
+  color: var(--muted);
   font-size: 1rem;
   line-height: 1.7;
 }
 
-.section--dark .section-heading li {
+.section-heading li {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
 }
 
-.section--dark .section-heading li::before {
+.section-heading li::before {
   content: "";
   flex: 0 0 auto;
   width: 0.3rem;
   height: 0.3rem;
   border-radius: 50%;
   background: currentColor;
+}
+
+.section--dark .section-heading ul {
+  color: var(--muted-invert);
 }
 
 .section--dark .section-heading .section-heading__tagline {
@@ -634,11 +672,23 @@ h3 {
   text-transform: uppercase;
 }
 
+.section--dark .transformation__item figcaption {
+  color: var(--muted-invert);
+}
+
 /* Feature cards and statement */
 
 .feature-band {
   padding-bottom: clamp(4rem, 7vw, 6rem);
   background: var(--paper);
+}
+
+.feature-band--parked {
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+
+.feature-band--parked .feature-cards {
+  margin-top: 0;
 }
 
 .feature-cards {
