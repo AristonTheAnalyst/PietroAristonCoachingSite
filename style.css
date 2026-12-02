@@ -533,6 +533,38 @@ h3 {
   letter-spacing: -0.01em;
 }
 
+/* About — why I coach */
+.section-heading--about {
+  max-width: 75rem;
+}
+
+.about-statement {
+  display: grid;
+  gap: clamp(1.25rem, 2.4vw, 1.9rem);
+  max-width: 75rem;
+  margin: 0 auto;
+}
+
+.about-statement p {
+  max-width: none;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+@media (min-width: 1024px) {
+  .about-statement p {
+    font-size: clamp(1.5rem, 2.1vw, 2rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+}
+
 /* Hero */
 
 .hero {
@@ -1094,30 +1126,19 @@ h3 {
   color: var(--paper);
 }
 
-.pricing-plan__label {
-  color: var(--muted-invert);
+.pricing-plan__label,
+.pricing-included h3 {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-body);
   font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
-.pricing-plan__headline {
-  margin: 2rem 0 1.2rem;
-  font-family: var(--font-display);
-  font-size: clamp(2.1rem, 3.8vw, 3rem);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.04em;
-}
-
-.pricing-plan p:not(.pricing-plan__headline) {
-  max-width: 27rem;
-  margin: 0;
-  color: var(--muted-invert);
-  font-size: 0.94rem;
-  line-height: 1.55;
-  text-wrap: pretty;
+.pricing-plan__label {
+  color: var(--paper);
 }
 
 .pricing-plan .btn {
@@ -1133,38 +1154,45 @@ h3 {
   background: var(--paper);
 }
 
-.pricing-included h3 {
-  margin: 0 0 1.5rem;
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
-
-.pricing-included ul {
+.pricing-list {
   display: grid;
   gap: 0.9rem;
+  width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.pricing-included li {
+.pricing-list li {
   position: relative;
   padding-left: 1.15rem;
-  color: var(--muted);
   font-size: 0.94rem;
   line-height: 1.55;
+  text-wrap: pretty;
 }
 
-.pricing-included li span {
+.pricing-list li span {
   position: absolute;
   top: 0.55em;
   left: 0;
   width: 5px;
   height: 5px;
+}
+
+.pricing-included .pricing-list li {
+  color: var(--muted);
+}
+
+.pricing-included .pricing-list li span {
   background: var(--ink);
+}
+
+.pricing-plan .pricing-list li {
+  color: var(--muted-invert);
+}
+
+.pricing-plan .pricing-list li span {
+  background: var(--paper);
 }
 
 /* Feature splits */
@@ -2392,10 +2420,6 @@ h3 {
     padding: 1.5rem;
   }
 
-  .pricing-plan__headline {
-    margin-top: 1.5rem;
-  }
-
   .pricing-plan .btn {
     width: 100%;
   }
@@ -2522,6 +2546,15 @@ h3 {
     border: 1px solid #000;
     background: #fff;
     color: #000;
+  }
+
+  .pricing-plan__label,
+  .pricing-plan .pricing-list li {
+    color: #000;
+  }
+
+  .pricing-plan .pricing-list li span {
+    background: #000;
   }
 
   .motion-ready [data-reveal],
