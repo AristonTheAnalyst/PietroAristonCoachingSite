@@ -2705,6 +2705,13 @@ h3 {
     gap: 0;
   }
 
+  /* Center each numbered step as a block; the number stays left of its
+     content inside the block, so the orientation is unchanged. */
+  .step {
+    justify-self: center;
+    width: min(100%, 20rem);
+  }
+
   .phase {
     padding-block: 1.2rem 1.4rem;
   }
