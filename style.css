@@ -2600,29 +2600,38 @@ h3 {
     touch-action: pan-y pinch-zoom;
   }
 
-  /* A physique transformation morphs, it doesn't slide: the photos stay
-     overlaid and cross-dissolve while the outgoing frame swells into the
-     incoming one, so one body appears to become the next. */
+  /* Jump-cut: the physique swap is instant — no dissolve, no slide, so
+     the two frames never ghost over each other. */
   .transformation__item {
     grid-area: 1 / 1;
     min-width: 0;
     margin: 0;
     opacity: 0;
     visibility: hidden;
-    transform: scale(1.045);
-    transition:
-      opacity 650ms var(--ease-out),
-      transform 750ms var(--ease-out),
-      visibility 0s linear 750ms;
   }
 
   .transformation__item.is-active {
     opacity: 1;
     visibility: visible;
-    transform: none;
-    transition:
-      opacity 650ms var(--ease-out),
-      transform 750ms var(--ease-out);
+  }
+
+  /* Press feedback: the photo gives one quick bob when tapped. */
+  .transformation__grid.is-pressed .transformation__item.is-active {
+    animation: press-bob 260ms var(--ease-out);
+  }
+
+  @keyframes press-bob {
+    0% {
+      transform: scale(1);
+    }
+
+    40% {
+      transform: scale(0.97);
+    }
+
+    100% {
+      transform: scale(1);
+    }
   }
 
   .transformation__item img {
@@ -3132,8 +3141,8 @@ h3 {
     scroll-snap-type: none;
   }
 
-  .transformation__item {
-    transition: none;
+  .transformation__grid.is-pressed .transformation__item.is-active {
+    animation: none;
   }
 }
 

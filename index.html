@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-05-mobile-morph-tap">
+  <link rel="stylesheet" href="style.css?v=2026-12-05-mobile-jumpcut-bob">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -523,6 +523,12 @@
         if (now - lastTapTime < 350) return; // touchend + click double-fire guard
         lastTapTime = now;
         goToSlide(activeIndex + 1);
+        if (!reduceMotion.matches) {
+          // Restart the press-bob so every tap gets its own bob.
+          track.classList.remove("is-pressed");
+          void track.offsetWidth;
+          track.classList.add("is-pressed");
+        }
       };
 
       track.addEventListener("touchstart", (event) => {
