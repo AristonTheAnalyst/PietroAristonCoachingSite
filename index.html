@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-05-single-form-no-mobile-snap">
+  <link rel="stylesheet" href="style.css?v=2026-12-05-mobile-wizard-snap">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -255,6 +255,7 @@
         </div>
 
         <form class="application-form" action="https://formspree.io/f/FORMSPREE_ID" method="POST" data-reveal>
+          <div class="form-step" data-form-step tabindex="-1">
             <div class="form-row">
               <div class="field">
                 <label for="name">Name</label>
@@ -332,6 +333,12 @@
             </div>
           </div>
 
+            <div class="form-step__actions">
+              <button class="btn form-next" type="button">Next <span class="arrow" aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <div class="form-step" data-form-step tabindex="-1" hidden>
             <div class="field">
               <label for="about-you">Tell me about yourself</label>
               <textarea id="about-you" name="about" rows="3" required></textarea>
@@ -350,12 +357,14 @@
             <div class="form-actions">
               <p class="apply__alt">Prefer to talk first? <a href="BOOKING_URL" target="_blank" rel="noopener noreferrer">Book a 20-minute intro<span class="arrow" aria-hidden="true"> ↗</span></a></p>
               <div class="form-actions__buttons">
+                <button class="form-back" type="button">← Back</button>
                 <button class="btn form-submit" type="submit">
                   Send application
                   <span class="arrow" aria-hidden="true">→</span>
                 </button>
               </div>
             </div>
+          </div>
         </form>
       </div>
     </section>
@@ -523,6 +532,85 @@
 
       setActive();
     });
+
+    // The application is a two-step wizard on mobile and one long form on desktop.
+    const applicationForm = document.querySelector(".application-form");
+    if (applicationForm) {
+      const steps = Array.from(applicationForm.querySelectorAll("[data-form-step]"));
+      const nextButton = applicationForm.querySelector(".form-next");
+      const backButton = applicationForm.querySelector(".form-back");
+      const mobile = window.matchMedia("(max-width: 640px)");
+
+      const showStep = (index) => {
+        steps.forEach((step, stepIndex) => {
+          step.hidden = stepIndex !== index;
+        });
+        const current = steps[index];
+        if (current) current.focus({ preventScroll: true });
+      };
+
+      const syncWithViewport = () => {
+        if (mobile.matches) {
+          steps.forEach((step, stepIndex) => {
+            step.hidden = stepIndex !== 0;
+          });
+        } else {
+          steps.forEach((step) => step.removeAttribute("hidden"));
+        }
+      };
+
+      if (nextButton) {
+        nextButton.addEventListener("click", () => {
+          const fields = Array.from(steps[0].querySelectorAll("input, select, textarea"));
+          const invalid = fields.find((field) => !field.checkValidity());
+          if (invalid) {
+            invalid.reportValidity();
+            return;
+          }
+          showStep(1);
+        });
+      }
+
+      if (backButton) {
+        backButton.addEventListener("click", () => showStep(0));
+      }
+
+      mobile.addEventListener("change", syncWithViewport);
+      syncWithViewport();
+    }
+
+    // iOS Safari mishandles anchor jumps and the keyboard scroll while the
+    // root scroller is snapping (WebKit bug 272079): the page can jump to the
+    // fragment and snap back. Pause snapping briefly for anchor navigation,
+    // and while the apply form is focused, so iOS can't snap the page away
+    // from the link target or the focused field. Desktop is unaffected —
+    // the no-snap rules only exist inside the mobile media query.
+    const snapRoot = document.documentElement;
+    let snapPauseTimer = 0;
+
+    const pauseSnap = () => {
+      snapRoot.classList.add("no-snap");
+      window.clearTimeout(snapPauseTimer);
+    };
+
+    const resumeSnap = () => {
+      window.clearTimeout(snapPauseTimer);
+      snapPauseTimer = window.setTimeout(() => {
+        snapRoot.classList.remove("no-snap");
+      }, 600);
+    };
+
+    document.querySelectorAll("a[href^='#']").forEach((link) => {
+      link.addEventListener("click", () => {
+        pauseSnap();
+        resumeSnap();
+      });
+    });
+
+    if (applicationForm) {
+      applicationForm.addEventListener("focusin", pauseSnap);
+      applicationForm.addEventListener("focusout", resumeSnap);
+    }
 
     (() => {
       if (!document.documentElement.classList.contains("motion-ready")) return;
