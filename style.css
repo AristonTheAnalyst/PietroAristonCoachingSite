@@ -1160,9 +1160,12 @@ h3 {
   line-height: 1.4;
 }
 
-/* The booking CTA sits below the two cards, on the paper section bg. */
+/* The booking CTA sits centered below the two cards, on the paper section
+   bg. display:flex makes it block-level — inline-flex ignores auto margins,
+   so without it the button would sit left-aligned. */
 
 .pricing__book {
+  display: flex;
   width: max-content;
   margin: clamp(1.75rem, 3.5vw, 2.5rem) auto 0;
 }
