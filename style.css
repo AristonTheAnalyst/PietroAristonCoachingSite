@@ -2469,8 +2469,8 @@ h3 {
   .hero {
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: calc(100vh - var(--header-h) + 4rem);
+    min-height: calc(100dvh - var(--header-h) + 4rem);
     padding-block: 1.5rem;
   }
 
@@ -2486,7 +2486,7 @@ h3 {
 
   .hero__media {
     flex: 0 0 auto;
-    width: min(100%, 24rem, calc((100svh - 18rem) * 0.885));
+    width: min(100%, 24rem, calc((100svh - var(--header-h) - 18rem) * 0.885));
     height: auto;
     aspect-ratio: 1400 / 1581;
     margin-inline: auto;
@@ -2529,29 +2529,28 @@ h3 {
     gap: 0;
     max-width: none;
     margin-inline: 0;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+    transition: transform 420ms var(--ease-out);
   }
 
-  .transformation__grid::-webkit-scrollbar {
-    display: none;
+  .transformation__grid.is-dragging {
+    transition: none;
   }
 
   .transformation__item {
     flex: 0 0 100%;
+    min-width: 0;
     margin: 0;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
   }
 
   .transformation__item img {
     width: 100%;
-    max-height: calc(100svh - 14rem);
+    max-height: calc(100svh - 16rem);
     height: auto;
     aspect-ratio: 3 / 4;
+    user-select: none;
+    -webkit-user-drag: none;
   }
 
   .transformation__item figcaption {
@@ -2567,11 +2566,23 @@ h3 {
     width: 2.75rem;
     height: 2.75rem;
     padding: 0;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.94);
-    color: var(--ink);
-    box-shadow: 0 0.35rem 1.1rem rgba(0, 0, 0, 0.35);
+    border-radius: 0;
+    background: transparent;
+    color: var(--paper);
+    opacity: 0.55;
+    box-shadow: none;
+    transition: opacity 160ms var(--ease-out);
     z-index: 5;
+  }
+
+  .transformation__carousel .carousel__arrow:hover,
+  .transformation__carousel .carousel__arrow:focus-visible {
+    color: var(--paper);
+    opacity: 1;
+  }
+
+  .transformation__carousel .carousel__arrow:disabled {
+    opacity: 0.2;
   }
 
   .transformation__carousel .carousel__arrow--prev {
@@ -2586,17 +2597,18 @@ h3 {
 
   .transformation__carousel .carousel__arrow svg {
     display: block;
-    width: 1.15rem;
-    height: 1.15rem;
+    width: 1.4rem;
+    height: 1.4rem;
     fill: none;
     stroke: currentColor;
-    stroke-width: 2.4;
+    stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7));
   }
 
   .transformation__carousel .carousel__arrow:focus-visible {
-    outline-color: var(--ink);
+    outline-color: var(--paper);
   }
 
   .feature-band {
@@ -2669,11 +2681,29 @@ h3 {
 
   .pricing-plan,
   .pricing-included {
-    padding: 1.5rem;
+    padding: 1.25rem;
+  }
+
+  .pricing {
+    padding-block: 2.5rem;
+  }
+
+  .pricing .section-heading {
+    margin-bottom: 1.5rem;
+  }
+
+  .pricing-plan__label,
+  .pricing-included h3 {
+    margin-bottom: 1rem;
+  }
+
+  .pricing-list {
+    gap: 0.65rem;
   }
 
   .pricing-plan .btn {
     width: 100%;
+    margin-top: 1.25rem;
   }
 
   .icon-grid {
@@ -2931,28 +2961,23 @@ h3 {
   }
 
   .site-header {
-    display: none;
-  }
-
-  .skip-link:focus {
-    top: 0.9rem;
+    position: static;
   }
 
   html.snap {
     scroll-snap-type: y mandatory;
   }
 
-  html.snap main > .hero {
+  html.snap .site-header {
     scroll-snap-align: start;
-    scroll-snap-stop: always;
   }
 
   html.snap main > .section {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: calc(100vh + 4rem);
+    min-height: calc(100dvh + 4rem);
     scroll-snap-align: center;
     scroll-snap-stop: always;
   }
@@ -2961,6 +2986,10 @@ h3 {
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
   html.snap {
     scroll-snap-type: none;
+  }
+
+  .transformation__grid {
+    transition: none;
   }
 }
 
