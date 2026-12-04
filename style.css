@@ -2532,11 +2532,11 @@ h3 {
   .hero__sub {
     margin-top: 1rem;
     font-size: 1rem;
-    text-align: right;
+    text-align: center;
   }
 
   .hero .btn {
-    align-self: flex-end;
+    align-self: center;
     margin-top: 1rem;
   }
 
