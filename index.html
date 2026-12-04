@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-05-mobile-no-double-tap-zoom">
+  <link rel="stylesheet" href="style.css?v=2026-12-05-mobile-section-motion">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -144,12 +144,6 @@
               <figcaption>Month 14</figcaption>
             </figure>
           </div>
-          <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Previous transformation photo">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"></path></svg>
-          </button>
-          <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Next transformation photo">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"></path></svg>
-          </button>
         </div>
       </div>
     </section>
@@ -499,7 +493,7 @@
         if (!autoEnabled || !mobile.matches || reduceMotion.matches || slides.length < 2 || !inView || document.hidden) return;
         autoTimer = window.setInterval(() => {
           goToSlide(activeIndex + 1, false);
-        }, 3000);
+        }, 2000);
       };
 
       const restartAuto = () => {
@@ -509,6 +503,8 @@
 
       const goToSlide = (index, restart = true) => {
         const count = slides.length;
+        // Track travel direction so the slide motion pushes the right way.
+        carousel.dataset.direction = index > activeIndex ? "next" : "prev";
         activeIndex = ((index % count) + count) % count;
         setActive();
         if (restart) restartAuto();
@@ -517,12 +513,14 @@
       let startX = 0;
       let startY = 0;
       let tracking = false;
+      let swiped = false;
 
       track.addEventListener("pointerdown", (event) => {
         if (!mobile.matches || (event.pointerType === "mouse" && event.button !== 0)) return;
         startX = event.clientX;
         startY = event.clientY;
         tracking = true;
+        swiped = false;
         restartAuto();
       });
 
@@ -533,7 +531,16 @@
         const deltaY = event.clientY - startY;
         if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
           goToSlide(activeIndex + (deltaX < 0 ? 1 : -1));
+          swiped = true;
         }
+      });
+
+      // Tapping anywhere on the photo advances it — the chevrons are gone,
+      // so the whole image is the control. A swipe suppresses the tap.
+      track.addEventListener("click", () => {
+        if (!mobile.matches) return;
+        if (swiped) return;
+        goToSlide(activeIndex + 1);
       });
 
       track.addEventListener("pointercancel", () => {

@@ -716,10 +716,6 @@ h3 {
   color: var(--muted-invert);
 }
 
-.transformation__carousel .carousel__arrow {
-  display: none;
-}
-
 /* Feature cards and statement */
 
 .feature-band {
@@ -2152,6 +2148,57 @@ h3 {
     transition-delay: 400ms;
   }
 
+  /* Section 3 — "Simple is reliable": the heading wipes up into view and
+     the statements follow in sequence, so the quietest section still
+     lands with intention. */
+  .motion-ready #system .section-heading > * {
+    opacity: 0;
+    transform: translateY(1.4rem);
+    transition:
+      opacity 620ms var(--ease-out),
+      transform 680ms var(--ease-out);
+  }
+
+  .motion-ready #system .section-heading h2 {
+    clip-path: inset(0 0 100% 0);
+    transition:
+      opacity 620ms var(--ease-out),
+      transform 680ms var(--ease-out),
+      clip-path 800ms var(--ease-out);
+  }
+
+  .motion-ready #system .section-heading.is-visible > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .motion-ready #system .section-heading.is-visible h2 {
+    clip-path: inset(0);
+  }
+
+  .motion-ready #system .section-heading.is-visible > *:nth-child(2) {
+    transition-delay: 90ms;
+  }
+
+  .motion-ready #system .section-heading.is-visible > *:nth-child(3) {
+    transition-delay: 180ms;
+  }
+
+  .motion-ready #system .section-heading.is-visible > *:nth-child(4) {
+    transition-delay: 270ms;
+  }
+
+  .motion-ready #system .section-heading.is-settled > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .motion-ready #system .section-heading.is-settled h2 {
+    clip-path: inset(0);
+    transition: none;
+  }
+
   .motion-ready [data-reveal]:focus-within {
     opacity: 1;
     transform: none;
@@ -2559,15 +2606,26 @@ h3 {
     margin: 0;
     opacity: 0;
     visibility: hidden;
+    transform: translateX(3%) scale(1.015);
     transition:
-      opacity 380ms var(--ease-out),
-      visibility 0s linear 380ms;
+      opacity 420ms var(--ease-out),
+      transform 560ms var(--ease-out),
+      visibility 0s linear 560ms;
+  }
+
+  /* The slide pushes in the direction of travel; the JS sets the direction
+     attribute on the carousel each step. */
+  .transformation__carousel[data-direction="prev"] .transformation__item {
+    transform: translateX(-3%) scale(1.015);
   }
 
   .transformation__item.is-active {
     opacity: 1;
     visibility: visible;
-    transition: opacity 380ms var(--ease-out);
+    transform: none;
+    transition:
+      opacity 420ms var(--ease-out),
+      transform 560ms var(--ease-out);
   }
 
   .transformation__item img {
@@ -2580,60 +2638,6 @@ h3 {
 
   .transformation__item figcaption {
     margin-top: 0.6rem;
-  }
-
-  .transformation__carousel .carousel__arrow {
-    display: flex;
-    position: absolute;
-    top: 50%;
-    bottom: auto;
-    transform: translateY(-50%);
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0;
-    border-radius: 0;
-    background: transparent;
-    color: var(--ink);
-    opacity: 0.9;
-    box-shadow: none;
-    transition: opacity 160ms var(--ease-out);
-    z-index: 5;
-  }
-
-  .transformation__carousel .carousel__arrow:hover,
-  .transformation__carousel .carousel__arrow:focus-visible {
-    color: var(--ink);
-    opacity: 1;
-  }
-
-  .transformation__carousel .carousel__arrow:disabled {
-    opacity: 0.2;
-  }
-
-  .transformation__carousel .carousel__arrow--prev {
-    left: 0.75rem;
-    right: auto;
-  }
-
-  .transformation__carousel .carousel__arrow--next {
-    right: 0.75rem;
-    left: auto;
-  }
-
-  .transformation__carousel .carousel__arrow svg {
-    display: block;
-    width: 1.4rem;
-    height: 1.4rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    filter: drop-shadow(0 1px 2px rgba(255, 255, 255, 0.65));
-  }
-
-  .transformation__carousel .carousel__arrow:focus-visible {
-    outline-color: var(--paper);
   }
 
   .feature-band {
