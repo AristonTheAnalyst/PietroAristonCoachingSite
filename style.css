@@ -2443,7 +2443,7 @@ h3 {
     flex-direction: column;
     min-height: calc(100vh - var(--header-h) + 9rem);
     min-height: calc(100svh - var(--header-h) + 9rem);
-    padding-block: 1.5rem;
+    padding-block: 1rem;
   }
 
   .hero__grid {
@@ -2452,13 +2452,13 @@ h3 {
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
-    gap: 1.25rem;
+    gap: 1rem;
     min-height: 0;
   }
 
   .hero__media {
     flex: 0 0 auto;
-    width: min(100%, 24rem, calc((100svh - var(--header-h) - 18rem) * 0.885));
+    width: min(calc(100vw - 1.5rem), 24rem, calc((100svh - var(--header-h) - 16.5rem) * 0.885));
     height: auto;
     aspect-ratio: 1400 / 1581;
     margin-inline: auto;
@@ -2484,12 +2484,12 @@ h3 {
   }
 
   .hero__sub {
-    margin-top: 1.25rem;
+    margin-top: 1rem;
     font-size: 1rem;
   }
 
   .hero .btn {
-    margin-top: 1.25rem;
+    margin-top: 1rem;
   }
 
   .transformation__carousel {
