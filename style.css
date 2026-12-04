@@ -1488,51 +1488,6 @@ h3 {
   margin-top: 0.2rem;
 }
 
-.form-step {
-  display: grid;
-  gap: inherit;
-}
-
-.form-step[hidden] {
-  display: none;
-}
-
-.form-step:focus {
-  outline: none;
-}
-
-.form-step__actions {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 0.2rem;
-}
-
-.form-step__actions .btn {
-  min-width: 8.5rem;
-}
-
-.form-back {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3rem;
-  padding: 0.8rem 1.1rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--muted);
-  font-family: var(--font-body);
-  font-size: 0.88rem;
-  font-weight: 500;
-  line-height: 1.2;
-  cursor: pointer;
-}
-
-.form-back:hover {
-  border-color: var(--line-strong);
-  color: var(--ink);
-}
-
 .apply__alt {
   margin: 1.25rem auto 0;
   color: var(--muted);
@@ -2426,10 +2381,6 @@ h3 {
 /* Mobile */
 
 @media (max-width: 640px) {
-  .site-footer {
-    display: none;
-  }
-
   .brand__name {
     font-size: 1.2rem;
   }
@@ -2859,8 +2810,8 @@ h3 {
   }
 
   html.snap .apply .application-form textarea {
-    height: 4rem;
-    min-height: 4rem;
+    height: 3.5rem;
+    min-height: 3.5rem;
   }
 
   html.snap .site-footer {
@@ -2903,8 +2854,8 @@ h3 {
   }
 
   html.snap .apply .application-form textarea {
-    height: 3.5rem;
-    min-height: 3.5rem;
+    height: 3rem;
+    min-height: 3rem;
   }
 }
 
@@ -2915,8 +2866,8 @@ h3 {
   }
 
   html.snap .apply .application-form textarea {
-    height: 4.75rem;
-    min-height: 4.75rem;
+    height: 4.25rem;
+    min-height: 4.25rem;
   }
 }
 
@@ -2926,7 +2877,7 @@ h3 {
   }
 }
 
-/* Mobile full-height sections and snapping */
+/* Mobile layout — static header, normal document flow (no section snapping) */
 
 @media (max-width: 640px) {
   body {
@@ -2940,71 +2891,9 @@ h3 {
   .site-header {
     position: static;
   }
-
-  html.snap {
-    scroll-snap-type: y mandatory;
-  }
-
-  /* iOS gets a JS-driven snap so the native post-gesture glide can't happen. */
-  html.snap.is-ios {
-    scroll-snap-type: none;
-  }
-
-  html.snap .site-header {
-    scroll-snap-align: start;
-  }
-
-  html.snap main > .section {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    position: relative;
-    isolation: isolate;
-    /* Exactly one viewport tall: oversized snap areas confuse WebKit and
-       make iOS land, then slide again. The strip below keeps the section
-       colour behind Safari's collapsing bars without extra snap height. */
-    min-height: 100svh;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
-
-  html.snap main > .section::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 9rem;
-    background: transparent;
-    pointer-events: none;
-    z-index: -1;
-  }
-
-  html.snap #transformation.is-current + .section::before {
-    background: var(--ink);
-  }
-
-  html.snap #system.is-current + .section::before,
-  html.snap #process.is-current + .section::before,
-  html.snap #pricing.is-current + .section::before {
-    background: var(--paper);
-  }
-
-  html.snap #about.is-current + .section::before {
-    background: var(--soft);
-  }
-
-  html.snap main::after {
-    content: "";
-    display: block;
-    height: 9rem;
-    background: var(--soft);
-  }
 }
 
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
-  html.snap {
-    scroll-snap-type: none;
-  }
-
   .transformation__item {
     transition: none;
   }
