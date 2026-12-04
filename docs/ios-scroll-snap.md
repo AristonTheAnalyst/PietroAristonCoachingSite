@@ -116,6 +116,12 @@ This is the entire fix. It is also the entire cost — see trade-offs.
   break `position: fixed` inside it).
 - **IntersectionObserver reveal animations keep working** — intersection is
   computed against the viewport and clipped by the scroller automatically.
+- **Zoom breaks the snap alignment on iOS.** Safari re-anchors the scroller
+  to the tapped point when double-tap zooming, leaving it resting between
+  snap points, and WebKit won't re-snap without a drag. Disable double-tap
+  zoom with `touch-action: manipulation` (pinch zoom stays — Apple ignores
+  `user-scalable=no` for accessibility) and add a `visualViewport` resize
+  heal that nudges the scroller back to the nearest snap point.
 - **Disable snap for very short viewports** (landscape phones, ≤480px tall):
   content exceeds one viewport and mandatory would trap it. Also disable
   under `prefers-reduced-motion`.

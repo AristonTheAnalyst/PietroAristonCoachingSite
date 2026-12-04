@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-05-mobile-hero-centered">
+  <link rel="stylesheet" href="style.css?v=2026-12-05-mobile-no-double-tap-zoom">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -640,6 +640,49 @@
     if (applicationForm) {
       applicationForm.addEventListener("focusin", pauseSnap);
       applicationForm.addEventListener("focusout", resumeSnap);
+    }
+
+    // Zoom on iOS re-anchors the scroller to the tapped point, leaving it
+    // resting between snap points (WebKit only re-snaps after real drags).
+    // After a zoom change settles, nudge the scroller back to the nearest
+    // snap position. Skipped while the form is focused so the keyboard
+    // scroll isn't fought.
+    const healSnap = () => {
+      const scroller = mobileScroll();
+      if (scroller === document.scrollingElement) return;
+      if (document.documentElement.classList.contains("no-snap")) return;
+
+      const scrollerTop = scroller.getBoundingClientRect().top;
+      const tops = [0];
+      document.querySelectorAll("main > .section").forEach((section) => {
+        tops.push(section.getBoundingClientRect().top - scrollerTop + scroller.scrollTop);
+      });
+
+      const y = scroller.scrollTop;
+      let nearest = tops[0];
+      let distance = Infinity;
+      tops.forEach((top) => {
+        const delta = Math.abs(top - y);
+        if (delta < distance) {
+          distance = delta;
+          nearest = top;
+        }
+      });
+
+      if (distance > 2) scroller.scrollTop = nearest;
+    };
+
+    let healTimer = 0;
+    const scheduleHeal = () => {
+      window.clearTimeout(healTimer);
+      healTimer = window.setTimeout(healSnap, 300);
+    };
+
+    if ("visualViewport" in window) {
+      window.visualViewport.addEventListener("resize", scheduleHeal);
+      window.visualViewport.addEventListener("scroll", scheduleHeal);
+    } else {
+      window.addEventListener("resize", scheduleHeal);
     }
 
     // Hero subtitle typewriter: types the highlighted lines one character at

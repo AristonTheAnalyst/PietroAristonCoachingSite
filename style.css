@@ -3002,6 +3002,13 @@ h3 {
     overflow: hidden;
   }
 
+  /* Kill double-tap zoom (it lands the scroller between snap points and
+     WebKit won't re-snap without a drag). Pinch zoom stays — iOS ignores
+     user-scalable=no for accessibility. */
+  html.snap {
+    touch-action: manipulation;
+  }
+
   html.snap .site-scroller {
     height: 100vh;
     height: 100dvh;
