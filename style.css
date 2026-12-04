@@ -2462,6 +2462,10 @@ h3 {
 /* Mobile */
 
 @media (max-width: 640px) {
+  :root {
+    --header-h: 3.5rem;
+  }
+
   .header-inner {
     justify-content: center;
   }
@@ -2517,6 +2521,7 @@ h3 {
   .hero__title {
     font-size: clamp(1.6rem, 9vw, 2.65rem);
     line-height: 1.04;
+    text-align: center;
     white-space: nowrap;
   }
 
