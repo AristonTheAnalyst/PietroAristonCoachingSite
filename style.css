@@ -649,6 +649,29 @@ h3 {
   background: transparent;
 }
 
+.hero__sub-line.is-typing::after {
+  content: "";
+  display: inline-block;
+  width: 0.075em;
+  height: 1.05em;
+  margin-left: 0.1em;
+  background: currentColor;
+  vertical-align: -0.16em;
+  animation: hero-caret 1s steps(1, end) infinite;
+}
+
+@keyframes hero-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
 .hero .btn {
   margin-top: 2rem;
 }
@@ -2492,21 +2515,19 @@ h3 {
   }
 
   .hero__title {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
     font-size: clamp(1.6rem, 9vw, 2.65rem);
     line-height: 1.04;
     white-space: nowrap;
   }
 
-  .hero__title span:last-child {
-    align-self: flex-end;
+  .hero__title span {
+    display: inline-block;
   }
 
   .hero__sub {
     margin-top: 1rem;
     font-size: 1rem;
+    text-align: right;
   }
 
   .hero .btn {

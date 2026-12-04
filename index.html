@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-05-mobile-hero">
+  <link rel="stylesheet" href="style.css?v=2026-12-05-mobile-hero-typed">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -114,9 +114,9 @@
             <span>Beyond</span>
             <span>coaching</span>
           </h1>
-          <p class="hero__sub">
+          <p class="hero__sub" data-typewriter>
             <span class="sr-only">Your training is a story we'll be writing together. Let's make it one worth telling.</span>
-            <span class="hero__sub-typed" aria-hidden="true"><span class="hero__sub-line">Your training is a story we'll be writing together.</span><br><span class="hero__sub-line">Let's make it one worth telling.</span></span>
+            <span class="hero__sub-typed" aria-hidden="true"><span class="hero__sub-line" data-text="Your training is a story we'll be writing together.">Your training is a story we'll be writing together.</span><br><span class="hero__sub-line" data-text="Let's make it one worth telling.">Let's make it one worth telling.</span></span>
           </p>
           <a class="btn" href="#apply">Apply now <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span></a>
         </div>
@@ -641,6 +641,55 @@
       applicationForm.addEventListener("focusin", pauseSnap);
       applicationForm.addEventListener("focusout", resumeSnap);
     }
+
+    // Hero subtitle typewriter: types the highlighted lines one character at
+    // a time, with a blinking caret on the active line. Bails under
+    // reduced motion (the full text simply stays visible).
+    (() => {
+      const sub = document.querySelector("[data-typewriter]");
+      if (!sub) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const lines = Array.from(sub.querySelectorAll(".hero__sub-line"));
+      if (!lines.length) return;
+
+      const texts = lines.map((line) => line.dataset.text || line.textContent || "");
+      lines.forEach((line) => {
+        line.textContent = "";
+      });
+
+      const charDelay = 27;
+      const lineDelay = 380;
+      let lineIndex = 0;
+      let charIndex = 0;
+
+      const type = () => {
+        const line = lines[lineIndex];
+        const text = texts[lineIndex];
+        if (!line || !text) return;
+
+        if (charIndex === 0) {
+          if (lineIndex > 0) lines[lineIndex - 1].classList.remove("is-typing");
+          line.classList.add("is-typing");
+        }
+
+        charIndex += 1;
+        line.textContent = text.slice(0, charIndex);
+
+        if (charIndex < text.length) {
+          window.setTimeout(type, charDelay);
+          return;
+        }
+
+        if (lineIndex < lines.length - 1) {
+          lineIndex += 1;
+          charIndex = 0;
+          window.setTimeout(type, lineDelay);
+        }
+      };
+
+      window.setTimeout(type, 700);
+    })();
 
     (() => {
       if (!document.documentElement.classList.contains("motion-ready")) return;
