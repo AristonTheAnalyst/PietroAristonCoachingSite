@@ -2469,8 +2469,8 @@ h3 {
   .hero {
     display: flex;
     flex-direction: column;
-    min-height: calc(100vh - var(--header-h));
-    min-height: calc(100lvh - var(--header-h));
+    min-height: 100vh;
+    min-height: 100dvh;
     padding-block: 1.5rem;
   }
 
@@ -2486,7 +2486,7 @@ h3 {
 
   .hero__media {
     flex: 0 0 auto;
-    width: min(100%, 24rem, calc((100svh - var(--header-h) - 18rem) * 0.885));
+    width: min(100%, 24rem, calc((100svh - 18rem) * 0.885));
     height: auto;
     aspect-ratio: 1400 / 1581;
     margin-inline: auto;
@@ -2683,6 +2683,18 @@ h3 {
   .application-form {
     padding: 1.25rem;
     gap: 1.35rem;
+  }
+
+  .apply {
+    padding-block: 2.5rem;
+  }
+
+  .apply .section-heading {
+    margin-bottom: 1.5rem;
+  }
+
+  .apply .field textarea {
+    min-height: 4.5rem;
   }
 
   .form-submit {
@@ -2919,33 +2931,29 @@ h3 {
   }
 
   .site-header {
-    position: static;
+    display: none;
+  }
+
+  .skip-link:focus {
+    top: 0.9rem;
   }
 
   html.snap {
     scroll-snap-type: y mandatory;
   }
 
-  html.snap.snap-off {
-    scroll-snap-type: none;
-  }
-
-  html.snap .site-header {
+  html.snap main > .hero {
     scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
 
-  html.snap main > .section:not(.apply) {
+  html.snap main > .section {
     display: flex;
     flex-direction: column;
     justify-content: center;
     min-height: 100vh;
-    min-height: 100lvh;
+    min-height: 100dvh;
     scroll-snap-align: center;
-    scroll-snap-stop: always;
-  }
-
-  html.snap main > .apply {
-    scroll-snap-align: start;
     scroll-snap-stop: always;
   }
 }

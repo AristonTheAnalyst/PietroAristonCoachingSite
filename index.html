@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-04-mobile-hero-16">
+  <link rel="stylesheet" href="style.css?v=2026-12-04-mobile-hero-19">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -569,28 +569,6 @@
         backButton.addEventListener("click", () => showStep(0));
       }
     }
-
-    (() => {
-      const mobile = window.matchMedia("(max-width: 640px)");
-      const apply = document.getElementById("apply");
-      if (!apply || !("IntersectionObserver" in window)) return;
-
-      const root = document.documentElement;
-      const observer = new IntersectionObserver((entries) => {
-        if (!mobile.matches) {
-          root.classList.remove("snap-off");
-          return;
-        }
-        entries.forEach((entry) => {
-          root.classList.toggle("snap-off", entry.isIntersecting);
-        });
-      }, { threshold: 0.35 });
-
-      observer.observe(apply);
-      mobile.addEventListener("change", () => {
-        if (!mobile.matches) root.classList.remove("snap-off");
-      });
-    })();
 
     (() => {
       if (!document.documentElement.classList.contains("motion-ready")) return;
