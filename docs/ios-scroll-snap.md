@@ -159,9 +159,10 @@ Never debug snap on the real page. Build a bare test page first:
   helper picks the active scroller; `#top` clicks intercepted; snap paused
   during anchor jumps and form focus (`no-snap` class).
 - **Keyboard + apply form (mobile) — superseded, kept as reference:** the
-  apply form was replaced by a direct Calendly booking CTA (the intake
-  questions now live in Calendly's invitee form), so the keyboard handling
-  code was removed with it. If a form ever returns, re-apply this recipe:
+  apply form was replaced by a full-bleed photo section; the booking CTA
+  (Calendly) lives in the pricing section, and the intake questions live
+  in Calendly's invitee form, so the keyboard handling code was removed
+  with the form. If a form ever returns, re-apply this recipe:
   the last section has no scroll slack below it, so WebKit can't scroll the
   scroller to lift a focused field above the keyboard — and iOS ignores
   `overflow:hidden` on html/body for keyboard avoidance, so it scrolls the
@@ -184,8 +185,9 @@ Never debug snap on the real page. Build a bare test page first:
   259770).
 - `style.css` — mobile block under `html.snap`: inner scroller, one
   viewport per section (`100vh` → `100dvh`), footer hidden under snap,
-  bottom-overscroll reveal painted paper to match the apply section,
-  snap off for ≤480px-tall viewports and `prefers-reduced-motion`.
+  bottom-overscroll reveal painted ink to match the grayscale back photo
+  that now ends the page, snap off for ≤480px-tall viewports and
+  `prefers-reduced-motion`.
   The hero is deliberately **not** a snap target: the static header's
   snap point at scroll 0 is the home view (header + hero together), so a
   swipe up from section 2 lands on it instead of a header-less hero.
