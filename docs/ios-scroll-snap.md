@@ -168,7 +168,10 @@ Never debug snap on the real page. Build a bare test page first:
   all, and pads the scroller's bottom by the keyboard height (estimated on
   focusin, refined from `visualViewport` resize/scroll) so WebKit scrolls
   the scroller instead; a debounced one-shot nudge (after the keyboard
-  settles) keeps the focused field above the keyboard.
+  settles) keeps the focused field above the keyboard, and a scroll clamp
+  keeps the user from scrolling into the padding — the blank "no man's
+  land" — below the last section while the keyboard or select picker is
+  up.
   On blur the class and padding are removed once the keyboard has closed,
   the document is re-pinned (iOS can re-scroll it asynchronously during
   dismissal), the scroller is clamped past any over-scroll, and `healSnap`

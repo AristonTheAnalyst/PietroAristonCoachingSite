@@ -735,11 +735,26 @@
         settleKeyboardLayout();
       };
 
+      // While the keyboard (or the native select picker) is up, the padding
+      // adds scrollable space below the last section. That space only exists
+      // to make the reveal scroll possible — the user must never be able to
+      // dwell in it, or a hard scroll shows a blank "no man's land" below
+      // the form. Clamp the scroller to the position where the content's
+      // bottom edge meets the top of the keyboard; anything past it is
+      // native rubber-band, which paints paper to match the section.
+      const clampToContent = () => {
+        if (!keyboardActive || !siteScrollerEl || !vv) return;
+        const padding = parseFloat(siteScrollerEl.style.paddingBottom) || 0;
+        const contentMax = siteScrollerEl.scrollHeight - padding - vv.height;
+        if (siteScrollerEl.scrollTop > contentMax) siteScrollerEl.scrollTop = contentMax;
+      };
+
       const restoreScroller = () => {
         window.clearTimeout(keyboardRestoreTimer);
         window.clearTimeout(keyboardSettleTimer);
         keyboardRestoreTimer = 0;
         window.removeEventListener("scroll", pinDocument);
+        if (siteScrollerEl) siteScrollerEl.removeEventListener("scroll", clampToContent);
         pinDocument();
         snapRoot.classList.remove("kb-open");
         if (siteScrollerEl) {
@@ -780,6 +795,7 @@
         if (vv) vv.removeEventListener("resize", restoreWhenKeyboardCloses);
         snapRoot.classList.add("kb-open");
         window.addEventListener("scroll", pinDocument, { passive: true });
+        siteScrollerEl.addEventListener("scroll", clampToContent, { passive: true });
         pinDocument();
         if (vv) {
           vv.addEventListener("resize", fitScrollerToKeyboard);
