@@ -47,6 +47,35 @@
       background: #111827;
       scroll-snap-align: start;
     }
+
+    /* ?scroller=inner — move snapping off the document scroller and onto an
+       inner overflow container. iOS never retracts the URL bar for inner
+       scrollers, so the viewport cannot change mid-swipe and WebKit's
+       stale-snap-index bugs around the collapsing bars are bypassed. */
+    html[data-scroller="inner"] {
+      scroll-snap-type: none;
+    }
+
+    html[data-scroller="inner"],
+    html[data-scroller="inner"] body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    html[data-scroller="inner"] .scroller {
+      height: 100vh;
+      height: 100dvh;
+      overflow-y: auto;
+      scroll-snap-type: y proximity;
+    }
+
+    html[data-scroller="inner"][data-snap="mandatory"] .scroller {
+      scroll-snap-type: y mandatory;
+    }
+
+    html[data-scroller="inner"][data-snap="none"] .scroller {
+      scroll-snap-type: none;
+    }
   </style>
 </head>
 <body>
@@ -76,10 +105,21 @@
         : "dvh";
     }
 
+    if (params.get("scroller") === "inner") {
+      root.dataset.scroller = "inner";
+      const scroller = document.createElement("div");
+      scroller.className = "scroller";
+      Array.from(document.querySelectorAll("body > section")).forEach((section) => {
+        scroller.appendChild(section);
+      });
+      document.body.appendChild(scroller);
+    }
+
     if (params.has("header")) {
       const header = document.createElement("div");
       header.className = "test-header";
-      document.body.prepend(header);
+      const target = document.querySelector(".scroller") || document.body;
+      target.prepend(header);
     }
   </script>
 </body>
