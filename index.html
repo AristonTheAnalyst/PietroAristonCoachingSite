@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-04-mobile-hero-26">
+  <link rel="stylesheet" href="style.css?v=2026-12-04-mobile-snap-fit-1">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -412,6 +412,38 @@
     window.addEventListener("scroll", updateBottomBounce, { passive: true });
     window.addEventListener("resize", updateBottomBounce, { passive: true });
     updateBottomBounce();
+
+    const snapSections = Array.from(document.querySelectorAll("main > .section"));
+    if (snapSections.length) {
+      let currentSection = null;
+      let snapTicking = false;
+      const markCurrentSection = () => {
+        const y = window.scrollY;
+        let nearest = null;
+        let nearestDistance = Infinity;
+        snapSections.forEach((section) => {
+          const distance = Math.abs(section.offsetTop - y);
+          if (distance < nearestDistance) {
+            nearestDistance = distance;
+            nearest = section;
+          }
+        });
+        if (nearest === currentSection) return;
+        snapSections.forEach((section) => section.classList.toggle("is-current", section === nearest));
+        currentSection = nearest;
+      };
+      const onSnapScroll = () => {
+        if (snapTicking) return;
+        snapTicking = true;
+        requestAnimationFrame(() => {
+          markCurrentSection();
+          snapTicking = false;
+        });
+      };
+      window.addEventListener("scroll", onSnapScroll, { passive: true });
+      window.addEventListener("resize", onSnapScroll, { passive: true });
+      markCurrentSection();
+    }
 
     const navDrawer = document.querySelector(".nav-drawer");
     document.querySelectorAll(".nav-drawer a").forEach((link) => {

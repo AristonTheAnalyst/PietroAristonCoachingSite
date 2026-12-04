@@ -2597,7 +2597,7 @@ h3 {
   }
 
   .section {
-    padding-block: 3.5rem;
+    padding-block: 3rem;
   }
 
   .section-heading:not(.section-heading--solo) {
@@ -2953,19 +2953,45 @@ h3 {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: calc(100vh + 9rem);
-    min-height: calc(100svh + 9rem);
-    /* Start alignment keeps the snap point at a fixed document position.
-       Centered alignment is recomputed against Safari's dynamic scrollport,
-       which makes iOS land, then slide again as the bars collapse. */
-    padding-block-end: calc(3.5rem + 9rem);
+    position: relative;
+    isolation: isolate;
+    /* Exactly one viewport tall: oversized snap areas confuse WebKit and
+       make iOS land, then slide again. The strip below keeps the section
+       colour behind Safari's collapsing bars without extra snap height. */
+    min-height: 100svh;
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
 
-  html.snap main > .section.pricing,
-  html.snap main > .section.apply {
-    padding-block-end: calc(2.5rem + 9rem);
+  html.snap main > .section::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 9rem;
+    background: transparent;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  html.snap #transformation.is-current + .section::before {
+    background: var(--ink);
+  }
+
+  html.snap #system.is-current + .section::before,
+  html.snap #process.is-current + .section::before,
+  html.snap #pricing.is-current + .section::before {
+    background: var(--paper);
+  }
+
+  html.snap #about.is-current + .section::before {
+    background: var(--soft);
+  }
+
+  html.snap main::after {
+    content: "";
+    display: block;
+    height: 9rem;
+    background: var(--soft);
   }
 }
 
