@@ -185,9 +185,9 @@ Never debug snap on the real page. Build a bare test page first:
   259770).
 - `style.css` — mobile block under `html.snap`: inner scroller, one
   viewport per section (`100vh` → `100dvh`), footer hidden under snap,
-  bottom-overscroll reveal painted ink to match the grayscale back photo
-  that now ends the page, snap off for ≤480px-tall viewports and
-  `prefers-reduced-motion`.
+  bottom-overscroll reveal painted soft to match the apply section's
+  background (photo + "My Projects" card ends the page), snap off for
+  ≤480px-tall viewports and `prefers-reduced-motion`.
   The hero is deliberately **not** a snap target: the static header's
   snap point at scroll 0 is the home view (header + hero together), so a
   swipe up from section 2 lands on it instead of a header-less hero.

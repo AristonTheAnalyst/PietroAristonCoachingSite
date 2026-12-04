@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-05-apply-photo-section">
+  <link rel="stylesheet" href="style.css?v=2026-12-05-my-projects">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -206,7 +206,7 @@
     <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
       <div class="container">
         <header class="section-heading section-heading--center" data-reveal>
-          <h2 id="pricing-title">Strength and Hypertrophy Coaching</h2>
+          <h2 id="pricing-title">Online Coaching</h2>
         </header>
 
         <!-- TODO: confirm cancellation policy before publishing. -->
@@ -217,10 +217,6 @@
               <li><span aria-hidden="true"></span>A 20-minute consultation call</li>
               <li><span aria-hidden="true"></span>A personalised goal plan for the first month</li>
             </ul>
-            <a class="btn btn--light" href="https://calendly.com/pietroaristonlol/new-meeting" target="_blank" rel="noopener noreferrer">
-              Book your intro call
-              <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span>
-            </a>
           </div>
 
           <div class="pricing-included">
@@ -234,12 +230,33 @@
             </ul>
           </div>
         </div>
+
+        <a class="btn pricing__book" href="https://calendly.com/pietroaristonlol/new-meeting" target="_blank" rel="noopener noreferrer" data-reveal>
+          Book your intro call
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+        </a>
       </div>
     </section>
 
 
-    <section class="section apply" id="apply" aria-label="Coach's back physique">
-      <img class="apply__photo" src="assets/back-photo.jpg" alt="Coach's back physique" width="800" height="1000" loading="lazy" decoding="async" data-reveal>
+    <section class="section apply" id="apply" aria-labelledby="apply-title">
+      <div class="container">
+        <header class="section-heading section-heading--center" data-reveal>
+          <h2 id="apply-title">My Projects</h2>
+        </header>
+
+        <div class="apply__media" data-reveal>
+          <img class="apply__photo" src="assets/back-photo.jpg" alt="Coach's back physique" width="800" height="1000" loading="lazy" decoding="async">
+        </div>
+
+        <div class="projects-card" data-reveal>
+          <ul class="projects-list">
+            <li>Ariston's Training</li>
+            <li>Ariston's Thoughts</li>
+            <li>Lambda Training</li>
+          </ul>
+        </div>
+      </div>
     </section>
   </main>
 

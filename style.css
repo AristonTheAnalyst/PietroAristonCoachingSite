@@ -1160,12 +1160,11 @@ h3 {
   line-height: 1.4;
 }
 
-.pricing-plan .btn {
-  margin-top: 2rem;
-}
+/* The booking CTA sits below the two cards, on the paper section bg. */
 
-.pricing-plan :focus-visible {
-  outline-color: var(--paper);
+.pricing__book {
+  width: max-content;
+  margin: clamp(1.75rem, 3.5vw, 2.5rem) auto 0;
 }
 
 .pricing-included {
@@ -1394,20 +1393,63 @@ h3 {
   background: var(--ink);
 }
 
-/* The last section is a full-bleed photo — the booking CTA lives in the
-   pricing section above it. */
+/* Last section: the framed back photo beside a "My Projects" card.
+   The booking CTA lives in the pricing section above it. */
 
 .apply {
-  padding: 0;
+  background: var(--soft);
+}
+
+.apply__media {
+  max-width: 26rem;
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
 }
 
 .apply__photo {
   display: block;
   width: 100%;
-  height: clamp(24rem, 60vw, 40rem);
+  height: auto;
   object-fit: cover;
   object-position: 50% 30%;
   filter: grayscale(1);
+}
+
+.projects-card {
+  max-width: 26rem;
+  margin: 1.25rem auto 0;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.05);
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projects-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.projects-list li::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  background: var(--ink);
 }
 
 /* Footer */
@@ -2513,13 +2555,27 @@ h3 {
     gap: 0.65rem;
   }
 
-  .pricing-plan .btn {
+  .pricing__book {
     width: 100%;
-    margin-top: 1.25rem;
   }
 
   .icon-grid {
     gap: 1.25rem 1rem;
+  }
+
+  /* My Projects: the photo and card stack under the heading and must fit
+     one snap viewport, so the photo is capped. */
+  .apply .section-heading {
+    margin-bottom: 1.25rem;
+  }
+
+  .apply__media {
+    max-width: min(100%, 15rem);
+  }
+
+  .apply .projects-card {
+    margin-top: 1rem;
+    padding: 1.25rem;
   }
 
   .footer__bottom {
@@ -2610,20 +2666,50 @@ h3 {
     flex-direction: column;
     justify-content: center;
     min-height: calc(100svh - var(--header-h));
-    padding-block: 0;
+    padding-block: clamp(1.5rem, 4vh, 3rem);
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
 
-  /* The apply section is just the full-bleed back photo now. */
-  html.snap .apply__photo {
-    flex: 1 1 0;
+  html.snap .apply .container {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-areas:
+      "head head"
+      "media card";
+    gap: 1.375rem clamp(2rem, 4vw, 4rem);
+    align-items: stretch;
+  }
+
+  html.snap .apply .section-heading {
+    grid-area: head;
+    max-width: none;
+    margin: 0;
+    text-align: center;
+  }
+
+  html.snap .apply__media {
+    position: relative;
+    grid-area: media;
+    max-width: none;
+    margin: 0;
     min-height: 0;
+  }
+
+  html.snap .apply__photo {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: auto;
-    object-fit: cover;
-    object-position: 50% 30%;
-    filter: grayscale(1);
+    height: 100%;
+  }
+
+  html.snap .projects-card {
+    grid-area: card;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: none;
+    margin: 0;
   }
 
   html.snap .site-footer {
@@ -2740,10 +2826,10 @@ h3 {
     display: none;
   }
 
-  /* The mobile page ends on the grayscale back photo, so the iOS
-     overscroll reveal paints ink to match it. */
+  /* The mobile page ends on the soft apply section (photo + projects
+     card), so the iOS overscroll reveal paints soft to match it. */
   html.is-at-bottom {
-    background: var(--ink);
+    background: var(--soft);
   }
 }
 
@@ -2775,8 +2861,25 @@ h3 {
     gap: 0.35rem;
   }
 
-  html.snap .pricing-plan .btn {
+  html.snap .pricing__book {
+    margin-top: 1rem;
+  }
+
+  html.snap .apply .section-heading {
+    margin-bottom: 0.5rem;
+  }
+
+  html.snap .apply__media {
+    max-width: min(100%, 11rem);
+  }
+
+  html.snap .apply .projects-card {
     margin-top: 0.75rem;
+    padding: 1rem;
+  }
+
+  html.snap .projects-list {
+    gap: 0.5rem;
   }
 }
 
