@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-04-mobile-hero-19">
+  <link rel="stylesheet" href="style.css?v=2026-12-04-mobile-hero-23">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -225,7 +225,7 @@
             </ul>
             <a class="btn btn--light" href="BOOKING_URL" target="_blank" rel="noopener noreferrer">
               Book your intro call
-              <span class="arrow" aria-hidden="true">↗</span>
+              <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span>
             </a>
           </div>
 
@@ -432,29 +432,28 @@
 
       const prev = carousel.querySelector(".carousel__arrow--prev");
       const next = carousel.querySelector(".carousel__arrow--next");
+      const autoEnabled = carousel.hasAttribute("data-carousel-auto");
+      const mobile = window.matchMedia("(max-width: 640px)");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
       carousel.classList.add("is-ready");
-      let frame = 0;
       let activeIndex = 0;
+      let autoTimer = 0;
+      let inView = true;
+
+      const slideWidth = () => track.clientWidth;
+
+      const applyTransform = () => {
+        if (!mobile.matches) {
+          track.style.transform = "";
+          return;
+        }
+        track.style.transform = `translate3d(${-activeIndex * slideWidth()}px, 0, 0)`;
+      };
 
       const setActive = () => {
-        const trackCenter = track.getBoundingClientRect().left + track.clientWidth / 2;
-        let active = 0;
-        let shortest = Infinity;
-
-        slides.forEach((slide, index) => {
-          const bounds = slide.getBoundingClientRect();
-          const distance = Math.abs(bounds.left + bounds.width / 2 - trackCenter);
-          if (distance < shortest) {
-            shortest = distance;
-            active = index;
-          }
-        });
-
-        activeIndex = active;
-
         dots.forEach((dot, index) => {
-          const isActive = index === active;
+          const isActive = index === activeIndex;
           dot.classList.toggle("is-active", isActive);
           dot.setAttribute("aria-pressed", String(isActive));
         });
@@ -463,28 +462,6 @@
         if (prev) prev.disabled = isStatic;
         if (next) next.disabled = isStatic;
       };
-
-      const scrollToSlide = (index) => {
-        const slide = slides[index];
-        if (!slide) return;
-        const gutter = parseFloat(window.getComputedStyle(slide).marginLeft) || 0;
-        const left = slide.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft - gutter;
-        track.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
-      };
-
-      const onScroll = () => {
-        if (frame) return;
-        frame = requestAnimationFrame(() => {
-          setActive();
-          frame = 0;
-        });
-      };
-
-      const autoEnabled = carousel.hasAttribute("data-carousel-auto");
-      const mobile = window.matchMedia("(max-width: 640px)");
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      let autoTimer = 0;
-      let inView = true;
 
       const stopAuto = () => {
         if (autoTimer) {
@@ -497,7 +474,7 @@
         stopAuto();
         if (!autoEnabled || !mobile.matches || reduceMotion.matches || slides.length < 2 || !inView || document.hidden) return;
         autoTimer = window.setInterval(() => {
-          scrollToSlide((activeIndex + 1) % slides.length);
+          goToSlide(activeIndex + 1, false);
         }, 3000);
       };
 
@@ -506,14 +483,76 @@
         startAuto();
       };
 
-      const goToSlide = (index) => {
+      const goToSlide = (index, restart = true) => {
         const count = slides.length;
-        scrollToSlide(((index % count) + count) % count);
-        restartAuto();
+        activeIndex = ((index % count) + count) % count;
+        applyTransform();
+        setActive();
+        if (restart) restartAuto();
       };
 
-      track.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", onScroll, { passive: true });
+      let pointerId = null;
+      let startX = 0;
+      let startY = 0;
+      let dragging = false;
+
+      track.addEventListener("pointerdown", (event) => {
+        if (!mobile.matches || (event.pointerType === "mouse" && event.button !== 0)) return;
+        pointerId = event.pointerId;
+        startX = event.clientX;
+        startY = event.clientY;
+        dragging = false;
+        restartAuto();
+      });
+
+      track.addEventListener("pointermove", (event) => {
+        if (pointerId !== event.pointerId) return;
+        const rawX = event.clientX - startX;
+        const rawY = event.clientY - startY;
+
+        if (!dragging) {
+          if (Math.abs(rawX) < 10 || Math.abs(rawX) <= Math.abs(rawY)) return;
+          dragging = true;
+          track.classList.add("is-dragging");
+          if (track.setPointerCapture) track.setPointerCapture(event.pointerId);
+        }
+
+        const atStart = activeIndex === 0 && rawX > 0;
+        const atEnd = activeIndex === slides.length - 1 && rawX < 0;
+        const dragX = atStart || atEnd ? rawX * 0.3 : rawX;
+        track.style.transform = `translate3d(${-activeIndex * slideWidth() + dragX}px, 0, 0)`;
+        event.preventDefault();
+      }, { passive: false });
+
+      const endDrag = (event, cancelled) => {
+        if (pointerId !== event.pointerId) return;
+        pointerId = null;
+        if (!dragging) return;
+        dragging = false;
+        track.classList.remove("is-dragging");
+
+        const distance = event.clientX - startX;
+        const threshold = Math.max(40, slideWidth() * 0.15);
+        const target = activeIndex + (distance < 0 ? 1 : -1);
+
+        if (!cancelled && Math.abs(distance) > threshold && target >= 0 && target < slides.length) {
+          goToSlide(target);
+        } else {
+          goToSlide(activeIndex);
+        }
+      };
+
+      track.addEventListener("pointerup", (event) => endDrag(event, false));
+      track.addEventListener("pointercancel", (event) => endDrag(event, true));
+
+      let resizeFrame = 0;
+      window.addEventListener("resize", () => {
+        if (resizeFrame) return;
+        resizeFrame = requestAnimationFrame(() => {
+          applyTransform();
+          resizeFrame = 0;
+        });
+      }, { passive: true });
 
       dots.forEach((dot, index) => {
         dot.addEventListener("click", () => goToSlide(index));
@@ -529,13 +568,17 @@
             restartAuto();
           }, { threshold: 0.5 }).observe(carousel);
         }
-        mobile.addEventListener("change", restartAuto);
+        mobile.addEventListener("change", () => {
+          applyTransform();
+          setActive();
+          restartAuto();
+        });
         reduceMotion.addEventListener("change", restartAuto);
         document.addEventListener("visibilitychange", restartAuto);
-        track.addEventListener("pointerdown", restartAuto, { passive: true });
         startAuto();
       }
 
+      applyTransform();
       setActive();
     });
 
