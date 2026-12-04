@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pietroariston.com/sitemap.xml
+Sitemap: https://aristonstraining.com/sitemap.xml
