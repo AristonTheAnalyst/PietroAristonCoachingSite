@@ -690,6 +690,7 @@
       const vv = "visualViewport" in window ? window.visualViewport : null;
       let keyboardActive = false;
       let keyboardRestoreTimer = 0;
+      let keyboardRevealTimer = 0;
 
       const pinDocument = () => {
         window.scrollTo(0, 0);
@@ -697,13 +698,19 @@
       };
 
       // Fallback if WebKit's own keyboard-avoidance scroll under-scrolls:
-      // nudge the scroller so the focused field clears the keyboard.
+      // one instant nudge once the keyboard has settled, so the focused
+      // field clears it. Debounced — nudging on every viewport frame while
+      // the keyboard animates in made the page creep along behind it.
       const revealFocusedField = () => {
-        const field = document.activeElement;
-        if (!field || !applicationForm.contains(field) || !siteScrollerEl || !vv) return;
-        if (vv.height >= window.innerHeight) return;
-        const over = field.getBoundingClientRect().bottom - (vv.offsetTop + vv.height) + 8;
-        if (over > 0) siteScrollerEl.scrollTop += over;
+        window.clearTimeout(keyboardRevealTimer);
+        keyboardRevealTimer = window.setTimeout(() => {
+          if (!keyboardActive) return;
+          const field = document.activeElement;
+          if (!field || !applicationForm.contains(field) || !siteScrollerEl || !vv) return;
+          if (vv.height >= window.innerHeight) return;
+          const over = field.getBoundingClientRect().bottom - (vv.offsetTop + vv.height) + 8;
+          if (over > 0) siteScrollerEl.scrollTop += over;
+        }, 250);
       };
 
       const fitScrollerToKeyboard = () => {
@@ -721,6 +728,7 @@
 
       const restoreScroller = () => {
         window.clearTimeout(keyboardRestoreTimer);
+        window.clearTimeout(keyboardRevealTimer);
         keyboardRestoreTimer = 0;
         window.removeEventListener("scroll", pinDocument);
         pinDocument();
