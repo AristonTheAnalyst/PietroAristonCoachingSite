@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /scroll-snapping-test
 Allow: /
 
 Sitemap: https://aristonstraining.com/sitemap.xml
