@@ -324,6 +324,20 @@ button {
   color: var(--paper);
 }
 
+/* White button on light backgrounds: paper fill, ink border and text.
+   The inverse of .btn — hover fills ink. */
+
+.btn--paper {
+  border-color: var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.btn--paper:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
 .arrow {
   display: inline-block;
   font-size: 0.95rem;
@@ -643,6 +657,28 @@ h3 {
   color: var(--paper);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+}
+
+/* The same black-highlight "typed" look for lines that are already fully
+   typed — .is-caret keeps the blinking caret after the last character. */
+
+.typed-line {
+  padding: 0.1em 0.32em;
+  background: var(--ink);
+  color: var(--paper);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.typed-line.is-caret::after {
+  content: "";
+  display: inline-block;
+  width: 0.075em;
+  height: 1.05em;
+  margin-left: 0.1em;
+  background: currentColor;
+  vertical-align: -0.16em;
+  animation: hero-caret 1s steps(1, end) infinite;
 }
 
 .hero__sub-line:empty {
@@ -1795,6 +1831,22 @@ h3 {
     scroll-behavior: smooth;
   }
 
+  /* The white CTA buttons' arrows bob gently toward the action. */
+  .btn--paper .arrow {
+    animation: arrow-bob 1.6s var(--ease-out) infinite;
+  }
+
+  @keyframes arrow-bob {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+
+    50% {
+      transform: translateX(4px);
+    }
+  }
+
   .btn {
     transition:
       background-color var(--motion-fast) var(--ease-out),
@@ -2089,6 +2141,10 @@ h3 {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .typed-line.is-caret::after {
+    animation: none;
   }
 }
 
@@ -2555,7 +2611,7 @@ h3 {
   }
 
   .pricing-list {
-    gap: 0.65rem;
+    gap: 1rem;
   }
 
   .pricing__book {
@@ -2573,7 +2629,7 @@ h3 {
   }
 
   .apply__media {
-    max-width: min(100%, 15rem);
+    max-width: min(100%, 19rem);
   }
 
   .apply .projects-card {
@@ -2699,11 +2755,12 @@ h3 {
     min-height: 0;
   }
 
+  /* The photo shows at its natural 4:5 aspect, never cropped — the card
+     stretches to the photo's height, not the other way around. */
   html.snap .apply__photo {
-    position: absolute;
-    inset: 0;
+    position: static;
     width: 100%;
-    height: 100%;
+    height: auto;
   }
 
   html.snap .projects-card {
@@ -2861,7 +2918,7 @@ h3 {
   }
 
   html.snap .pricing-list {
-    gap: 0.35rem;
+    gap: 0.65rem;
   }
 
   html.snap .pricing__book {
@@ -2873,7 +2930,7 @@ h3 {
   }
 
   html.snap .apply__media {
-    max-width: min(100%, 11rem);
+    max-width: min(100%, 14rem);
   }
 
   html.snap .apply .projects-card {
