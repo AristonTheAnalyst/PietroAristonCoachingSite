@@ -3004,6 +3004,13 @@ h3 {
   html.snap .site-footer {
     display: none;
   }
+
+  /* Desktop bounces into an ink footer at the bottom of the document, so
+     html.is-at-bottom paints the overscroll area ink. The mobile page ends
+     on the paper apply section — the iOS overscroll reveal matches it. */
+  html.is-at-bottom {
+    background: var(--paper);
+  }
 }
 
 /* Very short screens (landscape phones): content can exceed one viewport and

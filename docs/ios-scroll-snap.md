@@ -131,8 +131,9 @@ Never debug snap on the real page. Build a bare test page first:
   `?unit=vh|lvh|dvh`, `?scroller=inner` (the working architecture),
   `?header` (fake 88px static header). One variable per run; compare on the
   actual device.
-- This repo keeps such a page live at `/scroll-snapping-test`
-  (unlinked, `noindex`). Iterate there; port only the config that survives.
+- This project used a throwaway copy at `/scroll-snapping-test` during
+  debugging and removed it once the fix shipped; rebuild one the same way
+  whenever snap misbehaves on device.
 
 ## Support data
 
@@ -153,6 +154,6 @@ Never debug snap on the real page. Build a bare test page first:
   during anchor jumps and form focus (`no-snap` class).
 - `style.css` — mobile block under `html.snap`: inner scroller, one
   viewport per section (`100vh` → `100dvh`), footer hidden under snap,
+  bottom-overscroll reveal painted paper to match the apply section,
   snap off for ≤480px-tall viewports and `prefers-reduced-motion`.
   Desktop (≥901px, root-scroller snap) is untouched.
-- `scroll-snapping-test.html` — the bare diagnostic page with the knobs.

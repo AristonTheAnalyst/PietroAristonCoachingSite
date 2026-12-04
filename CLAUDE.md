@@ -12,9 +12,10 @@ touching mobile layout, snap, viewport units, or the mobile header/footer,
 read `docs/ios-scroll-snap.md`** — it documents what breaks on iOS, every
 approach that was tried and failed, and the verified recipe.
 
-- Diagnostic page: `/scroll-snapping-test` (unlinked, `noindex`) — bare
-  color sections with URL knobs (`?snap=`, `?unit=`, `?scroller=inner`,
-  `?header`) for A/B testing snap behavior on a real iPhone.
+- If iOS snap misbehaves again, rebuild a bare color-section test page with
+  URL knobs and A/B on a real iPhone — the methodology is in
+  `docs/ios-scroll-snap.md` (a throwaway `/scroll-snapping-test` page was
+  used and removed once the fix shipped).
 - The `html.snap` class gates all snapping; removing the class restores
   free-scrolling mobile as a fallback.
 - Desktop (≥901px, tall screens) uses root-scroller snap via `html.snap` —
