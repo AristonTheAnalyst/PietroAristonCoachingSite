@@ -2471,7 +2471,9 @@ h3 {
 
   .hero__media {
     flex: 0 0 auto;
-    width: min(calc(100vw - 1.5rem), 24rem, calc((100svh - var(--header-h) - 16.5rem) * 0.885));
+    /* Sized from the visible viewport so the photo takes everything the
+       copy doesn't need, instead of leaving slack at the bottom. */
+    width: min(calc(100vw - 1rem), 26rem, calc((100dvh - var(--header-h) - 15.5rem) * 0.885));
     height: auto;
     aspect-ratio: 1400 / 1581;
     margin-inline: auto;
@@ -2483,17 +2485,23 @@ h3 {
   }
 
   .hero__copy {
+    display: flex;
     flex: 0 0 auto;
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .hero__title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     font-size: clamp(1.6rem, 9vw, 2.65rem);
     line-height: 1.04;
     white-space: nowrap;
   }
 
-  .hero__title span {
-    display: inline-block;
+  .hero__title span:last-child {
+    align-self: flex-end;
   }
 
   .hero__sub {
@@ -2502,6 +2510,7 @@ h3 {
   }
 
   .hero .btn {
+    align-self: flex-end;
     margin-top: 1rem;
   }
 
@@ -2987,6 +2996,12 @@ h3 {
     justify-content: center;
     min-height: 100vh;
     min-height: 100dvh;
+  }
+
+  /* The header is the first screen's snap point: scroll 0 shows header +
+     hero together, so the hero itself must not be a snap target — a swipe
+     up from the section below would land on the header-less hero view. */
+  html.snap main > .section {
     scroll-snap-align: start;
   }
 

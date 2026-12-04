@@ -156,4 +156,7 @@ Never debug snap on the real page. Build a bare test page first:
   viewport per section (`100vh` → `100dvh`), footer hidden under snap,
   bottom-overscroll reveal painted paper to match the apply section,
   snap off for ≤480px-tall viewports and `prefers-reduced-motion`.
+  The hero is deliberately **not** a snap target: the static header's
+  snap point at scroll 0 is the home view (header + hero together), so a
+  swipe up from section 2 lands on it instead of a header-less hero.
   Desktop (≥901px, root-scroller snap) is untouched.
