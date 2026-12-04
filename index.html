@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-05-mobile-section-motion">
+  <link rel="stylesheet" href="style.css?v=2026-12-05-mobile-morph-tap">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -503,48 +503,60 @@
 
       const goToSlide = (index, restart = true) => {
         const count = slides.length;
-        // Track travel direction so the slide motion pushes the right way.
-        carousel.dataset.direction = index > activeIndex ? "next" : "prev";
         activeIndex = ((index % count) + count) % count;
         setActive();
         if (restart) restartAuto();
       };
 
-      let startX = 0;
-      let startY = 0;
-      let tracking = false;
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchActive = false;
       let swiped = false;
-
-      track.addEventListener("pointerdown", (event) => {
-        if (!mobile.matches || (event.pointerType === "mouse" && event.button !== 0)) return;
-        startX = event.clientX;
-        startY = event.clientY;
-        tracking = true;
-        swiped = false;
-        restartAuto();
-      });
-
-      track.addEventListener("pointerup", (event) => {
-        if (!tracking) return;
-        tracking = false;
-        const deltaX = event.clientX - startX;
-        const deltaY = event.clientY - startY;
-        if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
-          goToSlide(activeIndex + (deltaX < 0 ? 1 : -1));
-          swiped = true;
-        }
-      });
+      let lastTapTime = 0;
 
       // Tapping anywhere on the photo advances it — the chevrons are gone,
       // so the whole image is the control. A swipe suppresses the tap.
+      // Tap detection rides on touchend: iOS Safari's click synthesis after
+      // pointer events is unreliable, but touchend always fires there.
+      const advanceByTap = () => {
+        const now = Date.now();
+        if (now - lastTapTime < 350) return; // touchend + click double-fire guard
+        lastTapTime = now;
+        goToSlide(activeIndex + 1);
+      };
+
+      track.addEventListener("touchstart", (event) => {
+        if (!mobile.matches) return;
+        const touch = event.changedTouches[0];
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+        touchActive = true;
+        swiped = false;
+        restartAuto();
+      }, { passive: true });
+
+      track.addEventListener("touchend", (event) => {
+        if (!mobile.matches || !touchActive) return;
+        touchActive = false;
+        const touch = event.changedTouches[0];
+        const deltaX = touch.clientX - touchStartX;
+        const deltaY = touch.clientY - touchStartY;
+        if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+          swiped = true;
+          goToSlide(activeIndex + (deltaX < 0 ? 1 : -1));
+          return;
+        }
+        if (!swiped) advanceByTap();
+      }, { passive: true });
+
+      track.addEventListener("touchcancel", () => {
+        touchActive = false;
+      }, { passive: true });
+
       track.addEventListener("click", () => {
         if (!mobile.matches) return;
         if (swiped) return;
-        goToSlide(activeIndex + 1);
-      });
-
-      track.addEventListener("pointercancel", () => {
-        tracking = false;
+        advanceByTap();
       });
 
       dots.forEach((dot, index) => {

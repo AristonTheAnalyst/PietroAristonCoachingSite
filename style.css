@@ -2600,23 +2600,20 @@ h3 {
     touch-action: pan-y pinch-zoom;
   }
 
+  /* A physique transformation morphs, it doesn't slide: the photos stay
+     overlaid and cross-dissolve while the outgoing frame swells into the
+     incoming one, so one body appears to become the next. */
   .transformation__item {
     grid-area: 1 / 1;
     min-width: 0;
     margin: 0;
     opacity: 0;
     visibility: hidden;
-    transform: translateX(3%) scale(1.015);
+    transform: scale(1.045);
     transition:
-      opacity 420ms var(--ease-out),
-      transform 560ms var(--ease-out),
-      visibility 0s linear 560ms;
-  }
-
-  /* The slide pushes in the direction of travel; the JS sets the direction
-     attribute on the carousel each step. */
-  .transformation__carousel[data-direction="prev"] .transformation__item {
-    transform: translateX(-3%) scale(1.015);
+      opacity 650ms var(--ease-out),
+      transform 750ms var(--ease-out),
+      visibility 0s linear 750ms;
   }
 
   .transformation__item.is-active {
@@ -2624,8 +2621,8 @@ h3 {
     visibility: visible;
     transform: none;
     transition:
-      opacity 420ms var(--ease-out),
-      transform 560ms var(--ease-out);
+      opacity 650ms var(--ease-out),
+      transform 750ms var(--ease-out);
   }
 
   .transformation__item img {
