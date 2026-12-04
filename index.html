@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-04-mobile-hero-23">
+  <link rel="stylesheet" href="style.css?v=2026-12-04-mobile-hero-25">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -113,9 +113,9 @@
             <span>Beyond</span>
             <span>coaching</span>
           </h1>
-          <p class="hero__sub" data-typewriter>
+          <p class="hero__sub">
             <span class="sr-only">Your training is a story we'll be writing together. Let's make it one worth telling.</span>
-            <span class="hero__sub-typed" aria-hidden="true"><span class="hero__sub-line" data-text="Your training is a story we'll be writing together.">Your training is a story we'll be writing together.</span><br><span class="hero__sub-line" data-text="Let's make it one worth telling.">Let's make it one worth telling.</span></span>
+            <span class="hero__sub-typed" aria-hidden="true"><span class="hero__sub-line">Your training is a story we'll be writing together.</span><br><span class="hero__sub-line">Let's make it one worth telling.</span></span>
           </p>
           <a class="btn" href="#apply">Apply now <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span></a>
         </div>
@@ -133,8 +133,8 @@
         </header>
 
         <div class="transformation__carousel carousel" data-carousel data-carousel-auto>
-          <div class="transformation__grid" data-carousel-track data-reveal-group>
-            <figure class="transformation__item">
+          <div class="transformation__grid" data-carousel-track>
+            <figure class="transformation__item is-active">
               <img src="assets/pre-shred-v2.jpg" alt="Coach at month 0, front physique" width="1116" height="1488" loading="lazy" decoding="async">
               <figcaption>Day 1</figcaption>
             </figure>
@@ -441,17 +441,11 @@
       let autoTimer = 0;
       let inView = true;
 
-      const slideWidth = () => track.clientWidth;
-
-      const applyTransform = () => {
-        if (!mobile.matches) {
-          track.style.transform = "";
-          return;
-        }
-        track.style.transform = `translate3d(${-activeIndex * slideWidth()}px, 0, 0)`;
-      };
-
       const setActive = () => {
+        slides.forEach((slide, index) => {
+          slide.classList.toggle("is-active", index === activeIndex);
+        });
+
         dots.forEach((dot, index) => {
           const isActive = index === activeIndex;
           dot.classList.toggle("is-active", isActive);
@@ -486,73 +480,35 @@
       const goToSlide = (index, restart = true) => {
         const count = slides.length;
         activeIndex = ((index % count) + count) % count;
-        applyTransform();
         setActive();
         if (restart) restartAuto();
       };
 
-      let pointerId = null;
       let startX = 0;
       let startY = 0;
-      let dragging = false;
+      let tracking = false;
 
       track.addEventListener("pointerdown", (event) => {
         if (!mobile.matches || (event.pointerType === "mouse" && event.button !== 0)) return;
-        pointerId = event.pointerId;
         startX = event.clientX;
         startY = event.clientY;
-        dragging = false;
+        tracking = true;
         restartAuto();
       });
 
-      track.addEventListener("pointermove", (event) => {
-        if (pointerId !== event.pointerId) return;
-        const rawX = event.clientX - startX;
-        const rawY = event.clientY - startY;
-
-        if (!dragging) {
-          if (Math.abs(rawX) < 10 || Math.abs(rawX) <= Math.abs(rawY)) return;
-          dragging = true;
-          track.classList.add("is-dragging");
-          if (track.setPointerCapture) track.setPointerCapture(event.pointerId);
+      track.addEventListener("pointerup", (event) => {
+        if (!tracking) return;
+        tracking = false;
+        const deltaX = event.clientX - startX;
+        const deltaY = event.clientY - startY;
+        if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+          goToSlide(activeIndex + (deltaX < 0 ? 1 : -1));
         }
+      });
 
-        const atStart = activeIndex === 0 && rawX > 0;
-        const atEnd = activeIndex === slides.length - 1 && rawX < 0;
-        const dragX = atStart || atEnd ? rawX * 0.3 : rawX;
-        track.style.transform = `translate3d(${-activeIndex * slideWidth() + dragX}px, 0, 0)`;
-        event.preventDefault();
-      }, { passive: false });
-
-      const endDrag = (event, cancelled) => {
-        if (pointerId !== event.pointerId) return;
-        pointerId = null;
-        if (!dragging) return;
-        dragging = false;
-        track.classList.remove("is-dragging");
-
-        const distance = event.clientX - startX;
-        const threshold = Math.max(40, slideWidth() * 0.15);
-        const target = activeIndex + (distance < 0 ? 1 : -1);
-
-        if (!cancelled && Math.abs(distance) > threshold && target >= 0 && target < slides.length) {
-          goToSlide(target);
-        } else {
-          goToSlide(activeIndex);
-        }
-      };
-
-      track.addEventListener("pointerup", (event) => endDrag(event, false));
-      track.addEventListener("pointercancel", (event) => endDrag(event, true));
-
-      let resizeFrame = 0;
-      window.addEventListener("resize", () => {
-        if (resizeFrame) return;
-        resizeFrame = requestAnimationFrame(() => {
-          applyTransform();
-          resizeFrame = 0;
-        });
-      }, { passive: true });
+      track.addEventListener("pointercancel", () => {
+        tracking = false;
+      });
 
       dots.forEach((dot, index) => {
         dot.addEventListener("click", () => goToSlide(index));
@@ -568,17 +524,12 @@
             restartAuto();
           }, { threshold: 0.5 }).observe(carousel);
         }
-        mobile.addEventListener("change", () => {
-          applyTransform();
-          setActive();
-          restartAuto();
-        });
+        mobile.addEventListener("change", restartAuto);
         reduceMotion.addEventListener("change", restartAuto);
         document.addEventListener("visibilitychange", restartAuto);
         startAuto();
       }
 
-      applyTransform();
       setActive();
     });
 
@@ -683,82 +634,6 @@
       }
     })();
 
-    (() => {
-      const sub = document.querySelector("[data-typewriter]");
-      if (!sub) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      const lines = Array.from(sub.querySelectorAll(".hero__sub-line"));
-      if (!lines.length) return;
-
-      const texts = lines.map((line) => line.dataset.text || line.textContent || "");
-
-      // Reserve the paragraph's final height so typing never reflows the layout.
-      const reserveHeight = () => {
-        const clone = sub.cloneNode(true);
-        const width = sub.getBoundingClientRect().width;
-        clone.removeAttribute("data-typewriter");
-        clone.setAttribute("aria-hidden", "true");
-        Array.from(clone.querySelectorAll(".hero__sub-line")).forEach((line, index) => {
-          line.classList.remove("is-typing");
-          line.textContent = texts[index] || "";
-        });
-        clone.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;left:0;top:0;width:${width}px;min-height:0;margin:0;`;
-        sub.parentElement.appendChild(clone);
-        const height = clone.getBoundingClientRect().height;
-        clone.remove();
-        if (height > 0) sub.style.minHeight = `${Math.ceil(height)}px`;
-      };
-
-      reserveHeight();
-
-      lines.forEach((line) => {
-        line.textContent = "";
-      });
-
-      const charDelay = 27;
-      const lineDelay = 380;
-      let lineIndex = 0;
-      let charIndex = 0;
-
-      const type = () => {
-        const line = lines[lineIndex];
-        const text = texts[lineIndex];
-        if (!line || !text) return;
-
-        if (charIndex === 0) {
-          if (lineIndex > 0) lines[lineIndex - 1].classList.remove("is-typing");
-          line.classList.add("is-typing");
-        }
-
-        charIndex += 1;
-        line.textContent = text.slice(0, charIndex);
-
-        if (charIndex < text.length) {
-          window.setTimeout(type, charDelay);
-          return;
-        }
-
-        if (lineIndex < lines.length - 1) {
-          lineIndex += 1;
-          charIndex = 0;
-          window.setTimeout(type, lineDelay);
-        }
-      };
-
-      let started = false;
-      const startTyping = () => {
-        if (started) return;
-        started = true;
-        reserveHeight();
-        window.setTimeout(type, 300);
-      };
-
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(startTyping);
-      }
-      window.setTimeout(startTyping, 1200);
-    })();
   </script>
 </body>
 </html>
