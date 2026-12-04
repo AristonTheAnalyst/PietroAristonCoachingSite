@@ -3039,6 +3039,21 @@ h3 {
     scroll-snap-type: none;
   }
 
+  /* Keyboard containment (apply form, mobile): iOS ignores overflow:hidden
+     on html/body for keyboard avoidance and scrolls the *document* when the
+     inner scroller has no slack, shoving the page up and leaving a gap below
+     the last section after dismissal. Fixing the body while a field is
+     focused makes the document unscrollable, so WebKit scrolls the inner
+     scroller instead — which JS gives slack by padding it by the keyboard
+     height. JS removes the class once the keyboard has closed. */
+  html.snap.kb-open body {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
   html.snap main > .hero,
   html.snap main > .section {
     display: flex;

@@ -44,6 +44,12 @@
         ],
         "createdAt": "2026-12-02T04:52:23.570Z",
         "reason": "site author intent: the 'For Pietro / design review' Font pairings section intentionally showcases alternative typefaces (incl. Fraunces) for comparison; the live build is Instrument Sans"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-04T18:31:28.793Z",
+        "reason": "Site's established brand typeface, shipped site-wide before this session (--font-body); not a regression from this change"
       }
     ]
   }

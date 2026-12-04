@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-05-mobile-steps-centered">
+  <link rel="stylesheet" href="style.css?v=2026-12-05-keyboard-fix">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -669,19 +669,22 @@
     // iOS keyboard + the apply form (mobile only). The apply section is the
     // last snap point: it sits at the bottom of the page with no scroll slack
     // below it, so when a field is focused WebKit cannot scroll the scroller
-    // to lift the field above the keyboard. It pans the document instead,
-    // shoving the whole page up while typing and, after the keyboard closes,
-    // leaving the page offset with a gap below the final section that
-    // survives until reload. While the form is focused we (a) pin the
-    // document so WebKit can't scroll or pan it, and (b) pad the scroller's
-    // bottom by the keyboard height so the apply section gains the slack to
-    // scroll above the keyboard — the padding is paper-colored and sits
-    // behind the keyboard, so it is invisible. The padding is estimated on
+    // to lift the field above the keyboard. iOS ignores overflow:hidden on
+    // html/body for keyboard avoidance, so it scrolls the *document*
+    // instead, shoving the whole page up while typing and, after the
+    // keyboard closes, leaving the page offset with a gap below the final
+    // section that survives until reload. While the form is focused we
+    // (a) fix the body in place (.kb-open) so the document cannot be
+    // scrolled at all — WebKit then scrolls the inner scroller, and (b) pad
+    // the scroller's bottom by the keyboard height so it has the slack to
+    // lift the field above the keyboard. The padding is paper-colored and
+    // sits behind the keyboard, so it is invisible; it is estimated on
     // focusin (before the keyboard exists) and refined from visualViewport
-    // as it animates in. On blur it is removed once the keyboard has fully
-    // closed and the scroller is clamped back to the nearest snap position.
-    // Snap stays paused throughout via no-snap; desktop (>= 641px) is
-    // untouched.
+    // as the keyboard animates in. On blur the class and padding are removed
+    // once the keyboard has fully closed, the document is re-pinned (iOS can
+    // re-scroll it asynchronously during dismissal), the scroller is clamped
+    // past any over-scroll, and the snap position is healed. Snap stays
+    // paused throughout via no-snap; desktop (>= 641px) is untouched.
     if (applicationForm) {
       const keyboardMobile = window.matchMedia("(max-width: 640px)");
       const vv = "visualViewport" in window ? window.visualViewport : null;
@@ -690,6 +693,7 @@
 
       const pinDocument = () => {
         window.scrollTo(0, 0);
+        if (document.body.scrollTop) document.body.scrollTop = 0;
       };
 
       // Fallback if WebKit's own keyboard-avoidance scroll under-scrolls:
@@ -718,6 +722,9 @@
       const restoreScroller = () => {
         window.clearTimeout(keyboardRestoreTimer);
         keyboardRestoreTimer = 0;
+        window.removeEventListener("scroll", pinDocument);
+        pinDocument();
+        snapRoot.classList.remove("kb-open");
         if (siteScrollerEl) {
           siteScrollerEl.style.paddingBottom = "";
           // The padding is gone, so any scroll the keyboard did past the
@@ -732,6 +739,15 @@
           vv.removeEventListener("resize", restoreWhenKeyboardCloses);
         }
         scheduleHeal();
+        // iOS can re-assert its document scroll asynchronously after the
+        // keyboard is gone — beat it with one late re-pin + re-clamp.
+        window.setTimeout(() => {
+          pinDocument();
+          if (siteScrollerEl) {
+            const max = siteScrollerEl.scrollHeight - siteScrollerEl.clientHeight;
+            if (siteScrollerEl.scrollTop > max) siteScrollerEl.scrollTop = max;
+          }
+        }, 400);
       };
 
       const restoreWhenKeyboardCloses = () => {
@@ -744,6 +760,7 @@
         keyboardActive = true;
         window.clearTimeout(keyboardRestoreTimer);
         if (vv) vv.removeEventListener("resize", restoreWhenKeyboardCloses);
+        snapRoot.classList.add("kb-open");
         window.addEventListener("scroll", pinDocument, { passive: true });
         pinDocument();
         if (vv) {
@@ -751,21 +768,21 @@
           vv.addEventListener("scroll", fitScrollerToKeyboard);
         }
         // Pre-pad before the keyboard opens so WebKit finds scroll slack the
-        // moment its keyboard-avoidance scroll runs and never pans the
-        // document (a typical iOS keyboard is ~45% of the screen;
-        // overestimating is invisible paper and is refined above).
+        // moment its keyboard-avoidance scroll runs (a typical iOS keyboard
+        // is ~45% of the screen; overestimating is invisible paper and is
+        // refined above). NOTE: only re-fit immediately if the keyboard is
+        // ALREADY open — fitting now, before it opens, would wipe the
+        // preemptive padding and leave WebKit with no slack again.
         siteScrollerEl.style.paddingBottom = Math.round(window.innerHeight * 0.45) + "px";
-        // If the keyboard is already open (refocus after moving fields), the
-        // estimate may undershoot it and no viewport event will fire — fit
-        // against the live visual viewport right away.
-        fitScrollerToKeyboard();
+        if (vv && vv.height < window.innerHeight) fitScrollerToKeyboard();
       });
 
       applicationForm.addEventListener("focusout", () => {
         resumeSnap();
         if (!keyboardMobile.matches || !siteScrollerEl) return;
         keyboardActive = false;
-        window.removeEventListener("scroll", pinDocument);
+        // Keep the document pin armed through the close animation — iOS can
+        // scroll the document while the keyboard is on its way out.
         pinDocument();
         if (vv && vv.height < window.innerHeight - 1) {
           vv.addEventListener("resize", restoreWhenKeyboardCloses);
@@ -945,6 +962,38 @@
         updateProgress();
       }
     })();
+
+    // Keyboard diagnostics — open the site with ?debug=1 to see live
+    // scroll/viewport metrics while reproducing the keyboard bug on device.
+    // The strip shows whether the gap is document scroll (docY > 0),
+    // scroller over-scroll (scTop > max), or a stuck visual-viewport pan
+    // (vvTop > 0). Not shown to normal visitors.
+    if (window.location.search.indexOf("debug=1") > -1 && siteScrollerEl) {
+      const dbg = document.createElement("div");
+      dbg.setAttribute("aria-hidden", "true");
+      dbg.style.cssText = "position:fixed;left:0;bottom:0;z-index:9999;font:11px/1.5 monospace;background:rgba(0,0,0,.85);color:#7cff7c;padding:6px 8px;max-width:100%;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
+      document.body.appendChild(dbg);
+      const dbgUpdate = () => {
+        const dbgVV = window.visualViewport;
+        const dbgMax = siteScrollerEl.scrollHeight - siteScrollerEl.clientHeight;
+        dbg.textContent = [
+          "docY=" + Math.round(window.scrollY),
+          "scTop=" + Math.round(siteScrollerEl.scrollTop) + "/" + Math.round(dbgMax),
+          "vvH=" + Math.round(dbgVV ? dbgVV.height : window.innerHeight),
+          "vvTop=" + Math.round(dbgVV ? dbgVV.offsetTop : 0),
+          "innerH=" + Math.round(window.innerHeight),
+          "kb=" + (dbgVV && dbgVV.height < window.innerHeight ? "open" : "closed"),
+        ].join("  ");
+      };
+      window.addEventListener("scroll", dbgUpdate, { passive: true });
+      siteScrollerEl.addEventListener("scroll", dbgUpdate, { passive: true });
+      window.addEventListener("resize", dbgUpdate, { passive: true });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", dbgUpdate);
+        window.visualViewport.addEventListener("scroll", dbgUpdate);
+      }
+      window.setInterval(dbgUpdate, 1000);
+    }
 
   </script>
 </body>
