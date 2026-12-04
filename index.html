@@ -679,8 +679,10 @@
     // the scroller's bottom by the keyboard height so it has the slack to
     // lift the field above the keyboard. The padding is paper-colored and
     // sits behind the keyboard, so it is invisible; it is estimated on
-    // focusin (before the keyboard exists) and refined from visualViewport
-    // as the keyboard animates in. On blur the class and padding are removed
+    // focusin (before the keyboard exists) and refined once the keyboard
+    // settles — never per frame, because layout changes during the keyboard
+    // animation re-trigger WebKit's avoidance scroll and make the page
+    // crawl behind it. On blur the class and padding are removed
     // once the keyboard has fully closed, the document is re-pinned (iOS can
     // re-scroll it asynchronously during dismissal), the scroller is clamped
     // past any over-scroll, and the snap position is healed. Snap stays
@@ -690,27 +692,39 @@
       const vv = "visualViewport" in window ? window.visualViewport : null;
       let keyboardActive = false;
       let keyboardRestoreTimer = 0;
-      let keyboardRevealTimer = 0;
+      let keyboardSettleTimer = 0;
 
       const pinDocument = () => {
-        window.scrollTo(0, 0);
+        // behavior:"instant" — html has scroll-behavior:smooth, and a
+        // smooth glide here would be visible movement.
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
         if (document.body.scrollTop) document.body.scrollTop = 0;
       };
 
-      // Fallback if WebKit's own keyboard-avoidance scroll under-scrolls:
-      // one instant nudge once the keyboard has settled, so the focused
-      // field clears it. Debounced — nudging on every viewport frame while
-      // the keyboard animates in made the page creep along behind it.
-      const revealFocusedField = () => {
-        window.clearTimeout(keyboardRevealTimer);
-        keyboardRevealTimer = window.setTimeout(() => {
-          if (!keyboardActive) return;
+      // One-shot layout correction, run only AFTER the keyboard animation
+      // has settled. While the keyboard animates, the layout must stay
+      // constant: refining the padding per viewport frame re-triggers
+      // WebKit's own keyboard-avoidance scroll every frame, and that is the
+      // slow crawl-behind-the-keyboard motion. So during the animation the
+      // focusin padding estimate stands, and once the viewport is quiet the
+      // padding is corrected to the exact keyboard height and the focused
+      // field is nudged above it — instant (scroll-behavior is forced to
+      // auto while focused) and in one step.
+      const settleKeyboardLayout = () => {
+        window.clearTimeout(keyboardSettleTimer);
+        keyboardSettleTimer = window.setTimeout(() => {
+          if (!keyboardActive || !siteScrollerEl || !vv) return;
+          if (vv.height >= window.innerHeight) {
+            siteScrollerEl.style.paddingBottom = "";
+            return;
+          }
+          siteScrollerEl.style.paddingBottom = (window.innerHeight - vv.height) + "px";
           const field = document.activeElement;
-          if (!field || !applicationForm.contains(field) || !siteScrollerEl || !vv) return;
-          if (vv.height >= window.innerHeight) return;
-          const over = field.getBoundingClientRect().bottom - (vv.offsetTop + vv.height) + 8;
-          if (over > 0) siteScrollerEl.scrollTop += over;
-        }, 250);
+          if (field && applicationForm.contains(field)) {
+            const over = field.getBoundingClientRect().bottom - (vv.offsetTop + vv.height) + 8;
+            if (over > 0) siteScrollerEl.scrollTop += over;
+          }
+        }, 300);
       };
 
       const fitScrollerToKeyboard = () => {
@@ -718,23 +732,19 @@
         // If WebKit panned the visual viewport anyway, un-pan it — the
         // padding gives the scroller slack to do this job instead.
         pinDocument();
-        if (vv.height >= window.innerHeight) {
-          siteScrollerEl.style.paddingBottom = "";
-          return;
-        }
-        siteScrollerEl.style.paddingBottom = (window.innerHeight - vv.height) + "px";
-        revealFocusedField();
+        settleKeyboardLayout();
       };
 
       const restoreScroller = () => {
         window.clearTimeout(keyboardRestoreTimer);
-        window.clearTimeout(keyboardRevealTimer);
+        window.clearTimeout(keyboardSettleTimer);
         keyboardRestoreTimer = 0;
         window.removeEventListener("scroll", pinDocument);
         pinDocument();
         snapRoot.classList.remove("kb-open");
         if (siteScrollerEl) {
           siteScrollerEl.style.paddingBottom = "";
+          siteScrollerEl.style.scrollBehavior = "";
           // The padding is gone, so any scroll the keyboard did past the
           // section end is now over-scroll — clamp it away immediately so
           // the post-keyboard gap can't flash, then re-snap below.
@@ -778,10 +788,13 @@
         // Pre-pad before the keyboard opens so WebKit finds scroll slack the
         // moment its keyboard-avoidance scroll runs (a typical iOS keyboard
         // is ~45% of the screen; overestimating is invisible paper and is
-        // refined above). NOTE: only re-fit immediately if the keyboard is
-        // ALREADY open — fitting now, before it opens, would wipe the
-        // preemptive padding and leave WebKit with no slack again.
+        // refined once the keyboard settles). NOTE: only re-fit immediately
+        // if the keyboard is ALREADY open — fitting now, before it opens,
+        // would wipe the preemptive padding and leave WebKit with no slack
+        // again. Force instant scroller writes while focused, or
+        // html's scroll-behavior:smooth would glide every correction.
         siteScrollerEl.style.paddingBottom = Math.round(window.innerHeight * 0.45) + "px";
+        siteScrollerEl.style.scrollBehavior = "auto";
         if (vv && vv.height < window.innerHeight) fitScrollerToKeyboard();
       });
 
