@@ -60,11 +60,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-04-mobile-snap-fit-1">
+  <link rel="stylesheet" href="style.css?v=2026-12-04-mobile-snap-ios-1">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("motion-ready");
+    }
+
+    // iOS gets a controlled section snap; other platforms keep native snapping.
+    if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+      document.documentElement.classList.add("is-ios");
     }
 
     // Temporary mobile diagnostic: ?nosnap disables section snapping for comparison.
@@ -444,6 +449,88 @@
       window.addEventListener("resize", onSnapScroll, { passive: true });
       markCurrentSection();
     }
+
+    // iOS: take over section snapping so WebKit cannot add its post-gesture glide.
+    (() => {
+      const rootEl = document.documentElement;
+      const mobile = window.matchMedia("(max-width: 640px)");
+      if (!rootEl.classList.contains("snap") || !rootEl.classList.contains("is-ios")) return;
+      const sections = Array.from(document.querySelectorAll("main > .section"));
+      if (!sections.length) return;
+
+      const tops = () => [0].concat(sections.map((section) => section.offsetTop));
+      const currentSection = (y) => {
+        let current = null;
+        sections.forEach((section) => {
+          if (section.offsetTop <= y + 2) current = section;
+        });
+        return current;
+      };
+      const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+      let startX = 0;
+      let startY = 0;
+      let tracking = false;
+      let animationToken = 0;
+
+      const animateTo = (target) => {
+        const start = window.scrollY;
+        const distance = target - start;
+        if (Math.abs(distance) < 2) return;
+        const token = ++animationToken;
+        const duration = Math.min(320, Math.max(180, Math.abs(distance) * 0.45));
+        const startedAt = performance.now();
+        const step = (now) => {
+          if (token !== animationToken) return;
+          const progress = Math.min(1, (now - startedAt) / duration);
+          window.scrollTo(0, start + distance * easeOut(progress));
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+
+      window.addEventListener("touchstart", (event) => {
+        animationToken++;
+        tracking = false;
+        if (!mobile.matches || event.touches.length !== 1) return;
+        const touchTarget = event.target;
+        if (touchTarget instanceof Element && touchTarget.closest("input, textarea, select, .nav-drawer")) return;
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+
+      window.addEventListener("touchend", (event) => {
+        if (!tracking) return;
+        tracking = false;
+        if (!mobile.matches) return;
+        const touch = event.changedTouches[0];
+        const deltaX = touch.clientX - startX;
+        const deltaY = touch.clientY - startY;
+        if (Math.abs(deltaY) < 24 || Math.abs(deltaY) <= Math.abs(deltaX)) return;
+
+        const y = window.scrollY;
+        const current = currentSection(y);
+        if (current && current.offsetHeight > window.innerHeight + 2) return;
+
+        const list = tops();
+        let target = null;
+        if (deltaY < 0) {
+          target = list.find((value) => value > y + 4);
+          if (target == null) target = list[list.length - 1];
+        } else {
+          for (let i = list.length - 1; i >= 0; i--) {
+            if (list[i] < y - 4) {
+              target = list[i];
+              break;
+            }
+          }
+          if (target == null) target = 0;
+        }
+
+        window.scrollTo(0, y);
+        animateTo(target);
+      }, { passive: true });
+    })();
 
     const navDrawer = document.querySelector(".nav-drawer");
     document.querySelectorAll(".nav-drawer a").forEach((link) => {
