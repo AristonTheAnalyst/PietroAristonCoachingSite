@@ -1,23 +1,66 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="snap">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pietro Ariston — Strength Coaching</title>
-  <meta name="description" content="A plan for every session. A record of every set. One-to-one strength coaching for your first year of training, or your first year of something new.">
+  <title>Ariston's Training — Strength Coaching</title>
+  <meta name="description" content="Online one-to-one strength coaching from Ariston's Training. A simple, reliable training philosophy, a free intro call, and a plan for every session.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://pietroariston.com/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-  <meta property="og:title" content="Pietro Ariston — Strength Coaching">
-  <meta property="og:description" content="A plan for every session. A record of every set. One-to-one strength coaching for your first year of training, or your first year of something new.">
+  <meta property="og:site_name" content="Ariston's Training">
+  <meta property="og:title" content="Ariston's Training — Strength Coaching">
+  <meta property="og:description" content="Online one-to-one strength coaching from Ariston's Training. A simple, reliable training philosophy, a free intro call, and a plan for every session.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pietroariston.com/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://pietroariston.com/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ariston's Training — Strength Coaching">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ariston's Training — Strength Coaching">
+  <meta name="twitter:description" content="Online one-to-one strength coaching from Ariston's Training. A simple, reliable training philosophy, a free intro call, and a plan for every session.">
+  <meta name="twitter:image" content="https://pietroariston.com/assets/og-image.jpg">
+  <meta name="twitter:image:alt" content="Ariston's Training — Strength Coaching">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Ariston's Training",
+    "slogan": "Simple is reliable",
+    "url": "https://pietroariston.com/",
+    "description": "Online one-to-one strength coaching from Ariston's Training, built on a simple, reliable training philosophy. A plan for every session, a record of every set, weekly adjustments, and direct access to your coach.",
+    "image": "https://pietroariston.com/assets/og-image.jpg",
+    "sameAs": [
+      "https://www.youtube.com/@Pietro_Ariston"
+    ],
+    "makesOffer": {
+      "@type": "Offer",
+      "url": "https://pietroariston.com/#pricing",
+      "priceCurrency": "USD",
+      "price": "220",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Online one-to-one strength coaching",
+        "serviceType": "Strength coaching",
+        "areaServed": "Worldwide",
+        "provider": {
+          "@type": "Organization",
+          "name": "Ariston's Training"
+        }
+      }
+    }
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&amp;family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&amp;family=Fraunces:opsz,wght@9..144,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Manrope:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-11-28-i">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2026-12-04-mobile-hero-19">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -31,14 +74,14 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Pietro Ariston, Strength Coaching, back to top">
-        <span class="brand__name">Pietro Ariston</span>
+      <a class="brand" href="#top" aria-label="Ariston's Training, Strength Coaching, back to top">
+        <span class="brand__name">Ariston's Training</span>
         <span class="brand__role">Strength Coaching</span>
       </a>
 
       <nav class="primary-nav" aria-label="Primary">
         <a class="is-active" href="#top">Home</a>
-        <a href="#coaching">Coaching</a>
+        <a href="#system">Coaching</a>
         <a href="#about">About</a>
         <a href="#pricing">Pricing</a>
         <a href="#apply">Apply</a>
@@ -51,7 +94,7 @@
         </summary>
         <nav class="nav-drawer__panel" aria-label="Mobile">
           <a href="#top">Home</a>
-          <a href="#coaching">Coaching</a>
+          <a href="#system">Coaching</a>
           <a href="#about">About</a>
           <a href="#pricing">Pricing</a>
           <a href="#apply">Apply</a>
@@ -67,126 +110,58 @@
       <div class="container hero__grid">
         <div class="hero__copy" data-reveal>
           <h1 class="hero__title" id="hero-title">
-            <span>More than</span>
+            <span>Beyond</span>
             <span>coaching</span>
           </h1>
           <p class="hero__sub" data-typewriter>
             <span class="sr-only">Your training is a story we'll be writing together. Let's make it one worth telling.</span>
             <span class="hero__sub-typed" aria-hidden="true"><span class="hero__sub-line" data-text="Your training is a story we'll be writing together.">Your training is a story we'll be writing together.</span><br><span class="hero__sub-line" data-text="Let's make it one worth telling.">Let's make it one worth telling.</span></span>
           </p>
-          <a class="btn" href="#apply">Apply for coaching <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span></a>
+          <a class="btn" href="#apply">Apply now <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span></a>
         </div>
 
         <div class="hero__media" data-reveal="image">
-          <img class="hero__image" src="assets/hero-v2b.jpg" alt="Pietro Ariston, front physique" width="1400" height="1580" fetchpriority="high" decoding="async">
+          <img class="hero__image" src="assets/hero-v2b.jpg" alt="Coach's front physique" width="1400" height="1580" fetchpriority="high" decoding="async">
         </div>
       </div>
     </section>
 
-    <section class="feature-band" id="coaching" aria-labelledby="feature-title">
-      <div class="container">
-        <h2 class="sr-only" id="feature-title">How I coach</h2>
-        <div class="carousel" data-carousel>
-          <div class="feature-cards carousel__track" data-reveal-group role="group" aria-label="How I coach" tabindex="0">
-            <article class="feature-card">
-              <span class="feature-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <rect x="5" y="3.5" width="14" height="17" rx="2.5"></rect>
-                  <path d="m8.75 12.25 2.2 2.2 4.4-4.9"></path>
-                </svg>
-              </span>
-              <div>
-                <h3>Plan</h3>
-                <p>You bring the goal.<br>I'll make the plan.</p>
-              </div>
-            </article>
-            <article class="feature-card">
-              <span class="feature-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="M4 9.5v5"></path>
-                  <path d="M7 7.5v9"></path>
-                  <path d="M17 7.5v9"></path>
-                  <path d="M20 9.5v5"></path>
-                  <path d="M7 12h10"></path>
-                </svg>
-              </span>
-              <div>
-                <h3>Execute</h3>
-                <p>You do the work.<br>I'll keep you accountable.</p>
-              </div>
-            </article>
-            <article class="feature-card">
-              <span class="feature-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="M4.5 4.5v15h15"></path>
-                  <path d="M8.5 16v-4"></path>
-                  <path d="M12.5 16V9.5"></path>
-                  <path d="M16.5 16V6.5"></path>
-                </svg>
-              </span>
-              <div>
-                <h3>Review</h3>
-                <p>You log your sets.<br>I'll analyse the data.</p>
-              </div>
-            </article>
-          </div>
-          <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Previous coaching point"><span aria-hidden="true">‹</span></button>
-          <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Next coaching point"><span aria-hidden="true">›</span></button>
-          <div class="carousel__dots" role="group" aria-label="Choose coaching feature">
-            <button class="carousel__dot is-active" type="button" aria-label="Show coaching point 1" aria-pressed="true"></button>
-            <button class="carousel__dot" type="button" aria-label="Show coaching point 2" aria-pressed="false"></button>
-            <button class="carousel__dot" type="button" aria-label="Show coaching point 3" aria-pressed="false"></button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--dark" id="system" aria-labelledby="system-title">
-      <div class="container">
-        <header class="section-heading section-heading--center section-heading--solo" data-reveal>
-          <h2 id="system-title">Lambda Coaching System</h2>
-                    <p class="section-heading__wide section-heading__statement">The secret to great results lies in trying to have zero unproductive sessions.</p>
-          <!--<p class="section-heading__tagline">Simple Training, Serious Results</p>-->
-           <!--<p>Pushing your limits is easy once you remember what they actually are.</p>-->
-          <p>The system I've designed allows me to analyse your training data across every:</p>
-          <ul>
-            <li>Every session</li>
-            <li>Every weight</li>
-            <li>Every rep-range</li>
-            <li>Every variation</li>
-            <li>For every exercise</li>
-          </ul>
-          <p class="section-heading__wide">With this data, I plan each session based on what you've actually done.</p>
-          <p class="section-heading__wide">Consistent wins are what will make your story worth telling. </p>
-        </header>
-      </div>
-    </section>
-
-    <section class="section transformation" id="transformation" aria-labelledby="transformation-title">
+    <section class="section section--dark transformation" id="transformation" aria-labelledby="transformation-title">
       <div class="container">
         <header class="section-heading section-heading--center" data-reveal>
           <h2 id="transformation-title">My Transformation</h2>
         </header>
 
-        <div class="transformation__grid" data-reveal-group>
-          <figure class="transformation__item">
-            <img src="assets/pre-shred-v2.jpg" alt="Pietro before his cut, front physique" width="1116" height="1488" loading="lazy" decoding="async">
-            <figcaption>Pre-shred</figcaption>
-          </figure>
-          <figure class="transformation__item">
-            <img src="assets/post-shred.jpg" alt="Pietro after his cut, front physique" width="1200" height="1487" loading="lazy" decoding="async">
-            <figcaption>Post-shred</figcaption>
-          </figure>
+        <div class="transformation__carousel carousel" data-carousel data-carousel-auto>
+          <div class="transformation__grid" data-carousel-track data-reveal-group>
+            <figure class="transformation__item">
+              <img src="assets/pre-shred-v2.jpg" alt="Coach at month 0, front physique" width="1116" height="1488" loading="lazy" decoding="async">
+              <figcaption>Day 1</figcaption>
+            </figure>
+            <figure class="transformation__item">
+              <img src="assets/post-shred.jpg" alt="Coach at month 14, front physique" width="1200" height="1487" loading="lazy" decoding="async">
+              <figcaption>Month 14</figcaption>
+            </figure>
+          </div>
+          <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Previous transformation photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"></path></svg>
+          </button>
+          <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Next transformation photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"></path></svg>
+          </button>
         </div>
       </div>
     </section>
 
-    <section class="section section--soft" id="about" aria-labelledby="about-title">
+    <section class="section" id="system" aria-labelledby="system-title">
       <div class="container">
-        <header class="section-heading section-heading--center section-heading--solo" data-reveal>
-          <h2 id="about-title">Why I coach.</h2>
-          <p>I started weak. At 16 I couldn't do a single pull-up. At 23 I did 20 with 30kg added. I've done 10 freestanding handstand push-ups.</p>
-          <p>I wasn't a prodigy. I kept training. I coach because I want to help people like me get stronger faster. I'm still training. If I don't know something, I'll tell you.</p>
+        <header class="section-heading section-heading--center section-heading--solo section-heading--wide" data-reveal>
+          <h2 id="system-title">Simple is reliable</h2>
+          <!--<p class="section-heading__tagline">Simple Training, Serious Results</p>-->
+           <!--<p>Pushing your limits is easy once you remember what they actually are.</p>-->
+          <p class="wide">Effective training maximizes three things:<br class="mobile-break"> exercises, sets and sessions.</p>
+          <p class="wide">I help clients embrace the important concepts, which make progress and having fun easy.</p>
+          <p><a class="yt-link" href="https://www.youtube.com/@Pietro_Ariston" target="_blank" rel="noopener noreferrer"><svg class="yt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M6 5.5h12a3.5 3.5 0 0 1 3.5 3.5v6a3.5 3.5 0 0 1-3.5 3.5H6A3.5 3.5 0 0 1 2.5 15V9A3.5 3.5 0 0 1 6 5.5Zm4 3.7 5.5 2.8L10 14.8V9.2Z"></path></svg>What simple, fun and effective training actually looks like</a></p>
         </header>
       </div>
     </section>
@@ -194,61 +169,74 @@
     <section class="section steps-section" id="process" aria-labelledby="process-title">
       <div class="container">
         <header class="section-heading section-heading--center" data-reveal>
-          <h2 id="process-title">What working together looks like.</h2>
+          <h2 id="process-title">What getting started looks like</h2>
         </header>
 
         <ol class="steps" data-reveal-group>
           <li class="step">
             <span class="step__num">1</span>
-            <h3>Apply.</h3>
-            <p>Tell me what you're training for and what you can do now.</p>
+            <h3>Apply</h3>
+            <p>Tell me about where you're at and what your goals are</p>
           </li>
           <li class="step">
             <span class="step__num">2</span>
-            <h3>Call.</h3>
-            <p>20 minutes. We decide whether I'm the right coach for you.</p>
+            <h3>Call</h3>
+            <p>We have a call to see if my coaching is right for you</p>
           </li>
           <li class="step">
             <span class="step__num">3</span>
-            <h3>Plan.</h3>
-            <p>I write your first plan and set your first short goal.</p>
-          </li>
-          <li class="step">
-            <span class="step__num">4</span>
-            <h3>Train.</h3>
-            <p>You log your sets. I read the record. We adjust every week.</p>
+            <h3>Train</h3>
+            <p>I design your training plans and guide you towards the goal.</p>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-heading section-heading--center section-heading--solo section-heading--about" data-reveal>
+          <h2 id="about-title" class="sr-only">Why I coach.</h2>
+            <div class="about-statement">
+              <p>
+                Progress comes easy when you enjoy being an athlete.<br>
+                To see it as a chore makes the process slow and unsustainable.
+              </p>
+              <p>
+               I help my clients build new identities, making winning a natural process.
+              </p>
+            </div>
+        </header>
       </div>
     </section>
 
     <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
       <div class="container">
         <header class="section-heading section-heading--center" data-reveal>
-          <h2 id="pricing-title">What it costs.</h2>
-          <p>Two weeks to try it. Then a monthly subscription.</p>
+          <h2 id="pricing-title">What's included</h2>
         </header>
 
-        <!-- TODO: confirm price, trial terms, and cancellation policy before publishing. -->
+        <!-- TODO: confirm cancellation policy before publishing. -->
         <div class="pricing-panel" data-reveal>
           <div class="pricing-plan">
-            <span class="pricing-plan__label">Two-week trial</span>
-            <p class="pricing-plan__headline">Try it.<br>Then decide.</p>
-            <p>Coaching is [PRICE] a month after the trial.</p>
+            <h3 class="pricing-plan__label">For free, you'll get</h3>
+            <ul class="pricing-list">
+              <li><span aria-hidden="true"></span>A 20-minute consultation call</li>
+              <li><span aria-hidden="true"></span>A personalised goal plan for the first month</li>
+            </ul>
             <a class="btn btn--light" href="BOOKING_URL" target="_blank" rel="noopener noreferrer">
-              Book a 20-minute intro
+              Book your intro call
               <span class="arrow" aria-hidden="true">↗</span>
             </a>
           </div>
 
           <div class="pricing-included">
-            <h3>What's included</h3>
-            <ul>
-              <li><span aria-hidden="true"></span>A plan for every session</li>
-              <li><span aria-hidden="true"></span>Short goals you can measure</li>
-              <li><span aria-hidden="true"></span>A weekly review and adjustment</li>
-              <li><span aria-hidden="true"></span>The system I use to track your training</li>
+            <h3>For $220 a month after, you'll get</h3>
+            <ul class="pricing-list">
+              <li><span aria-hidden="true"></span>Weekly check-ins and adjustments</li>
+              <li><span aria-hidden="true"></span>Monthly goal plans and reviews</li>
+              <li><span aria-hidden="true"></span>Personalised training programs</li>
               <li><span aria-hidden="true"></span>Direct messaging between sessions</li>
+              <li><span aria-hidden="true"></span>Full access to the Lambda Training app</li>
             </ul>
           </div>
         </div>
@@ -259,69 +247,125 @@
     <section class="section apply" id="apply" aria-labelledby="apply-title">
       <div class="container">
         <header class="section-heading section-heading--center" data-reveal>
-          <h2 id="apply-title">Apply for coaching.</h2>
-          <p>Tell me what you're training for and what you can do now. I reply by email.</p>
-          <p class="apply__note">Not for people who won't stay accountable. I coach because I want to help people change. The money is not the reason.</p>
+          <h2 id="apply-title">Apply for coaching</h2>
         </header>
 
+        <div class="apply__media" data-reveal>
+          <img class="apply__photo" src="assets/back-photo.jpg" alt="Coach's back physique" width="800" height="1000" loading="lazy" decoding="async">
+        </div>
+
         <form class="application-form" action="https://formspree.io/f/FORMSPREE_ID" method="POST" data-reveal>
-          <div class="form-row">
-            <div class="field">
-              <label for="name">Name</label>
-              <input id="name" name="name" type="text" autocomplete="name" required>
+          <div class="form-step" data-form-step tabindex="-1">
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+              </div>
             </div>
-            <div class="field">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
-            </div>
-          </div>
 
-          <div class="field">
-            <label for="goal">What are you training for?</label>
-            <textarea id="goal" name="goal" rows="3" required></textarea>
-          </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="age">Age</label>
+                <input id="age" name="age" type="number" min="13" max="120" inputmode="numeric" autocomplete="off">
+              </div>
 
-          <div class="form-row">
-            <div class="field">
-              <label for="experience">Training experience</label>
-              <select id="experience" name="experience" required>
-                <option value="" selected disabled>Select one</option>
-                <option value="new">New to training</option>
-                <option value="new-type">Starting a new type of training</option>
-                <option value="1-2-years">1–2 years</option>
-                <option value="3-5-years">3–5 years</option>
-                <option value="5-plus-years">5+ years</option>
+              <div class="field">
+                <label for="timezone">Timezone</label>
+              <select id="timezone" name="timezone" required>
+                <option value="" selected disabled>Select your timezone</option>
+                <optgroup label="Europe">
+                  <option value="Europe/Amsterdam">Amsterdam</option>
+                  <option value="Europe/Athens">Athens</option>
+                  <option value="Europe/Berlin">Berlin</option>
+                  <option value="Europe/Dublin">Dublin</option>
+                  <option value="Europe/Istanbul">Istanbul</option>
+                  <option value="Europe/Lisbon">Lisbon</option>
+                  <option value="Europe/London">London</option>
+                  <option value="Europe/Madrid">Madrid</option>
+                  <option value="Europe/Moscow">Moscow</option>
+                  <option value="Europe/Paris">Paris</option>
+                  <option value="Europe/Rome">Rome</option>
+                  <option value="Europe/Stockholm">Stockholm</option>
+                  <option value="Europe/Warsaw">Warsaw</option>
+                  <option value="Europe/Zurich">Zurich</option>
+                </optgroup>
+                <optgroup label="Americas">
+                  <option value="America/Argentina/Buenos_Aires">Buenos Aires</option>
+                  <option value="America/Chicago">Chicago</option>
+                  <option value="America/Denver">Denver</option>
+                  <option value="America/Los_Angeles">Los Angeles</option>
+                  <option value="America/Mexico_City">Mexico City</option>
+                  <option value="America/New_York">New York</option>
+                  <option value="America/Sao_Paulo">São Paulo</option>
+                  <option value="America/Toronto">Toronto</option>
+                  <option value="America/Vancouver">Vancouver</option>
+                </optgroup>
+                <optgroup label="Asia">
+                  <option value="Asia/Dubai">Dubai</option>
+                  <option value="Asia/Hong_Kong">Hong Kong</option>
+                  <option value="Asia/Kolkata">Kolkata</option>
+                  <option value="Asia/Seoul">Seoul</option>
+                  <option value="Asia/Shanghai">Shanghai</option>
+                  <option value="Asia/Singapore">Singapore</option>
+                  <option value="Asia/Tokyo">Tokyo</option>
+                </optgroup>
+                <optgroup label="Oceania">
+                  <option value="Australia/Adelaide">Adelaide</option>
+                  <option value="Pacific/Auckland">Auckland</option>
+                  <option value="Australia/Brisbane">Brisbane</option>
+                  <option value="Australia/Melbourne">Melbourne</option>
+                  <option value="Australia/Perth">Perth</option>
+                  <option value="Australia/Sydney">Sydney</option>
+                </optgroup>
+                <optgroup label="Africa">
+                  <option value="Africa/Cairo">Cairo</option>
+                  <option value="Africa/Johannesburg">Johannesburg</option>
+                  <option value="Africa/Lagos">Lagos</option>
+                  <option value="Africa/Nairobi">Nairobi</option>
+                </optgroup>
+                <option value="UTC">UTC</option>
+                <option value="other">Other / not listed</option>
               </select>
             </div>
-            <div class="field">
-              <label for="days">Training days per week</label>
-              <select id="days" name="days" required>
-                <option value="" selected disabled>Select one</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-                <option value="6-plus">6+</option>
-              </select>
+          </div>
+
+            <div class="form-step__actions">
+              <button class="btn form-next" type="button">Next <span class="arrow" aria-hidden="true">→</span></button>
             </div>
           </div>
 
-          <div class="field">
-            <label for="logging">Will you log your sets after each session?</label>
-            <select id="logging" name="logging" required>
-              <option value="" selected disabled>Select one</option>
-              <option value="yes">Yes</option>
-              <option value="not-yet">Not yet</option>
-            </select>
-          </div>
+          <div class="form-step" data-form-step tabindex="-1" hidden>
+            <div class="field">
+              <label for="about-you">Tell me about yourself</label>
+              <textarea id="about-you" name="about" rows="3" required></textarea>
+            </div>
 
-          <button class="btn form-submit" type="submit">
-            Send application
-            <span class="arrow" aria-hidden="true">→</span>
-          </button>
+            <div class="field">
+              <label for="challenges">What's been a challenge?</label>
+              <textarea id="challenges" name="challenges" rows="3" required></textarea>
+            </div>
+
+            <div class="field">
+              <label for="goals">What do you need to achieve?</label>
+              <textarea id="goals" name="goals" rows="3" required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <p class="apply__alt">Prefer to talk first? <a href="BOOKING_URL" target="_blank" rel="noopener noreferrer">Book a 20-minute intro<span class="arrow" aria-hidden="true"> ↗</span></a></p>
+              <div class="form-actions__buttons">
+                <button class="form-back" type="button">← Back</button>
+                <button class="btn form-submit" type="submit">
+                  Send application
+                  <span class="arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </form>
-
-        <p class="apply__alt">Prefer to talk first? <a href="BOOKING_URL" target="_blank" rel="noopener noreferrer">Book a 20-minute intro<span class="arrow" aria-hidden="true"> ↗</span></a></p>
       </div>
     </section>
   </main>
@@ -329,122 +373,18 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer__top">
-        <a class="brand brand--footer" href="#top" aria-label="Pietro Ariston, back to top">
-          <span class="brand__name">Pietro Ariston</span>
-          <span class="brand__role">Strength Coaching</span>
-        </a>
-        <p class="footer__tagline">Less guessing.<br>More lifting.</p>
         <nav class="footer__nav" aria-label="Footer">
-          <a href="#coaching">Coaching</a>
+          <a href="#system">Coaching</a>
           <a href="#about">About</a>
           <a href="#pricing">Pricing</a>
           <a href="#apply">Apply</a>
         </nav>
       </div>
       <div class="footer__bottom">
-        <span>© 2026 Pietro Ariston</span>
-        <a href="#developers">Developers ↓</a>
-        <a href="#top">Back to top ↑</a>
+        <span>© 2026 Ariston's Training</span>
       </div>
     </div>
   </footer>
-
-  <section class="developers" id="developers" aria-labelledby="developers-title">
-    <div class="container">
-      <header class="developers__head" data-reveal>
-        <p class="developers__label">For Pietro / design review</p>
-        <h2 id="developers-title">Developers.</h2>
-        <p>Type and layout directions for the next round. The live build is <strong>01 / Instrument Sans</strong>.</p>
-      </header>
-
-      <div class="dev-directions" data-reveal-group>
-        <article>
-          <span>01 / Live</span>
-          <h3>Reference-led</h3>
-          <p>Fixed header, large image slots, overlapping cards, and centered sections.</p>
-        </article>
-        <article>
-          <span>02 / Alternative</span>
-          <h3>Editorial</h3>
-          <p>More white space, a smaller type scale, and a calmer image-led rhythm.</p>
-        </article>
-        <article>
-          <span>03 / Alternative</span>
-          <h3>Grid</h3>
-          <p>Rules, tags, monospace details, and a more systematic composition.</p>
-        </article>
-      </div>
-
-      <div class="type-lab">
-        <div class="type-lab__head" data-reveal>
-          <h2>Font pairings.</h2>
-          <p>Same words, different voices.</p>
-        </div>
-
-        <div class="pairing-list" data-reveal-group>
-          <article class="pairing pairing--instrument">
-            <header class="pairing__meta">
-              <span class="pairing__index">01</span>
-              <div>
-                <h3>Instrument Sans</h3>
-                <p>Modern neutral / display + body</p>
-              </div>
-              <span class="pairing__status">Current</span>
-            </header>
-            <div class="pairing__preview">
-              <p class="pairing__display">A plan for every session.</p>
-              <p class="pairing__body">A record of every set. Strength coaching for your first year of training, or your first year of something new.</p>
-            </div>
-          </article>
-
-          <article class="pairing pairing--manrope">
-            <header class="pairing__meta">
-              <span class="pairing__index">02</span>
-              <div>
-                <h3>Manrope + DM Sans</h3>
-                <p>Friendly geometric / clean body</p>
-              </div>
-              <span class="pairing__status">Alternative</span>
-            </header>
-            <div class="pairing__preview">
-              <p class="pairing__display">A plan for every session.</p>
-              <p class="pairing__body">A record of every set. Strength coaching for your first year of training, or your first year of something new.</p>
-            </div>
-          </article>
-
-          <article class="pairing pairing--bricolage">
-            <header class="pairing__meta">
-              <span class="pairing__index">03</span>
-              <div>
-                <h3>Bricolage Grotesque + DM Sans</h3>
-                <p>Modern grotesque / characterful</p>
-              </div>
-              <span class="pairing__status">Alternative</span>
-            </header>
-            <div class="pairing__preview">
-              <p class="pairing__display">A plan for every session.</p>
-              <p class="pairing__body">A record of every set. Strength coaching for your first year of training, or your first year of something new.</p>
-            </div>
-          </article>
-
-          <article class="pairing pairing--fraunces">
-            <header class="pairing__meta">
-              <span class="pairing__index">04</span>
-              <div>
-                <h3>Fraunces + DM Sans</h3>
-                <p>Warm serif / editorial</p>
-              </div>
-              <span class="pairing__status">Alternative</span>
-            </header>
-            <div class="pairing__preview">
-              <p class="pairing__display">A plan for every session.</p>
-              <p class="pairing__body">A record of every set. Strength coaching for your first year of training, or your first year of something new.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <a class="to-top" href="#top" aria-label="Back to top"><span aria-hidden="true">↑</span></a>
 
@@ -458,6 +398,15 @@
       window.addEventListener("resize", updateToTop, { passive: true });
       updateToTop();
     }
+
+    const root = document.documentElement;
+    const updateBottomBounce = () => {
+      const max = root.scrollHeight - window.innerHeight;
+      root.classList.toggle("is-at-bottom", max > 0 && window.scrollY >= max - 1);
+    };
+    window.addEventListener("scroll", updateBottomBounce, { passive: true });
+    window.addEventListener("resize", updateBottomBounce, { passive: true });
+    updateBottomBounce();
 
     const navDrawer = document.querySelector(".nav-drawer");
     document.querySelectorAll(".nav-drawer a").forEach((link) => {
@@ -474,10 +423,10 @@
     });
 
     document.querySelectorAll("[data-carousel]").forEach((carousel) => {
-      const track = carousel.querySelector(".carousel__track");
-      const dots = Array.from(carousel.querySelectorAll(".carousel__dot"));
-      if (!track || !dots.length) return;
+      const track = carousel.querySelector(".carousel__track") || carousel.querySelector("[data-carousel-track]");
+      if (!track) return;
 
+      const dots = Array.from(carousel.querySelectorAll(".carousel__dot"));
       const slides = Array.from(track.children).filter((child) => child.nodeType === 1);
       if (!slides.length) return;
 
@@ -510,8 +459,9 @@
           dot.setAttribute("aria-pressed", String(isActive));
         });
 
-        if (prev) prev.disabled = activeIndex === 0;
-        if (next) next.disabled = activeIndex === slides.length - 1;
+        const isStatic = slides.length < 2;
+        if (prev) prev.disabled = isStatic;
+        if (next) next.disabled = isStatic;
       };
 
       const scrollToSlide = (index) => {
@@ -530,18 +480,95 @@
         });
       };
 
+      const autoEnabled = carousel.hasAttribute("data-carousel-auto");
+      const mobile = window.matchMedia("(max-width: 640px)");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let autoTimer = 0;
+      let inView = true;
+
+      const stopAuto = () => {
+        if (autoTimer) {
+          window.clearInterval(autoTimer);
+          autoTimer = 0;
+        }
+      };
+
+      const startAuto = () => {
+        stopAuto();
+        if (!autoEnabled || !mobile.matches || reduceMotion.matches || slides.length < 2 || !inView || document.hidden) return;
+        autoTimer = window.setInterval(() => {
+          scrollToSlide((activeIndex + 1) % slides.length);
+        }, 3000);
+      };
+
+      const restartAuto = () => {
+        stopAuto();
+        startAuto();
+      };
+
+      const goToSlide = (index) => {
+        const count = slides.length;
+        scrollToSlide(((index % count) + count) % count);
+        restartAuto();
+      };
+
       track.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll, { passive: true });
 
       dots.forEach((dot, index) => {
-        dot.addEventListener("click", () => scrollToSlide(index));
+        dot.addEventListener("click", () => goToSlide(index));
       });
 
-      if (prev) prev.addEventListener("click", () => scrollToSlide(Math.max(0, activeIndex - 1)));
-      if (next) next.addEventListener("click", () => scrollToSlide(Math.min(slides.length - 1, activeIndex + 1)));
+      if (prev) prev.addEventListener("click", () => goToSlide(activeIndex - 1));
+      if (next) next.addEventListener("click", () => goToSlide(activeIndex + 1));
+
+      if (autoEnabled) {
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver((entries) => {
+            inView = entries.some((entry) => entry.isIntersecting);
+            restartAuto();
+          }, { threshold: 0.5 }).observe(carousel);
+        }
+        mobile.addEventListener("change", restartAuto);
+        reduceMotion.addEventListener("change", restartAuto);
+        document.addEventListener("visibilitychange", restartAuto);
+        track.addEventListener("pointerdown", restartAuto, { passive: true });
+        startAuto();
+      }
 
       setActive();
     });
+
+    const applicationForm = document.querySelector(".application-form");
+    if (applicationForm) {
+      const steps = Array.from(applicationForm.querySelectorAll("[data-form-step]"));
+      const nextButton = applicationForm.querySelector(".form-next");
+      const backButton = applicationForm.querySelector(".form-back");
+
+      const showStep = (index) => {
+        steps.forEach((step, stepIndex) => {
+          step.hidden = stepIndex !== index;
+        });
+        const current = steps[index];
+        if (current) current.focus({ preventScroll: true });
+      };
+
+      if (nextButton) {
+        nextButton.addEventListener("click", () => {
+          const fields = Array.from(steps[0].querySelectorAll("input, select, textarea"));
+          const invalid = fields.find((field) => !field.checkValidity());
+          if (invalid) {
+            invalid.reportValidity();
+            return;
+          }
+          showStep(1);
+        });
+      }
+
+      if (backButton) {
+        backButton.addEventListener("click", () => showStep(0));
+      }
+    }
 
     (() => {
       if (!document.documentElement.classList.contains("motion-ready")) return;
@@ -622,6 +649,26 @@
       if (!lines.length) return;
 
       const texts = lines.map((line) => line.dataset.text || line.textContent || "");
+
+      // Reserve the paragraph's final height so typing never reflows the layout.
+      const reserveHeight = () => {
+        const clone = sub.cloneNode(true);
+        const width = sub.getBoundingClientRect().width;
+        clone.removeAttribute("data-typewriter");
+        clone.setAttribute("aria-hidden", "true");
+        Array.from(clone.querySelectorAll(".hero__sub-line")).forEach((line, index) => {
+          line.classList.remove("is-typing");
+          line.textContent = texts[index] || "";
+        });
+        clone.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;left:0;top:0;width:${width}px;min-height:0;margin:0;`;
+        sub.parentElement.appendChild(clone);
+        const height = clone.getBoundingClientRect().height;
+        clone.remove();
+        if (height > 0) sub.style.minHeight = `${Math.ceil(height)}px`;
+      };
+
+      reserveHeight();
+
       lines.forEach((line) => {
         line.textContent = "";
       });
@@ -656,7 +703,18 @@
         }
       };
 
-      window.setTimeout(type, 700);
+      let started = false;
+      const startTyping = () => {
+        if (started) return;
+        started = true;
+        reserveHeight();
+        window.setTimeout(type, 300);
+      };
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(startTyping);
+      }
+      window.setTimeout(startTyping, 1200);
     })();
   </script>
 </body>
