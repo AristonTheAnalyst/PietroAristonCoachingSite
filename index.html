@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-05-keyboard-fix">
+  <link rel="stylesheet" href="style.css?v=2026-12-05-calendly-cta">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -249,118 +249,14 @@
           <img class="apply__photo" src="assets/back-photo.jpg" alt="Coach's back physique" width="800" height="1000" loading="lazy" decoding="async">
         </div>
 
-        <form class="application-form" action="https://formspree.io/f/FORMSPREE_ID" method="POST" data-reveal>
-          <div class="form-step" data-form-step tabindex="-1">
-            <div class="form-row">
-              <div class="field">
-                <label for="name">Name</label>
-                <input id="name" name="name" type="text" autocomplete="name" required>
-              </div>
-              <div class="field">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="field">
-                <label for="age">Age</label>
-                <input id="age" name="age" type="number" min="13" max="120" inputmode="numeric" autocomplete="off">
-              </div>
-
-              <div class="field">
-                <label for="timezone">Timezone</label>
-              <select id="timezone" name="timezone" required>
-                <option value="" selected disabled>Select your timezone</option>
-                <optgroup label="Europe">
-                  <option value="Europe/Amsterdam">Amsterdam</option>
-                  <option value="Europe/Athens">Athens</option>
-                  <option value="Europe/Berlin">Berlin</option>
-                  <option value="Europe/Dublin">Dublin</option>
-                  <option value="Europe/Istanbul">Istanbul</option>
-                  <option value="Europe/Lisbon">Lisbon</option>
-                  <option value="Europe/London">London</option>
-                  <option value="Europe/Madrid">Madrid</option>
-                  <option value="Europe/Moscow">Moscow</option>
-                  <option value="Europe/Paris">Paris</option>
-                  <option value="Europe/Rome">Rome</option>
-                  <option value="Europe/Stockholm">Stockholm</option>
-                  <option value="Europe/Warsaw">Warsaw</option>
-                  <option value="Europe/Zurich">Zurich</option>
-                </optgroup>
-                <optgroup label="Americas">
-                  <option value="America/Argentina/Buenos_Aires">Buenos Aires</option>
-                  <option value="America/Chicago">Chicago</option>
-                  <option value="America/Denver">Denver</option>
-                  <option value="America/Los_Angeles">Los Angeles</option>
-                  <option value="America/Mexico_City">Mexico City</option>
-                  <option value="America/New_York">New York</option>
-                  <option value="America/Sao_Paulo">São Paulo</option>
-                  <option value="America/Toronto">Toronto</option>
-                  <option value="America/Vancouver">Vancouver</option>
-                </optgroup>
-                <optgroup label="Asia">
-                  <option value="Asia/Dubai">Dubai</option>
-                  <option value="Asia/Hong_Kong">Hong Kong</option>
-                  <option value="Asia/Kolkata">Kolkata</option>
-                  <option value="Asia/Seoul">Seoul</option>
-                  <option value="Asia/Shanghai">Shanghai</option>
-                  <option value="Asia/Singapore">Singapore</option>
-                  <option value="Asia/Tokyo">Tokyo</option>
-                </optgroup>
-                <optgroup label="Oceania">
-                  <option value="Australia/Adelaide">Adelaide</option>
-                  <option value="Pacific/Auckland">Auckland</option>
-                  <option value="Australia/Brisbane">Brisbane</option>
-                  <option value="Australia/Melbourne">Melbourne</option>
-                  <option value="Australia/Perth">Perth</option>
-                  <option value="Australia/Sydney">Sydney</option>
-                </optgroup>
-                <optgroup label="Africa">
-                  <option value="Africa/Cairo">Cairo</option>
-                  <option value="Africa/Johannesburg">Johannesburg</option>
-                  <option value="Africa/Lagos">Lagos</option>
-                  <option value="Africa/Nairobi">Nairobi</option>
-                </optgroup>
-                <option value="UTC">UTC</option>
-                <option value="other">Other / not listed</option>
-              </select>
-            </div>
-          </div>
-
-            <div class="form-step__actions">
-              <button class="btn form-next" type="button">Next <span class="arrow" aria-hidden="true">→</span></button>
-            </div>
-          </div>
-
-          <div class="form-step" data-form-step tabindex="-1" hidden>
-            <div class="field">
-              <label for="about-you">Tell me about yourself</label>
-              <textarea id="about-you" name="about" rows="3" required></textarea>
-            </div>
-
-            <div class="field">
-              <label for="challenges">What's been a challenge?</label>
-              <textarea id="challenges" name="challenges" rows="3" required></textarea>
-            </div>
-
-            <div class="field">
-              <label for="goals">What do you need to achieve?</label>
-              <textarea id="goals" name="goals" rows="3" required></textarea>
-            </div>
-
-            <div class="form-actions">
-              <p class="apply__alt">Prefer to talk first? <a href="https://calendly.com/pietroaristonlol/new-meeting" target="_blank" rel="noopener noreferrer">Book a 20-minute intro</a></p>
-              <div class="form-actions__buttons">
-                <button class="form-back" type="button">← Back</button>
-                <button class="btn form-submit" type="submit">
-                  Send application
-                  <span class="arrow" aria-hidden="true">→</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </form>
+        <div class="apply__cta" data-reveal>
+          <p class="apply__cta-lead">Start with a free 20-minute intro call</p>
+          <p class="apply__cta-body">We'll talk about where you are, what's been getting in the way, and where you want to go — then you'll know whether my coaching is the right fit.</p>
+          <a class="btn" href="https://calendly.com/pietroaristonlol/new-meeting" target="_blank" rel="noopener noreferrer">
+            Book your intro call
+            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          </a>
+        </div>
       </div>
     </section>
   </main>
@@ -588,57 +484,9 @@
       setActive();
     });
 
-    // The application is a two-step wizard on mobile and one long form on desktop.
-    const applicationForm = document.querySelector(".application-form");
-    if (applicationForm) {
-      const steps = Array.from(applicationForm.querySelectorAll("[data-form-step]"));
-      const nextButton = applicationForm.querySelector(".form-next");
-      const backButton = applicationForm.querySelector(".form-back");
-      const mobile = window.matchMedia("(max-width: 640px)");
-
-      const showStep = (index) => {
-        steps.forEach((step, stepIndex) => {
-          step.hidden = stepIndex !== index;
-        });
-        const current = steps[index];
-        if (current) current.focus({ preventScroll: true });
-      };
-
-      const syncWithViewport = () => {
-        if (mobile.matches) {
-          steps.forEach((step, stepIndex) => {
-            step.hidden = stepIndex !== 0;
-          });
-        } else {
-          steps.forEach((step) => step.removeAttribute("hidden"));
-        }
-      };
-
-      if (nextButton) {
-        nextButton.addEventListener("click", () => {
-          const fields = Array.from(steps[0].querySelectorAll("input, select, textarea"));
-          const invalid = fields.find((field) => !field.checkValidity());
-          if (invalid) {
-            invalid.reportValidity();
-            return;
-          }
-          showStep(1);
-        });
-      }
-
-      if (backButton) {
-        backButton.addEventListener("click", () => showStep(0));
-      }
-
-      mobile.addEventListener("change", syncWithViewport);
-      syncWithViewport();
-    }
-
-    // iOS Safari mishandles anchor jumps and the keyboard scroll while the
-    // root scroller is snapping (WebKit bug 272079): the page can jump to the
-    // fragment and snap back. Pause snapping briefly for anchor navigation,
-    // and while the apply form is focused, so iOS can't snap the page away
-    // from the link target or the focused field. Desktop is unaffected —
+    // iOS Safari mishandles anchor jumps while the root scroller is snapping
+    // (WebKit bug 272079): the page can jump to the fragment and snap back.
+    // Pause snapping briefly for anchor navigation. Desktop is unaffected —
     // the no-snap rules only exist inside the mobile media query.
     const snapRoot = document.documentElement;
     let snapPauseTimer = 0;
@@ -666,175 +514,10 @@
       });
     });
 
-    // iOS keyboard + the apply form (mobile only). The apply section is the
-    // last snap point: it sits at the bottom of the page with no scroll slack
-    // below it, so when a field is focused WebKit cannot scroll the scroller
-    // to lift the field above the keyboard. iOS ignores overflow:hidden on
-    // html/body for keyboard avoidance, so it scrolls the *document*
-    // instead, shoving the whole page up while typing and, after the
-    // keyboard closes, leaving the page offset with a gap below the final
-    // section that survives until reload. While the form is focused we
-    // (a) fix the body in place (.kb-open) so the document cannot be
-    // scrolled at all — WebKit then scrolls the inner scroller, and (b) pad
-    // the scroller's bottom by the keyboard height so it has the slack to
-    // lift the field above the keyboard. The padding is paper-colored and
-    // sits behind the keyboard, so it is invisible; it is estimated on
-    // focusin (before the keyboard exists) and refined once the keyboard
-    // settles — never per frame, because layout changes during the keyboard
-    // animation re-trigger WebKit's avoidance scroll and make the page
-    // crawl behind it. On blur the class and padding are removed
-    // once the keyboard has fully closed, the document is re-pinned (iOS can
-    // re-scroll it asynchronously during dismissal), the scroller is clamped
-    // past any over-scroll, and the snap position is healed. Snap stays
-    // paused throughout via no-snap; desktop (>= 641px) is untouched.
-    if (applicationForm) {
-      const keyboardMobile = window.matchMedia("(max-width: 640px)");
-      const vv = "visualViewport" in window ? window.visualViewport : null;
-      let keyboardActive = false;
-      let keyboardRestoreTimer = 0;
-      let keyboardSettleTimer = 0;
-
-      const pinDocument = () => {
-        // behavior:"instant" — html has scroll-behavior:smooth, and a
-        // smooth glide here would be visible movement.
-        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-        if (document.body.scrollTop) document.body.scrollTop = 0;
-      };
-
-      // One-shot layout correction, run only AFTER the keyboard animation
-      // has settled. While the keyboard animates, the layout must stay
-      // constant: refining the padding per viewport frame re-triggers
-      // WebKit's own keyboard-avoidance scroll every frame, and that is the
-      // slow crawl-behind-the-keyboard motion. So during the animation the
-      // focusin padding estimate stands, and once the viewport is quiet the
-      // padding is corrected to the exact keyboard height and the focused
-      // field is nudged above it — instant (scroll-behavior is forced to
-      // auto while focused) and in one step.
-      const settleKeyboardLayout = () => {
-        window.clearTimeout(keyboardSettleTimer);
-        keyboardSettleTimer = window.setTimeout(() => {
-          if (!keyboardActive || !siteScrollerEl || !vv) return;
-          if (vv.height >= window.innerHeight) {
-            siteScrollerEl.style.paddingBottom = "";
-            return;
-          }
-          siteScrollerEl.style.paddingBottom = (window.innerHeight - vv.height) + "px";
-          const field = document.activeElement;
-          if (field && applicationForm.contains(field)) {
-            const over = field.getBoundingClientRect().bottom - (vv.offsetTop + vv.height) + 8;
-            if (over > 0) siteScrollerEl.scrollTop += over;
-          }
-        }, 300);
-      };
-
-      const fitScrollerToKeyboard = () => {
-        if (!keyboardActive || !siteScrollerEl || !vv) return;
-        // If WebKit panned the visual viewport anyway, un-pan it — the
-        // padding gives the scroller slack to do this job instead.
-        pinDocument();
-        settleKeyboardLayout();
-      };
-
-      // While the keyboard (or the native select picker) is up, the padding
-      // adds scrollable space below the last section. That space only exists
-      // to make the reveal scroll possible — the user must never be able to
-      // dwell in it, or a hard scroll shows a blank "no man's land" below
-      // the form. Clamp the scroller to the position where the content's
-      // bottom edge meets the top of the keyboard; anything past it is
-      // native rubber-band, which paints paper to match the section.
-      const clampToContent = () => {
-        if (!keyboardActive || !siteScrollerEl || !vv) return;
-        const padding = parseFloat(siteScrollerEl.style.paddingBottom) || 0;
-        const contentMax = siteScrollerEl.scrollHeight - padding - vv.height;
-        if (siteScrollerEl.scrollTop > contentMax) siteScrollerEl.scrollTop = contentMax;
-      };
-
-      const restoreScroller = () => {
-        window.clearTimeout(keyboardRestoreTimer);
-        window.clearTimeout(keyboardSettleTimer);
-        keyboardRestoreTimer = 0;
-        window.removeEventListener("scroll", pinDocument);
-        if (siteScrollerEl) siteScrollerEl.removeEventListener("scroll", clampToContent);
-        pinDocument();
-        snapRoot.classList.remove("kb-open");
-        if (siteScrollerEl) {
-          siteScrollerEl.style.paddingBottom = "";
-          siteScrollerEl.style.scrollBehavior = "";
-          // The padding is gone, so any scroll the keyboard did past the
-          // section end is now over-scroll — clamp it away immediately so
-          // the post-keyboard gap can't flash, then re-snap below.
-          const max = siteScrollerEl.scrollHeight - siteScrollerEl.clientHeight;
-          if (siteScrollerEl.scrollTop > max) siteScrollerEl.scrollTop = max;
-        }
-        if (vv) {
-          vv.removeEventListener("resize", fitScrollerToKeyboard);
-          vv.removeEventListener("scroll", fitScrollerToKeyboard);
-          vv.removeEventListener("resize", restoreWhenKeyboardCloses);
-        }
-        scheduleHeal();
-        // iOS can re-assert its document scroll asynchronously after the
-        // keyboard is gone — beat it with one late re-pin + re-clamp.
-        window.setTimeout(() => {
-          pinDocument();
-          if (siteScrollerEl) {
-            const max = siteScrollerEl.scrollHeight - siteScrollerEl.clientHeight;
-            if (siteScrollerEl.scrollTop > max) siteScrollerEl.scrollTop = max;
-          }
-        }, 400);
-      };
-
-      const restoreWhenKeyboardCloses = () => {
-        if (vv && vv.height >= window.innerHeight - 1) restoreScroller();
-      };
-
-      applicationForm.addEventListener("focusin", () => {
-        pauseSnap();
-        if (!keyboardMobile.matches || !siteScrollerEl) return;
-        keyboardActive = true;
-        window.clearTimeout(keyboardRestoreTimer);
-        if (vv) vv.removeEventListener("resize", restoreWhenKeyboardCloses);
-        snapRoot.classList.add("kb-open");
-        window.addEventListener("scroll", pinDocument, { passive: true });
-        siteScrollerEl.addEventListener("scroll", clampToContent, { passive: true });
-        pinDocument();
-        if (vv) {
-          vv.addEventListener("resize", fitScrollerToKeyboard);
-          vv.addEventListener("scroll", fitScrollerToKeyboard);
-        }
-        // Pre-pad before the keyboard opens so WebKit finds scroll slack the
-        // moment its keyboard-avoidance scroll runs (a typical iOS keyboard
-        // is ~45% of the screen; overestimating is invisible paper and is
-        // refined once the keyboard settles). NOTE: only re-fit immediately
-        // if the keyboard is ALREADY open — fitting now, before it opens,
-        // would wipe the preemptive padding and leave WebKit with no slack
-        // again. Force instant scroller writes while focused, or
-        // html's scroll-behavior:smooth would glide every correction.
-        siteScrollerEl.style.paddingBottom = Math.round(window.innerHeight * 0.45) + "px";
-        siteScrollerEl.style.scrollBehavior = "auto";
-        if (vv && vv.height < window.innerHeight) fitScrollerToKeyboard();
-      });
-
-      applicationForm.addEventListener("focusout", () => {
-        resumeSnap();
-        if (!keyboardMobile.matches || !siteScrollerEl) return;
-        keyboardActive = false;
-        // Keep the document pin armed through the close animation — iOS can
-        // scroll the document while the keyboard is on its way out.
-        pinDocument();
-        if (vv && vv.height < window.innerHeight - 1) {
-          vv.addEventListener("resize", restoreWhenKeyboardCloses);
-          keyboardRestoreTimer = window.setTimeout(restoreScroller, 800);
-        } else {
-          restoreScroller();
-        }
-      });
-    }
-
     // Zoom on iOS re-anchors the scroller to the tapped point, leaving it
     // resting between snap points (WebKit only re-snaps after real drags).
     // After a zoom change settles, nudge the scroller back to the nearest
-    // snap position. Skipped while the form is focused so the keyboard
-    // scroll isn't fought.
+    // snap position.
     const healSnap = () => {
       const scroller = mobileScroll();
       if (scroller === document.scrollingElement) return;

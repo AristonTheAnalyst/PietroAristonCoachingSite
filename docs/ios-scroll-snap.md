@@ -158,27 +158,30 @@ Never debug snap on the real page. Build a bare test page first:
 - `index.html` — `.site-scroller` wraps header/main/footer; `mobileScroll()`
   helper picks the active scroller; `#top` clicks intercepted; snap paused
   during anchor jumps and form focus (`no-snap` class).
-- **Keyboard + apply form (mobile):** the last section has no scroll slack
-  below it, so WebKit can't scroll the scroller to lift a focused field
-  above the keyboard — and iOS ignores `overflow:hidden` on html/body for
-  keyboard avoidance, so it scrolls the *document* instead, and after
-  dismissal the page can stay offset with a gap below the last section
-  until reload. While the form is focused, JS adds `.kb-open`, which fixes
-  the body in place (`position: fixed`) so the document cannot scroll at
-  all, and pads the scroller's bottom by the keyboard height (estimated on
-  focusin, refined from `visualViewport` resize/scroll) so WebKit scrolls
-  the scroller instead; a debounced one-shot nudge (after the keyboard
-  settles) keeps the focused field above the keyboard, and a scroll clamp
-  keeps the user from scrolling into the padding — the blank "no man's
-  land" — below the last section while the keyboard or select picker is
-  up.
-  On blur the class and padding are removed once the keyboard has closed,
-  the document is re-pinned (iOS can re-scroll it asynchronously during
-  dismissal), the scroller is clamped past any over-scroll, and `healSnap`
-  re-snaps. Open the site with `?debug=1` to see live scroll/viewport
-  metrics while reproducing the bug on device. `interactive-widget`
-  viewport meta is NOT a fix here — iOS Safari still doesn't support it
-  (WebKit bug 259770).
+- **Keyboard + apply form (mobile) — superseded, kept as reference:** the
+  apply form was replaced by a direct Calendly booking CTA (the intake
+  questions now live in Calendly's invitee form), so the keyboard handling
+  code was removed with it. If a form ever returns, re-apply this recipe:
+  the last section has no scroll slack below it, so WebKit can't scroll the
+  scroller to lift a focused field above the keyboard — and iOS ignores
+  `overflow:hidden` on html/body for keyboard avoidance, so it scrolls the
+  *document* instead, and after dismissal the page can stay offset with a
+  gap below the last section until reload. While the form is focused, add
+  `.kb-open`, which fixes the body in place (`position: fixed`) so the
+  document cannot scroll at all, and pad the scroller's bottom by the
+  keyboard height (estimated on focusin, refined once the keyboard settles
+  — never per frame, because layout changes during the keyboard animation
+  re-trigger WebKit's avoidance scroll and make the page crawl behind it)
+  so WebKit scrolls the scroller instead; a debounced one-shot nudge (after
+  the keyboard settles) keeps the focused field above the keyboard, and a
+  scroll clamp keeps the user from scrolling into the padding — the blank
+  "no man's land" — below the last section while the keyboard or select
+  picker is up. On blur the class and padding are removed once the keyboard
+  has closed, the document is re-pinned (iOS can re-scroll it
+  asynchronously during dismissal), the scroller is clamped past any
+  over-scroll, and `healSnap` re-snaps. `interactive-widget` viewport meta
+  is NOT a fix here — iOS Safari still doesn't support it (WebKit bug
+  259770).
 - `style.css` — mobile block under `html.snap`: inner scroller, one
   viewport per section (`100vh` → `100dvh`), footer hidden under snap,
   bottom-overscroll reveal painted paper to match the apply section,
