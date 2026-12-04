@@ -652,6 +652,10 @@
       window.clearTimeout(snapPauseTimer);
       snapPauseTimer = window.setTimeout(() => {
         snapRoot.classList.remove("no-snap");
+        // Re-clamp and re-snap after whatever happened while snap was
+        // paused (keyboard close, anchor jump) — healSnap no-ops while
+        // no-snap is on, so run it once snap is back.
+        scheduleHeal();
       }, 600);
     };
 
@@ -662,9 +666,114 @@
       });
     });
 
+    // iOS keyboard + the apply form (mobile only). The apply section is the
+    // last snap point: it sits at the bottom of the page with no scroll slack
+    // below it, so when a field is focused WebKit cannot scroll the scroller
+    // to lift the field above the keyboard. It pans the document instead,
+    // shoving the whole page up while typing and, after the keyboard closes,
+    // leaving the page offset with a gap below the final section that
+    // survives until reload. While the form is focused we (a) pin the
+    // document so WebKit can't scroll or pan it, and (b) pad the scroller's
+    // bottom by the keyboard height so the apply section gains the slack to
+    // scroll above the keyboard — the padding is paper-colored and sits
+    // behind the keyboard, so it is invisible. The padding is estimated on
+    // focusin (before the keyboard exists) and refined from visualViewport
+    // as it animates in. On blur it is removed once the keyboard has fully
+    // closed and the scroller is clamped back to the nearest snap position.
+    // Snap stays paused throughout via no-snap; desktop (>= 641px) is
+    // untouched.
     if (applicationForm) {
-      applicationForm.addEventListener("focusin", pauseSnap);
-      applicationForm.addEventListener("focusout", resumeSnap);
+      const keyboardMobile = window.matchMedia("(max-width: 640px)");
+      const vv = "visualViewport" in window ? window.visualViewport : null;
+      let keyboardActive = false;
+      let keyboardRestoreTimer = 0;
+
+      const pinDocument = () => {
+        window.scrollTo(0, 0);
+      };
+
+      // Fallback if WebKit's own keyboard-avoidance scroll under-scrolls:
+      // nudge the scroller so the focused field clears the keyboard.
+      const revealFocusedField = () => {
+        const field = document.activeElement;
+        if (!field || !applicationForm.contains(field) || !siteScrollerEl || !vv) return;
+        if (vv.height >= window.innerHeight) return;
+        const over = field.getBoundingClientRect().bottom - (vv.offsetTop + vv.height) + 8;
+        if (over > 0) siteScrollerEl.scrollTop += over;
+      };
+
+      const fitScrollerToKeyboard = () => {
+        if (!keyboardActive || !siteScrollerEl || !vv) return;
+        // If WebKit panned the visual viewport anyway, un-pan it — the
+        // padding gives the scroller slack to do this job instead.
+        pinDocument();
+        if (vv.height >= window.innerHeight) {
+          siteScrollerEl.style.paddingBottom = "";
+          return;
+        }
+        siteScrollerEl.style.paddingBottom = (window.innerHeight - vv.height) + "px";
+        revealFocusedField();
+      };
+
+      const restoreScroller = () => {
+        window.clearTimeout(keyboardRestoreTimer);
+        keyboardRestoreTimer = 0;
+        if (siteScrollerEl) {
+          siteScrollerEl.style.paddingBottom = "";
+          // The padding is gone, so any scroll the keyboard did past the
+          // section end is now over-scroll — clamp it away immediately so
+          // the post-keyboard gap can't flash, then re-snap below.
+          const max = siteScrollerEl.scrollHeight - siteScrollerEl.clientHeight;
+          if (siteScrollerEl.scrollTop > max) siteScrollerEl.scrollTop = max;
+        }
+        if (vv) {
+          vv.removeEventListener("resize", fitScrollerToKeyboard);
+          vv.removeEventListener("scroll", fitScrollerToKeyboard);
+          vv.removeEventListener("resize", restoreWhenKeyboardCloses);
+        }
+        scheduleHeal();
+      };
+
+      const restoreWhenKeyboardCloses = () => {
+        if (vv && vv.height >= window.innerHeight - 1) restoreScroller();
+      };
+
+      applicationForm.addEventListener("focusin", () => {
+        pauseSnap();
+        if (!keyboardMobile.matches || !siteScrollerEl) return;
+        keyboardActive = true;
+        window.clearTimeout(keyboardRestoreTimer);
+        if (vv) vv.removeEventListener("resize", restoreWhenKeyboardCloses);
+        window.addEventListener("scroll", pinDocument, { passive: true });
+        pinDocument();
+        if (vv) {
+          vv.addEventListener("resize", fitScrollerToKeyboard);
+          vv.addEventListener("scroll", fitScrollerToKeyboard);
+        }
+        // Pre-pad before the keyboard opens so WebKit finds scroll slack the
+        // moment its keyboard-avoidance scroll runs and never pans the
+        // document (a typical iOS keyboard is ~45% of the screen;
+        // overestimating is invisible paper and is refined above).
+        siteScrollerEl.style.paddingBottom = Math.round(window.innerHeight * 0.45) + "px";
+        // If the keyboard is already open (refocus after moving fields), the
+        // estimate may undershoot it and no viewport event will fire — fit
+        // against the live visual viewport right away.
+        fitScrollerToKeyboard();
+      });
+
+      applicationForm.addEventListener("focusout", () => {
+        resumeSnap();
+        if (!keyboardMobile.matches || !siteScrollerEl) return;
+        keyboardActive = false;
+        window.removeEventListener("scroll", pinDocument);
+        pinDocument();
+        if (vv && vv.height < window.innerHeight - 1) {
+          vv.addEventListener("resize", restoreWhenKeyboardCloses);
+          keyboardRestoreTimer = window.setTimeout(restoreScroller, 800);
+        } else {
+          restoreScroller();
+        }
+      });
     }
 
     // Zoom on iOS re-anchors the scroller to the tapped point, leaving it
@@ -676,6 +785,11 @@
       const scroller = mobileScroll();
       if (scroller === document.scrollingElement) return;
       if (document.documentElement.classList.contains("no-snap")) return;
+
+      // Remove any over-scroll the keyboard left behind (a gap below the
+      // last section) before measuring the snap points.
+      const maxScroll = scroller.scrollHeight - scroller.clientHeight;
+      if (scroller.scrollTop > maxScroll) scroller.scrollTop = maxScroll;
 
       const scrollerTop = scroller.getBoundingClientRect().top;
       const tops = [0];

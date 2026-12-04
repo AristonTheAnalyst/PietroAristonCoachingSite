@@ -158,6 +158,18 @@ Never debug snap on the real page. Build a bare test page first:
 - `index.html` — `.site-scroller` wraps header/main/footer; `mobileScroll()`
   helper picks the active scroller; `#top` clicks intercepted; snap paused
   during anchor jumps and form focus (`no-snap` class).
+- **Keyboard + apply form (mobile):** the last section has no scroll slack
+  below it, so WebKit can't scroll the scroller to lift a focused field
+  above the keyboard — it pans the document instead, and after dismissal
+  the page can stay offset with a gap below the last section until reload.
+  While the form is focused, JS pins the document (`window.scrollTo(0,0)`
+  on `scroll`), pads the scroller's bottom by the keyboard height
+  (estimated on focusin, refined from `visualViewport` resize/scroll), and
+  nudges the scroller so the focused field clears the keyboard. On blur the
+  padding is removed once the keyboard has closed, the scroller is clamped
+  past any over-scroll, and `healSnap` re-snaps. `interactive-widget`
+  viewport meta is NOT a fix here — iOS Safari still doesn't support it
+  (WebKit bug 259770).
 - `style.css` — mobile block under `html.snap`: inner scroller, one
   viewport per section (`100vh` → `100dvh`), footer hidden under snap,
   bottom-overscroll reveal painted paper to match the apply section,
