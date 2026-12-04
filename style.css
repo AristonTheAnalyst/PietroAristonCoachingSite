@@ -2939,14 +2939,13 @@ h3 {
   }
 }
 
-/* Mobile layout — static header, full-height sections, proximity snapping.
-   The document scroller is html (the root element): the page scrolls the
-   viewport — body has no overflow and there is no wrapper div — so that is
-   where scroll-snap-type goes. No overflow, transform, position: fixed or
-   -webkit-overflow-scrolling sits on html/body/main to break it; the header
-   is static on mobile. Sections are one dynamic viewport tall: 100vh fallback
-   for iOS < 15.4, then 100dvh, which tracks Safari's collapsing bars so a
-   section always equals the visible screen, not the tallest possible one. */
+/* Mobile layout — iOS-safe full-height section snapping.
+   The document never scrolls on mobile: an inner .site-scroller div is the
+   scroll root. iOS only retracts the URL bar when the *document* scrolls,
+   so with an inner scroller the browser chrome never moves mid-swipe. That
+   removes both failure modes of root-scroller snap: dvh reflow while the
+   bars collapse/expand, and WebKit's stale snap index (bug 245722). Full
+   write-up: docs/ios-scroll-snap.md. */
 
 @media (max-width: 640px) {
   body {
@@ -2962,18 +2961,22 @@ h3 {
     scroll-snap-align: start;
   }
 
-  /* Proximity over mandatory on touch: a flick still lands on the next
-     section, but content that momentarily runs taller than the screen
-     (keyboard, zoom, tiny phones) can be scrolled through instead of
-     trapping the user. */
-  html.snap {
-    scroll-snap-type: y proximity;
+  html.snap,
+  html.snap body {
+    height: 100%;
+    overflow: hidden;
   }
 
-  /* Toggled by JS while an anchor jump or keyboard focus is in flight —
-     WebKit bug 272079 makes iOS snap back after fragment navigation when
-     the root scroller snaps. */
-  html.snap.no-snap {
+  html.snap .site-scroller {
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+  }
+
+  /* Toggled by JS while an anchor jump or keyboard focus is in flight, so
+     the jump can land without the snap yanking it back. */
+  html.snap.no-snap .site-scroller {
     scroll-snap-type: none;
   }
 
@@ -2994,6 +2997,20 @@ h3 {
     max-width: 100%;
     height: min(calc((100vw - (var(--gutter) * 2)) * 4 / 3), calc(100dvh - 12.5rem));
     margin-inline: auto;
+  }
+
+  /* Mandatory snap traps everything below the last snap point — the footer
+     would yank back to #apply, so it stays off the mobile snap page. */
+  html.snap .site-footer {
+    display: none;
+  }
+}
+
+/* Very short screens (landscape phones): content can exceed one viewport and
+   mandatory snap would trap it, so snap off and scroll normally. */
+@media (max-width: 640px) and (max-height: 480px) {
+  html.snap .site-scroller {
+    scroll-snap-type: none;
   }
 }
 
@@ -3055,7 +3072,7 @@ h3 {
 }
 
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
-  html.snap {
+  html.snap .site-scroller {
     scroll-snap-type: none;
   }
 

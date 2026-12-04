@@ -1,0 +1,158 @@
+# iOS Safari scroll snapping — implementation playbook
+
+How to build full-screen section snapping that actually works on an iPhone.
+Everything here was verified on a real device (Dec 2026); the broken
+approaches are listed so nobody re-learns them.
+
+## The working recipe (verified)
+
+The document never scrolls on mobile. An inner `<div>` is the scroll root,
+and snapping lives on it:
+
+```css
+@media (max-width: 640px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden; /* the document cannot scroll → iOS never retracts its chrome */
+  }
+
+  .site-scroller {
+    height: 100vh;      /* fallback for Safari < 15.4 */
+    height: 100dvh;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory; /* or proximity if you keep content below the last section */
+  }
+
+  main > .section {
+    min-height: 100vh;
+    min-height: 100dvh;
+    scroll-snap-align: start;
+  }
+}
+```
+
+```html
+<body>
+  <div class="site-scroller">
+    <header>…</header>
+    <main>
+      <section>…</section> <!-- each exactly one viewport tall -->
+    </main>
+    <footer>…</footer>
+  </div>
+</body>
+```
+
+A static in-flow header gets `scroll-snap-align: start` too, so scroll
+position 0 (header + first section) is its own stable snap point.
+
+## Why root-scroller snap fails on iOS
+
+Snapping on `html`/the document scroller looks right in a simulator and
+breaks on a real iPhone in three distinct ways:
+
+1. **`dvh` reflow — "lands off-center, then snaps abruptly".** `dvh` tracks
+   the visible viewport, and Safari retracts the URL bar on the first swipe
+   down (and re-expands it scrolling back up near the top). Every section
+   resizes mid-gesture, all snap positions move, and the release position is
+   wrong by exactly the bar height. Sections 3+ feel fine because the bars
+   have settled by then.
+2. **Stale snap index — "scrolling up past the first section snaps to
+   section two".** WebKit only updates its internal snap-point index when a
+   drag *stops*; chrome transitions during the first swipes leave it stale
+   by one, so the correction lands on the wrong section
+   ([bug 245722](https://www2.webkit.org/show_bug.cgi?id=245722)).
+3. **Fragment links snap back** after an anchor jump
+   ([bug 272079](https://www2.webkit.org/show_bug.cgi?id=272079)); programmatic
+   scrolls don't re-snap at all
+   ([bug 293227](https://wiki.webkit.org/show_bug.cgi?format=multiple&id=293227)).
+
+## Why the inner scroller works
+
+iOS **only retracts the browser chrome when the document scrolls**. An inner
+`overflow-y: auto` container scrolls with the chrome permanently in place, so:
+
+- the viewport never changes mid-swipe → no reflow, `dvh` is constant;
+- the chrome-driven snap-index bug has no chrome transitions to trigger on.
+
+This is the entire fix. It is also the entire cost — see trade-offs.
+
+## What does NOT work (tested on device, in order)
+
+- `scroll-snap-type` on `html` + `100dvh` sections — worst: reflow + index bug.
+- `100lvh` (stable unit) — fixes the reflow only; "slightly better, still
+  broken" because the index bug remains.
+- `100svh` — "badly broken": when the bars collapse the viewport becomes
+  taller than the sections, the next section peeks, and snap geometry can
+  never match the visible screen.
+- JS snap takeover (scroll listener + manual `scrollTo` correction) — janky,
+  fights the user, high maintenance.
+- `proximity` vs `mandatory` — irrelevant to the index bug; either works
+  once the inner scroller exists.
+- `-webkit-overflow-scrolling: touch` — obsolete since iOS 13; ignore it.
+
+## Trade-offs of the inner scroller (accept deliberately)
+
+- **Safari's URL bar never hides** while scrolling → ~100px of vertical
+  space lost, permanently, on every page.
+- **Mandatory snap traps content below the last snap point.** Anything after
+  the last snap target is unreachable (it yanks back). So with `mandatory`:
+  hide the footer on mobile, or give it `scroll-snap-align: start` if it
+  fits one viewport, or use `proximity`.
+- **`window.scrollY` is always 0** — every scroll hook (progress bars,
+  back-to-top buttons, reveal-on-scroll) must read the scroller element
+  instead. Attach scroll listeners to both `window` and the scroller, and
+  pick whichever is active at call time.
+- **`#top` anchors**: the `<body>` sits outside the scroller, so fragment
+  navigation can't scroll the scroller to the top. Intercept
+  `a[href="#top"]` clicks and call `scroller.scrollTo(0)`.
+- **Anchors to in-scroller targets still work natively** (the browser
+  scrolls the inner container). Keep snap briefly paused during anchor
+  jumps and while form fields are focused (a `no-snap` class toggled in JS)
+  as defense in depth.
+- **Fixed-position elements keep working** as long as no ancestor of the
+  scroller has a `transform`/`filter` (a transform on the scroller would
+  break `position: fixed` inside it).
+- **IntersectionObserver reveal animations keep working** — intersection is
+  computed against the viewport and clipped by the scroller automatically.
+- **Disable snap for very short viewports** (landscape phones, ≤480px tall):
+  content exceeds one viewport and mandatory would trap it. Also disable
+  under `prefers-reduced-motion`.
+
+## Debugging methodology
+
+Never debug snap on the real page. Build a bare test page first:
+
+- N full-viewport sections, each a solid distinct color, **no header, no
+  footer, no images, no carousels, no text** — the colors tell you exactly
+  where the scroll lands.
+- URL params as A/B knobs, e.g. `?snap=mandatory|proximity|none`,
+  `?unit=vh|lvh|dvh`, `?scroller=inner` (the working architecture),
+  `?header` (fake 88px static header). One variable per run; compare on the
+  actual device.
+- This repo keeps such a page live at `/scroll-snapping-test`
+  (unlinked, `noindex`). Iterate there; port only the config that survives.
+
+## Support data
+
+- `dvh`/`lvh`/`svh`: Safari & iOS Safari **15.4+**
+  ([caniuse](https://caniuse.com/viewport-unit-variants),
+  [release notes](https://developer.apple.com/documentation/safari-release-notes/safari-15_4-release-notes)).
+  `100vh` fallback is the pre-15.4 behavior.
+- `scroll-snap-type` on the root: supported since iOS 11, buggy as described.
+- `scroll-snap-stop`: iOS 15.2+ — don't rely on it.
+- Key WebKit bugs: [245722](https://www2.webkit.org/show_bug.cgi?id=245722),
+  [272079](https://www2.webkit.org/show_bug.cgi?id=272079),
+  [293227](https://wiki.webkit.org/show_bug.cgi?format=multiple&id=293227).
+
+## This repo's implementation
+
+- `index.html` — `.site-scroller` wraps header/main/footer; `mobileScroll()`
+  helper picks the active scroller; `#top` clicks intercepted; snap paused
+  during anchor jumps and form focus (`no-snap` class).
+- `style.css` — mobile block under `html.snap`: inner scroller, one
+  viewport per section (`100vh` → `100dvh`), footer hidden under snap,
+  snap off for ≤480px-tall viewports and `prefers-reduced-motion`.
+  Desktop (≥901px, root-scroller snap) is untouched.
+- `scroll-snapping-test.html` — the bare diagnostic page with the knobs.

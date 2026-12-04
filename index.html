@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-05-mobile-wizard-snap">
+  <link rel="stylesheet" href="style.css?v=2026-12-05-mobile-inner-snap">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -72,6 +72,7 @@
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <div class="site-scroller">
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Ariston's Training, Strength Coaching, back to top">
@@ -385,26 +386,55 @@
       </div>
     </div>
   </footer>
+  </div>
 
   <a class="to-top" href="#top" aria-label="Back to top"><span aria-hidden="true">↑</span></a>
 
   <script>
+    // Mobile scrolls inside .site-scroller (the iOS-safe inner snap container,
+    // see docs/ios-scroll-snap.md); desktop scrolls the document. Scroll hooks
+    // read whichever is active, so window.scrollY is never used directly.
+    const siteScrollerEl = document.querySelector(".site-scroller");
+    const mobileScroll = () =>
+      siteScrollerEl && window.matchMedia("(max-width: 640px)").matches
+        ? siteScrollerEl
+        : document.scrollingElement || document.documentElement;
+
+    const onActiveScroll = (handler) => {
+      window.addEventListener("scroll", handler, { passive: true });
+      if (siteScrollerEl) siteScrollerEl.addEventListener("scroll", handler, { passive: true });
+    };
+
     const toTop = document.querySelector(".to-top");
     if (toTop) {
       const updateToTop = () => {
-        toTop.classList.toggle("is-visible", window.scrollY > window.innerHeight * 0.8);
+        const scroller = mobileScroll();
+        toTop.classList.toggle("is-visible", scroller.scrollTop > window.innerHeight * 0.8);
       };
-      window.addEventListener("scroll", updateToTop, { passive: true });
+      onActiveScroll(updateToTop);
       window.addEventListener("resize", updateToTop, { passive: true });
       updateToTop();
     }
 
+    // #top targets the body, which sits outside the mobile scroller, so the
+    // browser's fragment scroll would not scroll the scroller on mobile.
+    document.querySelectorAll('a[href="#top"]').forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const scroller = mobileScroll();
+        if (scroller !== document.scrollingElement) {
+          event.preventDefault();
+          scroller.scrollTo({ top: 0 });
+        }
+      });
+    });
+
     const root = document.documentElement;
     const updateBottomBounce = () => {
-      const max = root.scrollHeight - window.innerHeight;
-      root.classList.toggle("is-at-bottom", max > 0 && window.scrollY >= max - 1);
+      const scroller = mobileScroll();
+      const max = scroller.scrollHeight - window.innerHeight;
+      root.classList.toggle("is-at-bottom", max > 0 && scroller.scrollTop >= max - 1);
     };
-    window.addEventListener("scroll", updateBottomBounce, { passive: true });
+    onActiveScroll(updateBottomBounce);
     window.addEventListener("resize", updateBottomBounce, { passive: true });
     updateBottomBounce();
 
@@ -661,6 +691,7 @@
       };
 
       window.addEventListener("scroll", onScroll, { passive: true });
+      if (siteScrollerEl) siteScrollerEl.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll, { passive: true });
       window.addEventListener("load", revealInView, { once: true });
       window.addEventListener("pagehide", () => {
@@ -672,11 +703,13 @@
       const progress = document.querySelector(".scroll-progress");
       if (progress) {
         const updateProgress = () => {
-          const max = document.documentElement.scrollHeight - window.innerHeight;
-          const value = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          const scroller = mobileScroll();
+          const max = scroller.scrollHeight - window.innerHeight;
+          const value = max > 0 ? Math.min(1, Math.max(0, scroller.scrollTop / max)) : 0;
           document.documentElement.style.setProperty("--scroll-progress", value.toFixed(4));
         };
         window.addEventListener("scroll", updateProgress, { passive: true });
+        if (siteScrollerEl) siteScrollerEl.addEventListener("scroll", updateProgress, { passive: true });
         window.addEventListener("resize", updateProgress, { passive: true });
         updateProgress();
       }
