@@ -1454,7 +1454,8 @@ h3 {
   width: 100%;
   height: auto;
   object-fit: cover;
-  object-position: 50% 30%;
+  /* When the photo is cropped to fit, cut from the bottom — keep the top. */
+  object-position: 50% 0%;
   filter: grayscale(1);
 }
 
@@ -1519,45 +1520,36 @@ h3 {
   color: var(--muted-invert);
 }
 
-/* The chevron row inside each card — mobile only, hidden on desktop. */
+/* Position dots (mobile only) — they sit over the active card's bottom
+   edge. The visible card is always the ink-filled active one, so the
+   dots use light-on-dark colors. */
 
-.project-card__nav {
-  display: none;
+.projects-cards {
+  position: relative;
 }
 
-/* Carousel chevrons — they sit beside the active card on mobile; desktop
-   selects via the cards, so they stay hidden there. */
-
-.projects-chevron {
+.projects-dots {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0;
+  right: 0;
   display: none;
-  flex: 0 0 auto;
-  align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  background: var(--paper);
-  color: var(--ink);
+  gap: 0.45rem;
+}
+
+.projects-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
   cursor: pointer;
-  transition:
-    background var(--motion-fast) var(--ease-out),
-    color var(--motion-fast) var(--ease-out);
 }
 
-.projects-chevron:active {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.projects-chevron svg {
-  width: 1.05rem;
-  height: 1.05rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.projects-dot.is-active {
+  background: var(--paper);
 }
 
 /* Desktop: image left, project cards right. The photo's natural height
@@ -2732,11 +2724,14 @@ h3 {
   }
 
   .projects__media {
-    max-width: min(100%, 22rem);
+    max-width: min(100%, 26.4rem);
+    /* If the photo is too tall for the viewport, the media box clips its
+       bottom edge — the crop comes from the bottom, never the top. */
+    max-height: calc(100dvh - var(--header-h) - 21.5rem);
   }
 
   .projects-cards {
-    max-width: min(100%, 22rem);
+    max-width: min(100%, 26.4rem);
     margin-top: 1rem;
   }
 
@@ -2752,15 +2747,7 @@ h3 {
     min-height: 9.5rem;
   }
 
-  .project-card__nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    margin-top: auto;
-  }
-
-  .projects-chevron {
+  .projects-dots {
     display: flex;
   }
 
@@ -3019,11 +3006,12 @@ h3 {
   }
 
   html.snap .projects__media {
-    max-width: min(100%, 17rem);
+    max-width: min(100%, 20.4rem);
+    max-height: calc(100dvh - var(--header-h) - 19.5rem);
   }
 
   html.snap .projects-cards {
-    max-width: min(100%, 17rem);
+    max-width: min(100%, 20.4rem);
     margin-top: 0.75rem;
   }
 
