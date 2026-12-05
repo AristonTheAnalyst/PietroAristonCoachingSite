@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-05-projects-side-by-side">
+  <link rel="stylesheet" href="style.css?v=2026-12-05-projects-cards-copy">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -248,23 +248,30 @@
         <div class="projects" data-projects data-projects-auto data-reveal>
           <div class="projects__media">
             <img class="projects__photo" src="assets/back-photo.jpg" alt="Ariston's Training" width="800" height="1000" loading="lazy" decoding="async">
-            <button class="projects-chevron projects-chevron--prev" type="button" data-projects-prev aria-label="Previous project">
-              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg>
-            </button>
-            <button class="projects-chevron projects-chevron--next" type="button" data-projects-next aria-label="Next project">
-              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
-            </button>
           </div>
 
           <div class="projects-cards">
-            <button class="project-card" type="button" data-project="0" data-image="assets/back-photo.jpg">
-              Ariston's Training
+            <button class="projects-chevron projects-chevron--prev" type="button" data-projects-prev aria-label="Previous project">
+              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg>
             </button>
-            <button class="project-card" type="button" data-project="1" data-image="assets/aristons-thoughts.png">
-              Ariston's Thoughts
-            </button>
-            <button class="project-card" type="button" data-project="2" data-image="assets/lambda-training.png">
-              Lambda Training
+
+            <div class="projects-cards__deck">
+              <button class="project-card" type="button" data-project="0" data-image="assets/back-photo.jpg">
+                <span class="project-card__name">Ariston's Training</span>
+                <span class="project-card__text">My training talk.</span>
+              </button>
+              <button class="project-card" type="button" data-project="1" data-image="assets/aristons-thoughts.png">
+                <span class="project-card__name">Ariston's Thoughts</span>
+                <span class="project-card__text">Me speaking my thoughts, sharing my perspective on life.</span>
+              </button>
+              <button class="project-card" type="button" data-project="2" data-image="assets/project-lambda.png">
+                <span class="project-card__name">Project Lambda</span>
+                <span class="project-card__text">My training and app, and my take on exercise as someone who likes data-modeling.</span>
+              </button>
+            </div>
+
+            <button class="projects-chevron projects-chevron--next" type="button" data-projects-next aria-label="Next project">
+              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
             </button>
           </div>
         </div>
@@ -519,7 +526,8 @@
         const card = cards[activeIndex];
         if (!card) return;
         photo.src = card.dataset.image || "";
-        photo.alt = card.textContent.trim();
+        const name = card.querySelector(".project-card__name");
+        photo.alt = name ? name.textContent.trim() : card.textContent.trim();
         cards.forEach((item, index) => {
           const isActive = index === activeIndex;
           item.classList.toggle("is-active", isActive);
