@@ -1439,14 +1439,17 @@ h3 {
   background: var(--soft);
 }
 
-.apply__media {
+/* My Projects: one image driven by three project cards. */
+
+.projects__media {
+  position: relative;
   max-width: 26rem;
   margin: clamp(2rem, 4vw, 3rem) auto 0;
   overflow: hidden;
   border-radius: var(--radius-lg);
 }
 
-.apply__photo {
+.projects__photo {
   display: block;
   width: 100%;
   height: auto;
@@ -1455,40 +1458,82 @@ h3 {
   filter: grayscale(1);
 }
 
-.projects-card {
+.projects-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   max-width: 26rem;
   margin: 1.25rem auto 0;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.project-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 1.35rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--paper);
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.05);
-}
-
-.projects-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.projects-list li {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
+  color: var(--ink);
+  font-family: var(--font-body);
   font-size: 1.05rem;
   font-weight: 500;
   letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  transition:
+    background var(--motion-fast) var(--ease-out),
+    border-color var(--motion-fast) var(--ease-out),
+    color var(--motion-fast) var(--ease-out);
 }
 
-.projects-list li::before {
-  content: "";
-  flex: 0 0 auto;
-  width: 6px;
-  height: 6px;
+.project-card:hover {
+  border-color: var(--line-strong);
+}
+
+.project-card.is-active {
+  border-color: var(--ink);
   background: var(--ink);
+  color: var(--paper);
+}
+
+/* Carousel chevrons — mobile only; desktop selects via the cards. */
+
+.projects-chevron {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-pill);
+  background: rgba(10, 10, 10, 0.55);
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.projects-chevron--prev {
+  left: 0.75rem;
+}
+
+.projects-chevron--next {
+  right: 0.75rem;
+}
+
+.projects-chevron svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Footer */
@@ -2622,19 +2667,32 @@ h3 {
     gap: 1.25rem 1rem;
   }
 
-  /* My Projects: the photo and card stack under the heading and must fit
-     one snap viewport, so the photo is capped. */
+  /* My Projects: mobile is a carousel — one image, one active card,
+     chevrons. Everything must fit one snap viewport, so the photo is
+     capped and the inactive cards are hidden. */
   .apply .section-heading {
     margin-bottom: 1.25rem;
   }
 
-  .apply__media {
+  .projects__media {
     max-width: min(100%, 19rem);
   }
 
-  .apply .projects-card {
+  .projects-cards {
+    max-width: min(100%, 19rem);
     margin-top: 1rem;
-    padding: 1.25rem;
+  }
+
+  .projects-cards .project-card {
+    display: none;
+  }
+
+  .projects-cards .project-card.is-active {
+    display: flex;
+  }
+
+  .projects-chevron {
+    display: flex;
   }
 
   .footer__bottom {
@@ -2747,7 +2805,7 @@ h3 {
     text-align: center;
   }
 
-  html.snap .apply__media {
+  html.snap .projects__media {
     position: relative;
     grid-area: media;
     max-width: none;
@@ -2756,20 +2814,25 @@ h3 {
   }
 
   /* The photo shows at its natural 4:5 aspect, never cropped — the card
-     stretches to the photo's height, not the other way around. */
-  html.snap .apply__photo {
+     column stretches to the photo's height, not the other way around. */
+  html.snap .projects__photo {
     position: static;
     width: 100%;
     height: auto;
   }
 
-  html.snap .projects-card {
+  html.snap .projects-cards {
     grid-area: card;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    gap: 0.85rem;
     max-width: none;
     margin: 0;
+  }
+
+  html.snap .projects-chevron {
+    display: none;
   }
 
   html.snap .site-footer {
@@ -2929,17 +2992,17 @@ h3 {
     margin-bottom: 0.5rem;
   }
 
-  html.snap .apply__media {
+  html.snap .projects__media {
     max-width: min(100%, 14rem);
   }
 
-  html.snap .apply .projects-card {
+  html.snap .projects-cards {
+    max-width: min(100%, 14rem);
     margin-top: 0.75rem;
-    padding: 1rem;
   }
 
-  html.snap .projects-list {
-    gap: 0.5rem;
+  html.snap .project-card {
+    padding: 0.9rem 1.1rem;
   }
 }
 
