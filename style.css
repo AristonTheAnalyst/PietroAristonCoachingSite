@@ -1443,6 +1443,7 @@ h3 {
 
 .projects__media {
   position: relative;
+  display: grid;
   max-width: 26rem;
   margin: clamp(2rem, 4vw, 3rem) auto 0;
   overflow: hidden;
@@ -1450,13 +1451,20 @@ h3 {
 }
 
 .projects__photo {
+  grid-area: 1 / 1;
   display: block;
   width: 100%;
   height: auto;
   object-fit: cover;
-  /* When the photo is cropped to fit, cut from the bottom — keep the top. */
-  object-position: 50% 0%;
+  object-position: 50% 30%;
   filter: grayscale(1);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.projects__photo.is-active {
+  opacity: 1;
+  visibility: visible;
 }
 
 .projects-cards {
@@ -2726,8 +2734,10 @@ h3 {
   .projects__media {
     max-width: min(100%, 26.4rem);
     /* If the photo is too tall for the viewport, the media box clips its
-       bottom edge — the crop comes from the bottom, never the top. */
-    max-height: calc(100dvh - var(--header-h) - 21.5rem);
+       bottom edge — the crop comes from the bottom, never the top. The
+       allowed height is 25% above the natural fit so the photo reads
+       taller on shorter screens. */
+    max-height: calc((100dvh - var(--header-h) - 21.5rem) * 1.25);
   }
 
   .projects-cards {
@@ -2745,6 +2755,18 @@ h3 {
 
   .project-card {
     min-height: 9.5rem;
+  }
+
+  .projects__media,
+  .projects-cards {
+    /* The swipe slide — image and card move as one. */
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .projects.is-dragging .projects__media,
+  .projects.is-dragging .projects-cards {
+    /* 1:1 finger tracking while dragging: no easing, no lag. */
+    transition: none;
   }
 
   .projects-dots {
@@ -3007,7 +3029,7 @@ h3 {
 
   html.snap .projects__media {
     max-width: min(100%, 20.4rem);
-    max-height: calc(100dvh - var(--header-h) - 19.5rem);
+    max-height: calc((100dvh - var(--header-h) - 19.5rem) * 1.25);
   }
 
   html.snap .projects-cards {
