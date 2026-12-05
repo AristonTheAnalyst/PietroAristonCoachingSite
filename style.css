@@ -3032,6 +3032,14 @@ h3 {
   }
 }
 
+/* 320px-wide phones: pricing is the last live section, so it must fit the
+   viewport exactly or mandatory snap traps the bottom. */
+@media (max-width: 360px) and (max-height: 700px) {
+  html.snap .pricing {
+    padding-block: 0.25rem;
+  }
+}
+
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
   html.snap .site-scroller {
     scroll-snap-type: none;
