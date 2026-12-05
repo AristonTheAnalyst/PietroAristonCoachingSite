@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-05-projects-cards-copy">
+  <link rel="stylesheet" href="style.css?v=2026-12-05-chevrons-in-card">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -251,28 +251,32 @@
           </div>
 
           <div class="projects-cards">
-            <button class="projects-chevron projects-chevron--prev" type="button" data-projects-prev aria-label="Previous project">
-              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg>
-            </button>
-
             <div class="projects-cards__deck">
-              <button class="project-card" type="button" data-project="0" data-image="assets/back-photo.jpg">
+              <div class="project-card" role="button" tabindex="0" data-project="0" data-image="assets/back-photo.jpg">
                 <span class="project-card__name">Ariston's Training</span>
                 <span class="project-card__text">My training talk.</span>
-              </button>
-              <button class="project-card" type="button" data-project="1" data-image="assets/aristons-thoughts.png">
+                <span class="project-card__nav">
+                  <button class="projects-chevron projects-chevron--prev" type="button" data-projects-prev aria-label="Previous project"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></button>
+                  <button class="projects-chevron projects-chevron--next" type="button" data-projects-next aria-label="Next project"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button>
+                </span>
+              </div>
+              <div class="project-card" role="button" tabindex="0" data-project="1" data-image="assets/aristons-thoughts.png">
                 <span class="project-card__name">Ariston's Thoughts</span>
                 <span class="project-card__text">Me speaking my thoughts, sharing my perspective on life.</span>
-              </button>
-              <button class="project-card" type="button" data-project="2" data-image="assets/project-lambda.png">
+                <span class="project-card__nav">
+                  <button class="projects-chevron projects-chevron--prev" type="button" data-projects-prev aria-label="Previous project"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></button>
+                  <button class="projects-chevron projects-chevron--next" type="button" data-projects-next aria-label="Next project"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button>
+                </span>
+              </div>
+              <div class="project-card" role="button" tabindex="0" data-project="2" data-image="assets/project-lambda.png">
                 <span class="project-card__name">Project Lambda</span>
                 <span class="project-card__text">My training and app, and my take on exercise as someone who likes data-modeling.</span>
-              </button>
+                <span class="project-card__nav">
+                  <button class="projects-chevron projects-chevron--prev" type="button" data-projects-prev aria-label="Previous project"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></button>
+                  <button class="projects-chevron projects-chevron--next" type="button" data-projects-next aria-label="Next project"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button>
+                </span>
+              </div>
             </div>
-
-            <button class="projects-chevron projects-chevron--next" type="button" data-projects-next aria-label="Next project">
-              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
-            </button>
           </div>
         </div>
       </div>
@@ -511,8 +515,6 @@
     document.querySelectorAll("[data-projects]").forEach((projects) => {
       const photo = projects.querySelector(".projects__photo");
       const cards = Array.from(projects.querySelectorAll("[data-project]"));
-      const prev = projects.querySelector("[data-projects-prev]");
-      const next = projects.querySelector("[data-projects-next]");
       const autoEnabled = projects.hasAttribute("data-projects-auto");
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -565,10 +567,28 @@
 
       cards.forEach((card, index) => {
         card.addEventListener("click", () => goTo(index));
+        card.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            goTo(index);
+          }
+        });
       });
 
-      if (prev) prev.addEventListener("click", () => goTo(activeIndex - 1));
-      if (next) next.addEventListener("click", () => goTo(activeIndex + 1));
+      // The chevrons live inside each card, so bind every instance and stop
+      // the click from also triggering the card's own selection.
+      projects.querySelectorAll("[data-projects-prev]").forEach((button) => {
+        button.addEventListener("click", (event) => {
+          event.stopPropagation();
+          goTo(activeIndex - 1);
+        });
+      });
+      projects.querySelectorAll("[data-projects-next]").forEach((button) => {
+        button.addEventListener("click", (event) => {
+          event.stopPropagation();
+          goTo(activeIndex + 1);
+        });
+      });
 
       if ("IntersectionObserver" in window) {
         new IntersectionObserver((entries) => {

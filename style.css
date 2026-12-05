@@ -1519,6 +1519,12 @@ h3 {
   color: var(--muted-invert);
 }
 
+/* The chevron row inside each card — mobile only, hidden on desktop. */
+
+.project-card__nav {
+  display: none;
+}
+
 /* Carousel chevrons — they sit beside the active card on mobile; desktop
    selects via the cards, so they stay hidden there. */
 
@@ -2714,27 +2720,24 @@ h3 {
     gap: 1.25rem 1rem;
   }
 
-  /* My Projects: mobile is a carousel — one image, one active card,
-     chevrons. Everything must fit one snap viewport, so the photo is
-     capped and the inactive cards are hidden. */
+  /* My Projects: mobile is a carousel — one image, one active card with
+     its chevrons inside it. Everything must fit one snap viewport, so
+     the photo is scaled up and the card matches its width. */
+  .apply {
+    padding-block: 1.5rem;
+  }
+
   .apply .section-heading {
     margin-bottom: 1.25rem;
   }
 
   .projects__media {
-    max-width: min(100%, 19rem);
+    max-width: min(100%, 22rem);
   }
 
   .projects-cards {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    max-width: min(100%, 19rem);
+    max-width: min(100%, 22rem);
     margin-top: 1rem;
-  }
-
-  .projects-cards__deck {
-    flex: 1 1 auto;
   }
 
   .projects-cards .project-card {
@@ -2743,6 +2746,18 @@ h3 {
 
   .projects-cards .project-card.is-active {
     display: flex;
+  }
+
+  .project-card {
+    min-height: 9.5rem;
+  }
+
+  .project-card__nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: auto;
   }
 
   .projects-chevron {
@@ -2999,16 +3014,21 @@ h3 {
     margin-bottom: 0.5rem;
   }
 
+  html.snap .apply {
+    padding-block: 0.75rem;
+  }
+
   html.snap .projects__media {
-    max-width: min(100%, 14rem);
+    max-width: min(100%, 17rem);
   }
 
   html.snap .projects-cards {
-    max-width: min(100%, 14rem);
+    max-width: min(100%, 17rem);
     margin-top: 0.75rem;
   }
 
   html.snap .project-card {
+    min-height: 8.5rem;
     padding: 0.9rem 1.1rem;
   }
 }
