@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-05-in-container-slide">
+  <link rel="stylesheet" href="style.css?v=2026-12-05-ink-cards-pan-x">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -503,6 +503,21 @@
       let animating = false;
       const mobile = window.matchMedia("(max-width: 640px)");
 
+      // Elements touched by the last animation keep inline styles until the
+      // next one starts; clearing them up front stops stale styles from
+      // fighting a rapid follow-up swipe.
+      let pendingCleanup = [];
+      const clearStyles = (els) => {
+        els.forEach((el) => {
+          el.style.transition = "none";
+          el.style.transform = "";
+          el.style.opacity = "";
+          el.style.visibility = "";
+          void el.offsetWidth;
+          el.style.transition = "";
+        });
+      };
+
       // Position dots, generated so the cards stay the single source of
       // truth. They sit over the active card's bottom edge on mobile.
       const dots = [];
@@ -589,34 +604,38 @@
         const fromCard = cards[fromIndex];
         const toCard = cards[toIndex];
 
+        clearStyles(pendingCleanup);
+
         const stage = (el, x) => {
           el.style.opacity = "1";
           el.style.visibility = "visible";
           el.style.transition = "none";
           el.style.transform = `translate3d(${x}%, 0, 0)`;
           void el.offsetWidth;
-          el.style.transition = "";
+          // Transform-only: the ink fill must already be present while the
+          // card slides in, so it never flashes white mid-slide.
+          el.style.transition = "transform 220ms var(--ease-out)";
         };
 
+        // The incoming card becomes the active (ink) card up front; the
+        // outgoing one keeps its ink fill until it has left the container.
+        toCard.classList.add("is-active");
         stage(toPhoto, direction * 100);
         stage(toCard, direction * 100);
 
+        fromPhoto.style.transition = "transform 220ms var(--ease-out)";
+        fromCard.style.transition = "transform 220ms var(--ease-out)";
         fromPhoto.style.transform = `translate3d(${-direction * 100}%, 0, 0)`;
         fromCard.style.transform = `translate3d(${-direction * 100}%, 0, 0)`;
         toPhoto.style.transform = "translate3d(0, 0, 0)";
         toCard.style.transform = "translate3d(0, 0, 0)";
 
+        pendingCleanup = [fromPhoto, toPhoto, fromCard, toCard];
         window.setTimeout(() => {
           activeIndex = toIndex;
           setActive();
-          [fromPhoto, toPhoto, fromCard, toCard].forEach((el) => {
-            el.style.transition = "none";
-            el.style.transform = "";
-            el.style.opacity = "";
-            el.style.visibility = "";
-            void el.offsetWidth;
-            el.style.transition = "";
-          });
+          clearStyles(pendingCleanup);
+          pendingCleanup = [];
           animating = false;
           restartAuto();
         }, 230);
@@ -680,52 +699,42 @@
           stagedPhoto = photos[toIndex];
           stagedCard = cards[toIndex];
           const width = media.clientWidth;
+          clearStyles(pendingCleanup);
+          // Ink from the moment it appears, so it never flashes white.
+          stagedCard.classList.add("is-active");
           [stagedPhoto, stagedCard].forEach((el) => {
             el.style.opacity = "1";
             el.style.visibility = "visible";
             el.style.transition = "none";
             el.style.transform = `translate3d(${direction * width}px, 0, 0)`;
             void el.offsetWidth;
-            el.style.transition = "";
           });
+          pendingCleanup = [stagedPhoto, stagedCard, photos[fromIndex], cards[fromIndex]];
         };
 
         const finishSlide = (commit) => {
           const width = media.clientWidth;
           projects.classList.remove("is-dragging");
+          [stagedPhoto, stagedCard, photos[fromIndex], cards[fromIndex]].forEach((el) => {
+            el.style.transition = "transform 220ms var(--ease-out)";
+          });
           if (!commit) {
             // Spring back to rest.
             photos[fromIndex].style.transform = "translate3d(0, 0, 0)";
             cards[fromIndex].style.transform = "translate3d(0, 0, 0)";
             stagedPhoto.style.transform = `translate3d(${swipeDirection * width}px, 0, 0)`;
             stagedCard.style.transform = `translate3d(${swipeDirection * width}px, 0, 0)`;
-            window.setTimeout(() => {
-              [stagedPhoto, stagedCard, photos[fromIndex], cards[fromIndex]].forEach((el) => {
-                el.style.transition = "none";
-                el.style.transform = "";
-                el.style.opacity = "";
-                el.style.visibility = "";
-                void el.offsetWidth;
-                el.style.transition = "";
-              });
-            }, 230);
-            return;
+          } else {
+            photos[fromIndex].style.transform = `translate3d(${-swipeDirection * width}px, 0, 0)`;
+            cards[fromIndex].style.transform = `translate3d(${-swipeDirection * width}px, 0, 0)`;
+            stagedPhoto.style.transform = "translate3d(0, 0, 0)";
+            stagedCard.style.transform = "translate3d(0, 0, 0)";
           }
-          photos[fromIndex].style.transform = `translate3d(${-swipeDirection * width}px, 0, 0)`;
-          cards[fromIndex].style.transform = `translate3d(${-swipeDirection * width}px, 0, 0)`;
-          stagedPhoto.style.transform = "translate3d(0, 0, 0)";
-          stagedCard.style.transform = "translate3d(0, 0, 0)";
           window.setTimeout(() => {
-            activeIndex = toIndex;
+            if (commit) activeIndex = toIndex;
             setActive();
-            [photos[fromIndex], cards[fromIndex], stagedPhoto, stagedCard].forEach((el) => {
-              el.style.transition = "none";
-              el.style.transform = "";
-              el.style.opacity = "";
-              el.style.visibility = "";
-              void el.offsetWidth;
-              el.style.transition = "";
-            });
+            clearStyles(pendingCleanup);
+            pendingCleanup = [];
             restartAuto();
           }, 230);
         };
@@ -738,6 +747,7 @@
           restartAuto();
         }, { passive: true });
         projects.addEventListener("touchmove", (event) => {
+          if (animating) return;
           const touch = event.changedTouches[0];
           const dx = touch.clientX - swipeStartX;
           const dy = touch.clientY - swipeStartY;

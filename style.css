@@ -2722,6 +2722,12 @@ h3 {
   /* The swipe slide: the photo and card move INSIDE their fixed
      containers (the media box and cards box never move; overflow clips
      the travelling content). */
+  .projects {
+    /* Horizontal drags belong to the carousel; vertical gestures on it
+       must never scroll the page. */
+    touch-action: pan-x;
+  }
+
   .projects__photo,
   .project-card {
     transition: transform 220ms var(--ease-out);
