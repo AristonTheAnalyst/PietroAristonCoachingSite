@@ -2715,28 +2715,41 @@ h3 {
     margin-top: 1rem;
   }
 
-  .projects-cards .project-card {
-    display: none;
-  }
-
-  .projects-cards .project-card.is-active {
-    display: flex;
-  }
-
   .project-card {
     min-height: 9.5rem;
   }
 
-  .projects__media,
-  .projects-cards {
-    /* The swipe slide — image and card move as one. */
+  /* The swipe slide: the photo and card move INSIDE their fixed
+     containers (the media box and cards box never move; overflow clips
+     the travelling content). */
+  .projects__photo,
+  .project-card {
     transition: transform 220ms var(--ease-out);
   }
 
-  .projects.is-dragging .projects__media,
-  .projects.is-dragging .projects-cards {
+  .projects.is-dragging .projects__photo,
+  .projects.is-dragging .project-card {
     /* 1:1 finger tracking while dragging: no easing, no lag. */
     transition: none;
+  }
+
+  .projects-cards {
+    overflow: hidden;
+  }
+
+  .projects-cards__deck {
+    display: grid;
+  }
+
+  .projects-cards .project-card {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .projects-cards .project-card.is-active {
+    opacity: 1;
+    visibility: visible;
   }
 
   .projects-dots {
