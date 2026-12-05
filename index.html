@@ -8,23 +8,27 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://aristonstraining.com/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="image_src" href="https://aristonstraining.com/assets/og-image-social.jpg">
 
   <meta property="og:site_name" content="Ariston's Training">
-  <meta property="og:title" content="Ariston's Training — Strength Coaching">
+  <meta property="og:title" content="Ariston's Training homepage with the headline Beyond coaching and a black and white coaching photo.">
   <meta property="og:description" content="Online one-to-one strength coaching from Ariston's Training. A simple, reliable training philosophy, a free intro call, and a plan for every session.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aristonstraining.com/">
-  <meta property="og:image" content="https://aristonstraining.com/assets/og-image.jpg">
+  <meta property="og:image" content="https://aristonstraining.com/assets/og-image-social.jpg">
+  <meta property="og:image:secure_url" content="https://aristonstraining.com/assets/og-image-social.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Ariston's Training — Strength Coaching">
+  <meta property="og:image:alt" content="Ariston's Training homepage with the headline Beyond coaching and a black and white coaching photo.">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ariston's Training — Strength Coaching">
+  <meta name="twitter:title" content="Ariston's Training homepage with the headline Beyond coaching and a black and white coaching photo.">
   <meta name="twitter:description" content="Online one-to-one strength coaching from Ariston's Training. A simple, reliable training philosophy, a free intro call, and a plan for every session.">
-  <meta name="twitter:image" content="https://aristonstraining.com/assets/og-image.jpg">
-  <meta name="twitter:image:alt" content="Ariston's Training — Strength Coaching">
+  <meta name="twitter:image" content="https://aristonstraining.com/assets/og-image-social.jpg">
+  <meta name="twitter:image:width" content="1200">
+  <meta name="twitter:image:height" content="630">
+  <meta name="twitter:image:alt" content="Ariston's Training homepage with the headline Beyond coaching and a black and white coaching photo.">
 
   <script type="application/ld+json">
   {
@@ -34,7 +38,7 @@
     "slogan": "Simple is reliable",
     "url": "https://aristonstraining.com/",
     "description": "Online one-to-one strength coaching from Ariston's Training, built on a simple, reliable training philosophy. A plan for every session, a record of every set, weekly adjustments, and direct access to your coach.",
-    "image": "https://aristonstraining.com/assets/og-image.jpg",
+    "image": "https://aristonstraining.com/assets/og-image-social.jpg",
     "sameAs": [
       "https://www.youtube.com/@Pietro_Ariston"
     ],
@@ -60,7 +64,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-05-live-dev">
+  <link rel="stylesheet" href="style.css?v=2026-12-05-no-mobile-footer">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -153,8 +157,6 @@
       <div class="container">
         <header class="section-heading section-heading--center section-heading--solo section-heading--wide" data-reveal>
           <h2 id="system-title">Simple is reliable</h2>
-          <!--<p class="section-heading__tagline">Simple Training, Serious Results</p>-->
-           <!--<p>Pushing your limits is easy once you remember what they actually are.</p>-->
           <p class="wide">Effective training maximizes three things:<br class="mobile-break"> exercises, sets and sessions.</p>
           <p class="wide">I help clients embrace the important concepts, which make progress and having fun easy.</p>
           <p><a class="yt-link" href="https://www.youtube.com/@Pietro_Ariston" target="_blank" rel="noopener noreferrer"><svg class="yt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M6 5.5h12a3.5 3.5 0 0 1 3.5 3.5v6a3.5 3.5 0 0 1-3.5 3.5H6A3.5 3.5 0 0 1 2.5 15V9A3.5 3.5 0 0 1 6 5.5Zm4 3.7 5.5 2.8L10 14.8V9.2Z"></path></svg>What my training system actually looks like</a></p>
@@ -188,10 +190,9 @@
       </div>
     </section>
 
-    <section class="section section--soft" id="about" aria-labelledby="about-title">
+    <section class="section section--soft" id="about" aria-label="Why I coach">
       <div class="container">
         <header class="section-heading section-heading--center section-heading--solo section-heading--about" data-reveal>
-          <h2 id="about-title" class="sr-only">Why I coach.</h2>
             <div class="about-statement">
               <p>
                 <span class="typed-line is-caret">Progress comes easy when you enjoy being an athlete.</span><br>
@@ -457,197 +458,6 @@
       setActive();
     });
 
-    // My Projects: desktop is still a three-card switcher cycling every 4s.
-    // Mobile is a native horizontal scroll-snap carousel: one project pair
-    // centred, the neighbouring pairs peeking in from the screen edges. The
-    // browser owns the gesture, momentum, and snapping, so there is no
-    // custom drag state to get stuck.
-    document.querySelectorAll("[data-projects]").forEach((projects) => {
-      const photos = Array.from(projects.querySelectorAll(".projects__photo"));
-      const cards = Array.from(projects.querySelectorAll("[data-project]"));
-      const viewport = projects.querySelector(".projects__viewport");
-      const autoEnabled = projects.hasAttribute("data-projects-auto");
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const mobile = window.matchMedia("(max-width: 640px)");
-
-      if (!viewport || !photos.length || !cards.length) return;
-      const count = cards.length;
-      let activeIndex = -1;
-      let autoTimer = 0;
-      let inView = true;
-      let touching = false;
-      let stepCache = 0;
-
-      // Dots live outside the scroll viewport so they stay centred while the
-      // project pairs move under them.
-      const dotsRow = document.createElement("div");
-      dotsRow.className = "projects-dots";
-      const dots = cards.map((card, index) => {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "projects-dot";
-        const name = card.querySelector(".project-card__name");
-        dot.setAttribute("aria-label", name ? name.textContent.trim() : "Project " + (index + 1));
-        dot.addEventListener("click", () => {
-          goTo(index);
-          restartAuto();
-        });
-        dotsRow.appendChild(dot);
-        return dot;
-      });
-      projects.appendChild(dotsRow);
-
-      const setActive = (index) => {
-        const next = Math.max(0, Math.min(count - 1, index));
-        if (next === activeIndex) return;
-        activeIndex = next;
-        const card = cards[next];
-        const name = card.querySelector(".project-card__name");
-        const label = name ? name.textContent.trim() : card.textContent.trim();
-        photos.forEach((img, photoIndex) => {
-          const isActive = photoIndex === next;
-          img.classList.toggle("is-active", isActive);
-          if (isActive) {
-            img.alt = label;
-            img.removeAttribute("aria-hidden");
-          } else {
-            img.alt = "";
-            img.setAttribute("aria-hidden", "true");
-          }
-        });
-        cards.forEach((item, cardIndex) => {
-          const isActive = cardIndex === next;
-          item.classList.toggle("is-active", isActive);
-          if (isActive) item.setAttribute("aria-current", "true");
-          else item.removeAttribute("aria-current");
-        });
-        dots.forEach((dot, dotIndex) => {
-          dot.classList.toggle("is-active", dotIndex === next);
-        });
-      };
-
-      const step = () => {
-        if (stepCache) return stepCache;
-        const gap = parseFloat(window.getComputedStyle(viewport).columnGap) || 0;
-        const first = photos[0];
-        const width = first ? first.getBoundingClientRect().width : viewport.clientWidth;
-        stepCache = width + gap;
-        return stepCache;
-      };
-
-      const stopAuto = () => {
-        if (autoTimer) {
-          window.clearInterval(autoTimer);
-          autoTimer = 0;
-        }
-      };
-
-      const startAuto = () => {
-        stopAuto();
-        if (!autoEnabled || reduceMotion.matches || count < 2 || !inView || document.hidden || touching) return;
-        autoTimer = window.setInterval(() => {
-          if (touching) return;
-          if (mobile.matches) {
-            goTo((activeIndex + 1) % count);
-          } else {
-            setActive((activeIndex + 1) % count);
-          }
-        }, 4000);
-      };
-
-      const restartAuto = () => {
-        stopAuto();
-        startAuto();
-      };
-
-      const goTo = (index) => {
-        if (index < 0 || index >= count) return;
-        if (mobile.matches) {
-          const width = step();
-          if (width <= 0) return;
-          viewport.scrollTo({
-            left: index * width,
-            behavior: reduceMotion.matches ? "auto" : "smooth",
-          });
-          return;
-        }
-        setActive(index);
-      };
-
-      const onScroll = () => {
-        if (!mobile.matches) return;
-        const width = step();
-        if (width > 0) setActive(Math.round(viewport.scrollLeft / width));
-      };
-
-      viewport.addEventListener("scroll", onScroll, { passive: true });
-
-      cards.forEach((card, index) => {
-        card.addEventListener("click", () => {
-          goTo(index);
-          restartAuto();
-        });
-        card.addEventListener("keydown", (event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            goTo(index);
-            restartAuto();
-          }
-        });
-      });
-
-      // A finger pauses autoplay; release starts the full interval again.
-      projects.addEventListener("touchstart", () => {
-        touching = true;
-        stopAuto();
-      }, { passive: true });
-      const releaseTouch = () => {
-        touching = false;
-        restartAuto();
-      };
-      projects.addEventListener("touchend", releaseTouch, { passive: true });
-      projects.addEventListener("touchcancel", releaseTouch, { passive: true });
-
-      mobile.addEventListener("change", () => {
-        touching = false;
-        stepCache = 0;
-        if (mobile.matches) {
-          window.requestAnimationFrame(() => {
-            const width = step();
-            if (width > 0) viewport.scrollTo({ left: activeIndex * width, behavior: "auto" });
-          });
-        }
-        restartAuto();
-      });
-
-      window.addEventListener("resize", () => {
-        if (!mobile.matches) return;
-        stepCache = 0;
-        window.requestAnimationFrame(() => {
-          const width = step();
-          if (width > 0) viewport.scrollTo({ left: activeIndex * width, behavior: "auto" });
-        });
-      }, { passive: true });
-
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver((entries) => {
-          inView = entries.some((entry) => entry.isIntersecting);
-          restartAuto();
-        }, { threshold: 0.5 }).observe(projects);
-      }
-      reduceMotion.addEventListener("change", restartAuto);
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) stopAuto();
-        else restartAuto();
-      });
-
-      const startIndex = mobile.matches
-        ? Math.round(viewport.scrollLeft / Math.max(step(), 1))
-        : 0;
-      setActive(Math.max(0, Math.min(count - 1, startIndex)));
-      startAuto();
-    });
-
     // iOS Safari mishandles anchor jumps while the root scroller is snapping
     // (WebKit bug 272079): the page can jump to the fragment and snap back.
     // Pause snapping briefly for anchor navigation. Desktop is unaffected —
@@ -846,38 +656,6 @@
         updateProgress();
       }
     })();
-
-    // Keyboard diagnostics — open the site with ?debug=1 to see live
-    // scroll/viewport metrics while reproducing the keyboard bug on device.
-    // The strip shows whether the gap is document scroll (docY > 0),
-    // scroller over-scroll (scTop > max), or a stuck visual-viewport pan
-    // (vvTop > 0). Not shown to normal visitors.
-    if (window.location.search.indexOf("debug=1") > -1 && siteScrollerEl) {
-      const dbg = document.createElement("div");
-      dbg.setAttribute("aria-hidden", "true");
-      dbg.style.cssText = "position:fixed;left:0;bottom:0;z-index:9999;font:11px/1.5 monospace;background:rgba(0,0,0,.85);color:#7cff7c;padding:6px 8px;max-width:100%;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
-      document.body.appendChild(dbg);
-      const dbgUpdate = () => {
-        const dbgVV = window.visualViewport;
-        const dbgMax = siteScrollerEl.scrollHeight - siteScrollerEl.clientHeight;
-        dbg.textContent = [
-          "docY=" + Math.round(window.scrollY),
-          "scTop=" + Math.round(siteScrollerEl.scrollTop) + "/" + Math.round(dbgMax),
-          "vvH=" + Math.round(dbgVV ? dbgVV.height : window.innerHeight),
-          "vvTop=" + Math.round(dbgVV ? dbgVV.offsetTop : 0),
-          "innerH=" + Math.round(window.innerHeight),
-          "kb=" + (dbgVV && dbgVV.height < window.innerHeight ? "open" : "closed"),
-        ].join("  ");
-      };
-      window.addEventListener("scroll", dbgUpdate, { passive: true });
-      siteScrollerEl.addEventListener("scroll", dbgUpdate, { passive: true });
-      window.addEventListener("resize", dbgUpdate, { passive: true });
-      if (window.visualViewport) {
-        window.visualViewport.addEventListener("resize", dbgUpdate);
-        window.visualViewport.addEventListener("scroll", dbgUpdate);
-      }
-      window.setInterval(dbgUpdate, 1000);
-    }
 
   </script>
 </body>

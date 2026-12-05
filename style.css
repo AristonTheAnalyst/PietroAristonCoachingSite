@@ -2907,27 +2907,8 @@ h3 {
     display: flex;
   }
 
-  /* Compact footer band, shared by the snap page and the privacy page. */
+  /* The footer is hidden on mobile, so the last section fills the screen. */
   .site-footer {
-    display: flex;
-    align-items: center;
-    height: var(--footer-h);
-    padding-block: 0;
-  }
-
-  .site-footer .container {
-    width: 100%;
-  }
-
-  .footer__bottom {
-    justify-content: center;
-    gap: 0.25rem 1rem;
-    padding-top: 0;
-    border-top: 0;
-    letter-spacing: 0.08em;
-  }
-
-  .footer__bottom .footer__privacy {
     display: none;
   }
 
@@ -3112,15 +3093,6 @@ h3 {
     min-height: 100dvh;
   }
 
-  /* The live build ends on pricing, so the last screen holds the pricing
-     section plus the footer: the section gives up the footer's height so
-     the two fill exactly one viewport. Nothing sits below the final snap
-     point, so mandatory snap cannot trap the footer. */
-  html.snap main > .pricing {
-    min-height: calc(100vh - var(--footer-h));
-    min-height: calc(100dvh - var(--footer-h));
-  }
-
   /* The header is the first screen's snap point: scroll 0 shows header +
      hero together, so the hero itself must not be a snap target — a swipe
      up from the section below would land on the header-less hero view. */
@@ -3137,9 +3109,6 @@ h3 {
     margin-inline: auto;
   }
 
-  /* The footer now shares the last screen (see the .pricing min-height
-     above), so it needs no separate snap target. The page ends on the ink
-     footer, so the iOS overscroll reveal paints ink to match it. */
 }
 
 /* Very short screens (landscape phones): content can exceed one viewport and
@@ -3198,8 +3167,8 @@ h3 {
 }
 
 /* Very narrow, short phones (320x568 class): pricing is the last section
-   and must fit its screen with the footer, so compress its spacing rather
-   than let mandatory snap trap the footer. */
+   and must fit its screen, so compress its spacing rather than let
+   mandatory snap trap content below the final snap point. */
 
 @media (max-width: 340px) and (max-height: 640px) {
   html.snap .pricing {
