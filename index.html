@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-05-swipe-animation">
+  <link rel="stylesheet" href="style.css?v=2026-12-05-no-to-top">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -290,8 +290,6 @@
   </footer>
   </div>
 
-  <a class="to-top" href="#top" aria-label="Back to top"><span aria-hidden="true">↑</span></a>
-
   <script>
     // Mobile scrolls inside .site-scroller (the iOS-safe inner snap container,
     // see docs/ios-scroll-snap.md); desktop scrolls the document. Scroll hooks
@@ -306,17 +304,6 @@
       window.addEventListener("scroll", handler, { passive: true });
       if (siteScrollerEl) siteScrollerEl.addEventListener("scroll", handler, { passive: true });
     };
-
-    const toTop = document.querySelector(".to-top");
-    if (toTop) {
-      const updateToTop = () => {
-        const scroller = mobileScroll();
-        toTop.classList.toggle("is-visible", scroller.scrollTop > window.innerHeight * 0.8);
-      };
-      onActiveScroll(updateToTop);
-      window.addEventListener("resize", updateToTop, { passive: true });
-      updateToTop();
-    }
 
     // #top targets the body, which sits outside the mobile scroller, so the
     // browser's fragment scroll would not scroll the scroller on mobile.

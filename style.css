@@ -1667,36 +1667,6 @@ h3 {
   color: var(--paper);
 }
 
-.to-top {
-  position: fixed;
-  z-index: 80;
-  right: 1rem;
-  bottom: 1rem;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.97);
-  color: var(--ink);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1;
-  text-decoration: none;
-}
-
-.to-top.is-visible {
-  display: inline-flex;
-}
-
-.to-top:hover {
-  background: var(--ink);
-  color: var(--paper);
-}
-
 /* Developers */
 
 .developers {
