@@ -15,6 +15,7 @@
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --header-h: 5.5rem;
+  --footer-h: 3.5rem;
   --container: 1200px;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --radius-lg: 18px;
@@ -285,6 +286,18 @@ button {
   letter-spacing: -0.025em;
   line-height: 1.15;
   text-decoration: none;
+}
+
+.nav-drawer__panel .nav-drawer__privacy {
+  margin-top: 0.35rem;
+  border-bottom: 0;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
 }
 
 /* Shared type and controls */
@@ -1439,7 +1452,13 @@ h3 {
   background: var(--soft);
 }
 
-/* My Projects: one image driven by three project cards. */
+/* My Projects: one image driven by three project cards. On desktop the
+   viewport wrapper disappears so the original two-column grid and its
+   three stacked cards stay exactly as they were. */
+
+.projects__viewport {
+  display: contents;
+}
 
 .projects__media {
   position: relative;
@@ -1497,6 +1516,15 @@ h3 {
     background var(--motion-fast) var(--ease-out),
     border-color var(--motion-fast) var(--ease-out),
     color var(--motion-fast) var(--ease-out);
+}
+
+.project-card__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  width: 100%;
+  min-width: 0;
 }
 
 .project-card__name {
@@ -1618,9 +1646,9 @@ h3 {
 
 .footer__nav {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.45rem;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.25rem;
   grid-column: 3;
   justify-self: end;
 }
@@ -1660,11 +1688,90 @@ h3 {
   display: inline-flex;
   min-height: 1.5rem;
   align-items: center;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .footer__bottom a:hover {
   color: var(--paper);
+}
+
+/* Privacy policy page */
+
+.privacy {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.privacy__inner {
+  max-width: 46rem;
+}
+
+.privacy h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+}
+
+.privacy__meta {
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.privacy__lede {
+  margin: 2rem 0 2.5rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--radius-lg);
+  background: var(--soft);
+}
+
+.privacy__lede p {
+  margin: 0;
+  color: var(--ink);
+}
+
+.privacy h2 {
+  margin: 2.25rem 0 0.6rem;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.privacy p,
+.privacy li {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.privacy p {
+  margin: 0 0 1rem;
+}
+
+.privacy ul {
+  margin: 0 0 1.25rem;
+  padding-left: 1.2rem;
+}
+
+.privacy li {
+  margin-bottom: 0.5rem;
+}
+
+.privacy__body a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.privacy__body a:hover {
+  color: var(--muted);
+}
+
+.privacy__back {
+  margin-top: 2rem;
 }
 
 /* Developers */
@@ -2258,7 +2365,7 @@ h3 {
   }
 
   .nav-drawer {
-    display: none;
+    display: flex;
   }
 
   .footer__top {
@@ -2454,6 +2561,13 @@ h3 {
 
   .header-inner {
     justify-content: center;
+  }
+
+  .nav-drawer {
+    display: flex;
+    position: absolute;
+    top: calc((var(--header-h) - 2.75rem) / 2);
+    right: 0;
   }
 
   .brand__name {
@@ -2690,9 +2804,10 @@ h3 {
     gap: 1.25rem 1rem;
   }
 
-  /* My Projects: mobile is a carousel — one image, one active card with
-     its chevrons inside it. Everything must fit one snap viewport, so
-     the photo is scaled up and the card matches its width. */
+  /* My Projects: a native horizontal scroll-snap carousel. One project
+     pair is centred, the neighbouring pairs peek in at the screen edges.
+     The browser owns the gesture, momentum, and snapping; JS only mirrors
+     the active slide to the dots and runs autoplay. */
   .apply {
     padding-block: 1.5rem;
   }
@@ -2701,69 +2816,119 @@ h3 {
     margin-bottom: 1.25rem;
   }
 
-  .projects__media {
-    max-width: min(100%, 26.4rem);
-    /* If the photo is too tall for the viewport, the media box clips its
-       bottom edge — the crop comes from the bottom, never the top. The
-       allowed height is 25% above the natural fit so the photo reads
-       taller on shorter screens. */
-    max-height: calc((100dvh - var(--header-h) - 21.5rem) * 1.25);
-  }
-
-  .projects-cards {
-    max-width: min(100%, 26.4rem);
-    margin-top: 1rem;
-  }
-
-  .project-card {
-    min-height: 9.5rem;
-  }
-
-  /* The swipe slide: the photo and card move INSIDE their fixed
-     containers (the media box and cards box never move; overflow clips
-     the travelling content). */
   .projects {
-    /* Horizontal drags belong to the carousel; vertical gestures on it
-       must never scroll the page. */
-    touch-action: pan-x;
+    position: relative;
+    --carousel-slide: min(calc(100vw - 4rem), 26.4rem);
+    --carousel-gap: 0.75rem;
+    --carousel-row-gap: 1rem;
+    --carousel-media-h: min(
+      calc(var(--carousel-slide) * 1.25),
+      calc((100dvh - var(--header-h) - var(--footer-h) - 21.5rem) * 1.25)
+    );
+    /* The browser still owns panning in both axes; only text selection and
+       the iOS callout are suppressed so a swipe feels like a carousel. */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
   }
 
-  .projects__photo,
-  .project-card {
-    transition: transform 220ms var(--ease-out);
-  }
-
-  .projects.is-dragging .projects__photo,
-  .projects.is-dragging .project-card {
-    /* 1:1 finger tracking while dragging: no easing, no lag. */
-    transition: none;
-  }
-
-  .projects-cards {
-    overflow: hidden;
-  }
-
-  .projects-cards__deck {
+  .projects__viewport {
     display: grid;
+    grid-template-columns: repeat(3, var(--carousel-slide));
+    grid-template-rows: auto auto;
+    column-gap: var(--carousel-gap);
+    row-gap: var(--carousel-row-gap);
+    width: 100vw;
+    max-width: none;
+    margin-inline: calc(50% - 50vw);
+    padding-inline: calc((100vw - var(--carousel-slide)) / 2);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .projects__viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Their boxes disappear so the photos and cards become the rows of the
+     scroll-snap grid above. */
+  .projects__media,
+  .projects-cards,
+  .projects-cards__deck {
+    display: contents;
+  }
+
+  .projects__media .projects__photo {
+    grid-row: 1;
+    width: var(--carousel-slide);
+    max-width: none;
+    height: var(--carousel-media-h);
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+    /* Keep the top when space is tight: the crop comes from the bottom. */
+    object-position: 50% 0%;
+    opacity: 0.42;
+    visibility: visible;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    transition: opacity 220ms var(--ease-out);
+  }
+
+  .projects__media .projects__photo.is-active {
+    opacity: 1;
   }
 
   .projects-cards .project-card {
-    grid-area: 1 / 1;
-    opacity: 0;
-    visibility: hidden;
+    grid-row: 2;
+    width: var(--carousel-slide);
+    min-width: 0;
+    min-height: 9.5rem;
   }
 
-  .projects-cards .project-card.is-active {
-    opacity: 1;
-    visibility: visible;
+  .projects__media .projects__photo:nth-child(1),
+  .projects-cards .project-card:nth-child(1) {
+    grid-column: 1;
+  }
+
+  .projects__media .projects__photo:nth-child(2),
+  .projects-cards .project-card:nth-child(2) {
+    grid-column: 2;
+  }
+
+  .projects__media .projects__photo:nth-child(3),
+  .projects-cards .project-card:nth-child(3) {
+    grid-column: 3;
   }
 
   .projects-dots {
     display: flex;
   }
 
+  /* Compact footer band, shared by the snap page and the privacy page. */
+  .site-footer {
+    display: flex;
+    align-items: center;
+    height: var(--footer-h);
+    padding-block: 0;
+  }
+
+  .site-footer .container {
+    width: 100%;
+  }
+
   .footer__bottom {
-    font-size: 0.7rem;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+    padding-top: 0;
+    border-top: 0;
+    letter-spacing: 0.08em;
+  }
+
+  .footer__bottom .footer__privacy {
+    display: none;
   }
 
   .developers {
@@ -2908,7 +3073,7 @@ h3 {
   }
 
   .site-header {
-    position: static;
+    position: relative;
     scroll-snap-align: start;
   }
 
@@ -2947,6 +3112,15 @@ h3 {
     min-height: 100dvh;
   }
 
+  /* The live build ends on pricing, so the last screen holds the pricing
+     section plus the footer: the section gives up the footer's height so
+     the two fill exactly one viewport. Nothing sits below the final snap
+     point, so mandatory snap cannot trap the footer. */
+  html.snap main > .pricing {
+    min-height: calc(100vh - var(--footer-h));
+    min-height: calc(100dvh - var(--footer-h));
+  }
+
   /* The header is the first screen's snap point: scroll 0 shows header +
      hero together, so the hero itself must not be a snap target — a swipe
      up from the section below would land on the header-less hero view. */
@@ -2963,17 +3137,9 @@ h3 {
     margin-inline: auto;
   }
 
-  /* Mandatory snap traps everything below the last snap point — the footer
-     would yank back to #apply, so it stays off the mobile snap page. */
-  html.snap .site-footer {
-    display: none;
-  }
-
-  /* The mobile page ends on the soft apply section (photo + projects
-     card), so the iOS overscroll reveal paints soft to match it. */
-  html.is-at-bottom {
-    background: var(--soft);
-  }
+  /* The footer now shares the last screen (see the .pricing min-height
+     above), so it needs no separate snap target. The page ends on the ink
+     footer, so the iOS overscroll reveal paints ink to match it. */
 }
 
 /* Very short screens (landscape phones): content can exceed one viewport and
@@ -3016,14 +3182,13 @@ h3 {
     padding-block: 0.75rem;
   }
 
-  html.snap .projects__media {
-    max-width: min(100%, 20.4rem);
-    max-height: calc((100dvh - var(--header-h) - 19.5rem) * 1.25);
-  }
-
-  html.snap .projects-cards {
-    max-width: min(100%, 20.4rem);
-    margin-top: 0.75rem;
+  html.snap .projects {
+    --carousel-slide: min(calc(100vw - 4rem), 20.4rem);
+    --carousel-row-gap: 0.75rem;
+    --carousel-media-h: min(
+      calc(var(--carousel-slide) * 1.25),
+      calc((100dvh - var(--header-h) - var(--footer-h) - 19.5rem) * 1.25)
+    );
   }
 
   html.snap .project-card {
@@ -3032,11 +3197,35 @@ h3 {
   }
 }
 
-/* 320px-wide phones: pricing is the last live section, so it must fit the
-   viewport exactly or mandatory snap traps the bottom. */
-@media (max-width: 360px) and (max-height: 700px) {
+/* Very narrow, short phones (320x568 class): pricing is the last section
+   and must fit its screen with the footer, so compress its spacing rather
+   than let mandatory snap trap the footer. */
+
+@media (max-width: 340px) and (max-height: 640px) {
   html.snap .pricing {
     padding-block: 0.25rem;
+  }
+
+  html.snap .pricing .section-heading {
+    margin-bottom: 0.25rem;
+  }
+
+  html.snap .pricing-plan,
+  html.snap .pricing-included {
+    padding: 0.75rem;
+  }
+
+  html.snap .pricing-plan__label,
+  html.snap .pricing-included h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  html.snap .pricing-list {
+    gap: 0.4rem;
+  }
+
+  html.snap .pricing__book {
+    margin-top: 0.5rem;
   }
 }
 

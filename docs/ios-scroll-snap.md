@@ -44,8 +44,10 @@ and snapping lives on it:
 </body>
 ```
 
-A static in-flow header gets `scroll-snap-align: start` too, so scroll
-position 0 (header + first section) is its own stable snap point.
+An in-flow header gets `scroll-snap-align: start` too, so scroll position 0
+(header + first section) is its own stable snap point. Keep the header
+`position: relative` rather than `static`: it still scrolls in flow, but it
+creates a stacking context so the mobile menu panel paints above main.
 
 ## Why root-scroller snap fails on iOS
 
@@ -99,7 +101,12 @@ This is the entire fix. It is also the entire cost — see trade-offs.
 - **Mandatory snap traps content below the last snap point.** Anything after
   the last snap target is unreachable (it yanks back). So with `mandatory`:
   hide the footer on mobile, or give it `scroll-snap-align: start` if it
-  fits one viewport, or use `proximity`.
+  fits one viewport, or use `proximity`. This repo instead reserves the
+  footer's height inside the last section: the section is
+  `100dvh - --footer-h` tall and the footer is exactly `--footer-h`, so the
+  two fill one viewport and nothing sits below the final snap point. The
+  footer height must stay fixed and the section's content must fit the
+  reduced height, or the section grows and the trap returns.
 - **`window.scrollY` is always 0** — every scroll hook (progress bars,
   back-to-top buttons, reveal-on-scroll) must read the scroller element
   instead. Attach scroll listeners to both `window` and the scroller, and
@@ -184,11 +191,24 @@ Never debug snap on the real page. Build a bare test page first:
   is NOT a fix here — iOS Safari still doesn't support it (WebKit bug
   259770).
 - `style.css` — mobile block under `html.snap`: inner scroller, one
-  viewport per section (`100vh` → `100dvh`), footer hidden under snap,
-  bottom-overscroll reveal painted soft to match the apply section's
-  background (photo + "My Projects" card ends the page), snap off for
-  ≤480px-tall viewports and `prefers-reduced-motion`.
-  The hero is deliberately **not** a snap target: the static header's
-  snap point at scroll 0 is the home view (header + hero together), so a
-  swipe up from section 2 lands on it instead of a header-less hero.
+  viewport per section (`100vh` → `100dvh`), the footer shares the last
+  screen (`--footer-h` reserved out of the last section's min-height; the
+  live build ends on pricing, while the development branch ends on the
+  apply section and also reserves room for its photo), bottom-overscroll
+  reveal painted ink to match the footer at the end of the page, snap off
+  for ≤480px-tall viewports and `prefers-reduced-motion`. The mobile
+  header stays in flow but is `position: relative` so its `<details>` menu
+  panel stacks above main. The privacy page is a normal scrolling page
+  (no `html.snap`), so it keeps the compact mobile footer without any snap
+  math and uses the same header/menu. The live build (`main`) ends on
+  pricing and omits My Projects. The development branch keeps the My
+  Projects carousel: a native horizontal scroll-snap scroller on mobile,
+  where the photo and card for each project sit in one grid column, so one
+  pair is centred with the neighbours peeking in at the edges. The browser
+  owns the gesture, momentum, and snapping; JS only mirrors the active
+  column to the dots and runs autoplay. Desktop keeps the original
+  photo-left / three-card grid.
+  The hero is deliberately **not** a snap target: the header's snap point
+  at scroll 0 is the home view (header + hero together), so a swipe up from
+  section 2 lands on it instead of a header-less hero.
   Desktop (≥901px, root-scroller snap) is untouched.

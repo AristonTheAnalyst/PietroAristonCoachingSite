@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-05-live-no-projects">
+  <link rel="stylesheet" href="style.css?v=2026-12-05-live-dev">
 
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -99,6 +99,7 @@
           <a href="#about">About</a>
           <a href="#pricing">Pricing</a>
           <a href="#pricing">Apply</a>
+          <a class="nav-drawer__privacy" href="privacy.html">Privacy Policy</a>
         </nav>
       </details>
 
@@ -196,7 +197,7 @@
                 <span class="typed-line is-caret">Progress comes easy when you enjoy being an athlete.</span><br>
               </p>
               <p>
-               I help clients build new identities, making winning a natural process.
+               I help clients build identities that have them winning everyday .
               </p>
             </div>
         </header>
@@ -252,6 +253,7 @@
       </div>
       <div class="footer__bottom">
         <span>© 2026 Ariston's Training</span>
+        <a class="footer__privacy" href="privacy.html">Privacy Policy</a>
       </div>
     </div>
   </footer>
@@ -299,6 +301,11 @@
       link.addEventListener("click", () => {
         if (navDrawer) navDrawer.removeAttribute("open");
       });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!navDrawer || !navDrawer.open || navDrawer.contains(event.target)) return;
+      navDrawer.removeAttribute("open");
     });
 
     document.addEventListener("keydown", (event) => {
@@ -450,68 +457,55 @@
       setActive();
     });
 
-    // My Projects switcher: three project cards drive one image. Desktop
-    // shows all three cards and cycles through them every 4s; selecting a
-    // card shows its image. Mobile collapses to a carousel — one image, one
-    // active card, swipe navigation, position dots. Manual navigation
-    // restarts the autoplay timer and the cycle pauses off-screen / under
-    // reduced motion, matching the transformation carousel.
+    // My Projects: desktop is still a three-card switcher cycling every 4s.
+    // Mobile is a native horizontal scroll-snap carousel: one project pair
+    // centred, the neighbouring pairs peeking in from the screen edges. The
+    // browser owns the gesture, momentum, and snapping, so there is no
+    // custom drag state to get stuck.
     document.querySelectorAll("[data-projects]").forEach((projects) => {
       const photos = Array.from(projects.querySelectorAll(".projects__photo"));
       const cards = Array.from(projects.querySelectorAll("[data-project]"));
+      const viewport = projects.querySelector(".projects__viewport");
       const autoEnabled = projects.hasAttribute("data-projects-auto");
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-      if (!photos.length || !cards.length) return;
-
-      let activeIndex = 0;
-      let autoTimer = 0;
-      let inView = true;
-      let animating = false;
       const mobile = window.matchMedia("(max-width: 640px)");
 
-      // Elements touched by the last animation keep inline styles until the
-      // next one starts; clearing them up front stops stale styles from
-      // fighting a rapid follow-up swipe.
-      let pendingCleanup = [];
-      const clearStyles = (els) => {
-        els.forEach((el) => {
-          el.style.transition = "none";
-          el.style.transform = "";
-          el.style.opacity = "";
-          el.style.visibility = "";
-          void el.offsetWidth;
-          el.style.transition = "";
-        });
-      };
+      if (!viewport || !photos.length || !cards.length) return;
+      const count = cards.length;
+      let activeIndex = -1;
+      let autoTimer = 0;
+      let inView = true;
+      let touching = false;
+      let stepCache = 0;
 
-      // Position dots, generated so the cards stay the single source of
-      // truth. They sit over the active card's bottom edge on mobile.
-      const dots = [];
-      const dotsHost = projects.querySelector(".projects-cards");
-      if (dotsHost) {
-        const dotsRow = document.createElement("div");
-        dotsRow.className = "projects-dots";
-        cards.forEach((card, index) => {
-          const dot = document.createElement("button");
-          dot.type = "button";
-          dot.className = "projects-dot";
-          const name = card.querySelector(".project-card__name");
-          dot.setAttribute("aria-label", name ? name.textContent.trim() : "Project " + (index + 1));
-          dot.addEventListener("click", () => goTo(index));
-          dotsRow.appendChild(dot);
-          dots.push(dot);
+      // Dots live outside the scroll viewport so they stay centred while the
+      // project pairs move under them.
+      const dotsRow = document.createElement("div");
+      dotsRow.className = "projects-dots";
+      const dots = cards.map((card, index) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "projects-dot";
+        const name = card.querySelector(".project-card__name");
+        dot.setAttribute("aria-label", name ? name.textContent.trim() : "Project " + (index + 1));
+        dot.addEventListener("click", () => {
+          goTo(index);
+          restartAuto();
         });
-        dotsHost.appendChild(dotsRow);
-      }
+        dotsRow.appendChild(dot);
+        return dot;
+      });
+      projects.appendChild(dotsRow);
 
-      const setActive = () => {
-        const card = cards[activeIndex];
-        if (!card) return;
+      const setActive = (index) => {
+        const next = Math.max(0, Math.min(count - 1, index));
+        if (next === activeIndex) return;
+        activeIndex = next;
+        const card = cards[next];
         const name = card.querySelector(".project-card__name");
         const label = name ? name.textContent.trim() : card.textContent.trim();
-        photos.forEach((img, index) => {
-          const isActive = index === activeIndex;
+        photos.forEach((img, photoIndex) => {
+          const isActive = photoIndex === next;
           img.classList.toggle("is-active", isActive);
           if (isActive) {
             img.alt = label;
@@ -521,15 +515,24 @@
             img.setAttribute("aria-hidden", "true");
           }
         });
-        cards.forEach((item, index) => {
-          const isActive = index === activeIndex;
+        cards.forEach((item, cardIndex) => {
+          const isActive = cardIndex === next;
           item.classList.toggle("is-active", isActive);
           if (isActive) item.setAttribute("aria-current", "true");
           else item.removeAttribute("aria-current");
         });
-        dots.forEach((dot, index) => {
-          dot.classList.toggle("is-active", index === activeIndex);
+        dots.forEach((dot, dotIndex) => {
+          dot.classList.toggle("is-active", dotIndex === next);
         });
+      };
+
+      const step = () => {
+        if (stepCache) return stepCache;
+        const gap = parseFloat(window.getComputedStyle(viewport).columnGap) || 0;
+        const first = photos[0];
+        const width = first ? first.getBoundingClientRect().width : viewport.clientWidth;
+        stepCache = width + gap;
+        return stepCache;
       };
 
       const stopAuto = () => {
@@ -541,13 +544,13 @@
 
       const startAuto = () => {
         stopAuto();
-        if (!autoEnabled || reduceMotion.matches || cards.length < 2 || !inView || document.hidden) return;
+        if (!autoEnabled || reduceMotion.matches || count < 2 || !inView || document.hidden || touching) return;
         autoTimer = window.setInterval(() => {
-          if (mobile.matches && !animating) {
-            animateSlide(1);
-          } else if (!mobile.matches) {
-            activeIndex = (activeIndex + 1) % cards.length;
-            setActive();
+          if (touching) return;
+          if (mobile.matches) {
+            goTo((activeIndex + 1) % count);
+          } else {
+            setActive((activeIndex + 1) % count);
           }
         }, 4000);
       };
@@ -557,188 +560,74 @@
         startAuto();
       };
 
-      // Slides the image and card contents in sync, INSIDE their fixed
-      // containers: the media box and the cards box stay in place, and the
-      // moving content is clipped by their overflow. direction: 1 = next
-      // project, -1 = previous.
-      const animateSlide = (direction) => {
-        if (animating) return;
-        animating = true;
-        const fromIndex = activeIndex;
-        const toIndex = (fromIndex + direction + cards.length) % cards.length;
-        const fromPhoto = photos[fromIndex];
-        const toPhoto = photos[toIndex];
-        const fromCard = cards[fromIndex];
-        const toCard = cards[toIndex];
-
-        clearStyles(pendingCleanup);
-
-        const stage = (el, x) => {
-          el.style.opacity = "1";
-          el.style.visibility = "visible";
-          el.style.transition = "none";
-          el.style.transform = `translate3d(${x}%, 0, 0)`;
-          void el.offsetWidth;
-          // Transform-only: the ink fill must already be present while the
-          // card slides in, so it never flashes white mid-slide.
-          el.style.transition = "transform 220ms var(--ease-out)";
-        };
-
-        // The incoming card becomes the active (ink) card up front; the
-        // outgoing one keeps its ink fill until it has left the container.
-        toCard.classList.add("is-active");
-        stage(toPhoto, direction * 100);
-        stage(toCard, direction * 100);
-
-        fromPhoto.style.transition = "transform 220ms var(--ease-out)";
-        fromCard.style.transition = "transform 220ms var(--ease-out)";
-        fromPhoto.style.transform = `translate3d(${-direction * 100}%, 0, 0)`;
-        fromCard.style.transform = `translate3d(${-direction * 100}%, 0, 0)`;
-        toPhoto.style.transform = "translate3d(0, 0, 0)";
-        toCard.style.transform = "translate3d(0, 0, 0)";
-
-        pendingCleanup = [fromPhoto, toPhoto, fromCard, toCard];
-        window.setTimeout(() => {
-          activeIndex = toIndex;
-          setActive();
-          clearStyles(pendingCleanup);
-          pendingCleanup = [];
-          animating = false;
-          restartAuto();
-        }, 230);
-      };
-
-      const goTo = (index, restart = true) => {
-        const target = ((index % cards.length) + cards.length) % cards.length;
-        if (mobile.matches && target !== activeIndex) {
-          if (animating) {
-            if (restart) restartAuto();
-            return;
-          }
-          const stepsForward = (target - activeIndex + cards.length) % cards.length;
-          animateSlide(stepsForward <= cards.length / 2 ? 1 : -1);
+      const goTo = (index) => {
+        if (index < 0 || index >= count) return;
+        if (mobile.matches) {
+          const width = step();
+          if (width <= 0) return;
+          viewport.scrollTo({
+            left: index * width,
+            behavior: reduceMotion.matches ? "auto" : "smooth",
+          });
           return;
         }
-        activeIndex = target;
-        setActive();
-        if (restart) restartAuto();
+        setActive(index);
       };
 
+      const onScroll = () => {
+        if (!mobile.matches) return;
+        const width = step();
+        if (width > 0) setActive(Math.round(viewport.scrollLeft / width));
+      };
+
+      viewport.addEventListener("scroll", onScroll, { passive: true });
+
       cards.forEach((card, index) => {
-        card.addEventListener("click", () => goTo(index));
+        card.addEventListener("click", () => {
+          goTo(index);
+          restartAuto();
+        });
         card.addEventListener("keydown", (event) => {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
             goTo(index);
+            restartAuto();
           }
         });
       });
 
-      // Swipe drag (mobile only): the active image and card track the
-      // finger 1:1 while the incoming project slides in beside them, all
-      // inside their fixed containers. A committed swipe slides both out
-      // one side and the next in from the other — one continuous motion.
-      // Vertical scrolling is never claimed, so the snap scroller keeps
-      // working normally.
-      if (mobile.matches) {
-        const media = projects.querySelector(".projects__media");
-        let swipeStartX = 0;
-        let swipeStartY = 0;
-        let swipeHorizontal = false;
-        let swipeDirection = 1;
-        let fromIndex = 0;
-        let toIndex = 0;
-        let stagedPhoto = null;
-        let stagedCard = null;
+      // A finger pauses autoplay; release starts the full interval again.
+      projects.addEventListener("touchstart", () => {
+        touching = true;
+        stopAuto();
+      }, { passive: true });
+      const releaseTouch = () => {
+        touching = false;
+        restartAuto();
+      };
+      projects.addEventListener("touchend", releaseTouch, { passive: true });
+      projects.addEventListener("touchcancel", releaseTouch, { passive: true });
 
-        const setDrag = (dx) => {
-          const width = media.clientWidth;
-          photos[fromIndex].style.transform = `translate3d(${dx}px, 0, 0)`;
-          cards[fromIndex].style.transform = `translate3d(${dx}px, 0, 0)`;
-          stagedPhoto.style.transform = `translate3d(${swipeDirection * width + dx}px, 0, 0)`;
-          stagedCard.style.transform = `translate3d(${swipeDirection * width + dx}px, 0, 0)`;
-        };
-
-        const stageIncoming = (direction) => {
-          swipeDirection = direction;
-          fromIndex = activeIndex;
-          toIndex = (fromIndex + direction + cards.length) % cards.length;
-          stagedPhoto = photos[toIndex];
-          stagedCard = cards[toIndex];
-          const width = media.clientWidth;
-          clearStyles(pendingCleanup);
-          // Ink from the moment it appears, so it never flashes white.
-          stagedCard.classList.add("is-active");
-          [stagedPhoto, stagedCard].forEach((el) => {
-            el.style.opacity = "1";
-            el.style.visibility = "visible";
-            el.style.transition = "none";
-            el.style.transform = `translate3d(${direction * width}px, 0, 0)`;
-            void el.offsetWidth;
+      mobile.addEventListener("change", () => {
+        touching = false;
+        stepCache = 0;
+        if (mobile.matches) {
+          window.requestAnimationFrame(() => {
+            const width = step();
+            if (width > 0) viewport.scrollTo({ left: activeIndex * width, behavior: "auto" });
           });
-          pendingCleanup = [stagedPhoto, stagedCard, photos[fromIndex], cards[fromIndex]];
-        };
+        }
+        restartAuto();
+      });
 
-        const finishSlide = (commit) => {
-          const width = media.clientWidth;
-          projects.classList.remove("is-dragging");
-          [stagedPhoto, stagedCard, photos[fromIndex], cards[fromIndex]].forEach((el) => {
-            el.style.transition = "transform 220ms var(--ease-out)";
-          });
-          if (!commit) {
-            // Spring back to rest.
-            photos[fromIndex].style.transform = "translate3d(0, 0, 0)";
-            cards[fromIndex].style.transform = "translate3d(0, 0, 0)";
-            stagedPhoto.style.transform = `translate3d(${swipeDirection * width}px, 0, 0)`;
-            stagedCard.style.transform = `translate3d(${swipeDirection * width}px, 0, 0)`;
-          } else {
-            photos[fromIndex].style.transform = `translate3d(${-swipeDirection * width}px, 0, 0)`;
-            cards[fromIndex].style.transform = `translate3d(${-swipeDirection * width}px, 0, 0)`;
-            stagedPhoto.style.transform = "translate3d(0, 0, 0)";
-            stagedCard.style.transform = "translate3d(0, 0, 0)";
-          }
-          window.setTimeout(() => {
-            if (commit) activeIndex = toIndex;
-            setActive();
-            clearStyles(pendingCleanup);
-            pendingCleanup = [];
-            restartAuto();
-          }, 230);
-        };
-
-        projects.addEventListener("touchstart", (event) => {
-          const touch = event.changedTouches[0];
-          swipeStartX = touch.clientX;
-          swipeStartY = touch.clientY;
-          swipeHorizontal = false;
-          restartAuto();
-        }, { passive: true });
-        projects.addEventListener("touchmove", (event) => {
-          if (animating) return;
-          const touch = event.changedTouches[0];
-          const dx = touch.clientX - swipeStartX;
-          const dy = touch.clientY - swipeStartY;
-          if (!swipeHorizontal) {
-            if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) {
-              swipeHorizontal = true;
-              projects.classList.add("is-dragging");
-              stageIncoming(dx < 0 ? 1 : -1);
-            } else {
-              return;
-            }
-          }
-          setDrag(dx);
-        }, { passive: true });
-        projects.addEventListener("touchend", (event) => {
-          if (!swipeHorizontal) return;
-          const touch = event.changedTouches[0];
-          const dx = touch.clientX - swipeStartX;
-          finishSlide(Math.abs(dx) > Math.max(60, projects.offsetWidth * 0.25));
-        }, { passive: true });
-        projects.addEventListener("touchcancel", () => {
-          if (swipeHorizontal) finishSlide(false);
-        }, { passive: true });
-      }
+      window.addEventListener("resize", () => {
+        if (!mobile.matches) return;
+        stepCache = 0;
+        window.requestAnimationFrame(() => {
+          const width = step();
+          if (width > 0) viewport.scrollTo({ left: activeIndex * width, behavior: "auto" });
+        });
+      }, { passive: true });
 
       if ("IntersectionObserver" in window) {
         new IntersectionObserver((entries) => {
@@ -747,9 +636,15 @@
         }, { threshold: 0.5 }).observe(projects);
       }
       reduceMotion.addEventListener("change", restartAuto);
-      document.addEventListener("visibilitychange", restartAuto);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopAuto();
+        else restartAuto();
+      });
 
-      setActive();
+      const startIndex = mobile.matches
+        ? Math.round(viewport.scrollLeft / Math.max(step(), 1))
+        : 0;
+      setActive(Math.max(0, Math.min(count - 1, startIndex)));
       startAuto();
     });
 

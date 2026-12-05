@@ -50,6 +50,33 @@
         "value": "instrument sans",
         "createdAt": "2026-12-04T18:31:28.793Z",
         "reason": "Site's established brand typeface, shipped site-wide before this session (--font-body); not a regression from this change"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-05T01:01:50.929Z",
+        "reason": "Stacked-carousel pattern: the three .projects__photo rasters sit at opacity 0 only while inactive and animate to full visibility when active — each reaches the screen, same technique as the transformation carousel"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "privacy.html"
+        ],
+        "createdAt": "2026-12-05T02:47:27.615Z",
+        "reason": "False positive on the compact mobile footer: computed border-top is 0px/none and the copyright sits centered in a 56px band; the detector reads the base border-top rule this breakpoint resets, and the child gap is 0 because the wrapper is a bare flex line, not because text touches a visible edge."
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "privacy.html"
+        ],
+        "createdAt": "2026-12-05T02:47:28.533Z",
+        "reason": "privacy.html has no marquee or .motion-strip__track element; the rule lives in shared style.css for index.html, where marquee is already suppressed."
       }
     ]
   }
