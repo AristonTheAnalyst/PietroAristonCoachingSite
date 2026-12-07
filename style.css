@@ -2599,8 +2599,12 @@ h3 {
   .hero__media {
     flex: 0 0 auto;
     /* Sized from the visible viewport so the photo takes everything the
-       copy doesn't need, instead of leaving slack at the bottom. */
-    width: min(calc(100vw - 1rem), 26rem, calc((100dvh - var(--header-h) - 15.5rem) * 0.885));
+       copy doesn't need, instead of leaving slack at the bottom. Capped at
+       100% of the container, not 100vw: the photo sits inside the gutter,
+       and a wider-than-container box can't be centred by auto margins — it
+       overflows to the right (visible in Instagram's taller webview, where
+       the vw term wins instead of the dvh term). */
+    width: min(100%, 26rem, calc((100dvh - var(--header-h) - 15.5rem) * 0.885));
     height: auto;
     aspect-ratio: 1400 / 1581;
     margin-inline: auto;
